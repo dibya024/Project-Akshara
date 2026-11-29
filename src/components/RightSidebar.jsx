@@ -10,6 +10,7 @@ const RightSidebar = ({
   setDetailedChat,
   mediaMode,
   setMediaMode,
+  isLoggedin,
 }) => {
   const [width, setWidth] = useState(350);
   const isResizing = useRef(false);
@@ -55,35 +56,46 @@ const RightSidebar = ({
       className="right-bar-heading"
       aria-label="Right sidebar"
     >
-      <div className="right-sidebar-brand">
-        <h1>Vartaa</h1>
-      </div>
+      {!isLoggedin ? (
+        <>
+          <div className="right-sidebar-brand">
+            <h1>Vartaa</h1>
+          </div>
+          <h1>Login to your account to continue</h1>
+        </>
+      ) : (
+        <>
+          <div className="right-sidebar-brand">
+            <h1>Vartaa</h1>
+          </div>
 
-      <div>
-        <RecentChats
-          currentUser={currentUser}
-          detailedChat={detailedChat}
-          setDetailedChat={setDetailedChat}
-          mediaMode= {mediaMode}
-          setMediaMode= {setMediaMode}
-        />
-      </div>
+          <div>
+            <RecentChats
+              currentUser={currentUser}
+              detailedChat={detailedChat}
+              setDetailedChat={setDetailedChat}
+              mediaMode={mediaMode}
+              setMediaMode={setMediaMode}
+            />
+          </div>
 
-      <div
-        className="right-sidebar-resize-handle"
-        onPointerDown={handlePointerDown}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowLeft") resizeBy(10);
-          if (event.key === "ArrowRight") resizeBy(-10);
-        }}
-        role="separator"
-        aria-label="Resize right sidebar"
-        aria-orientation="vertical"
-        aria-valuemin={200}
-        aria-valuemax={450}
-        aria-valuenow={width}
-        tabIndex={0}
-      />
+          <div
+            className="right-sidebar-resize-handle"
+            onPointerDown={handlePointerDown}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowLeft") resizeBy(10);
+              if (event.key === "ArrowRight") resizeBy(-10);
+            }}
+            role="separator"
+            aria-label="Resize right sidebar"
+            aria-orientation="vertical"
+            aria-valuemin={200}
+            aria-valuemax={450}
+            aria-valuenow={width}
+            tabIndex={0}
+          />
+        </>
+      )}
     </aside>
   );
 };

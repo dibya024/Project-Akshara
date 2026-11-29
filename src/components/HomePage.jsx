@@ -22,6 +22,7 @@ const HomePage = ({
   setLeftBarItems,
   mediaMode,
   setMediaMode,
+  isLoggedin
 }) => {
   const handlMyProfileChange = (isOpen) => {
     setMyProfile(isOpen);
@@ -66,6 +67,7 @@ const HomePage = ({
         setMyProfile={handlMyProfileChange}
         mediaMode={mediaMode}
         setMediaMode={setMediaMode}
+        isLoggedin={isLoggedin}
       />
       <main className="flex-1 min-w-0 p-15 overflow-y-auto hide-scrollbar">
         {/* <div className="flex gap-4">
@@ -120,6 +122,7 @@ const HomePage = ({
         setDetailedChat={handleDetailedChatChange}
         mediaMode={mediaMode}
         setMediaMode={setMediaMode}
+        isLoggedin={isLoggedin}
       />
     </div>
   );

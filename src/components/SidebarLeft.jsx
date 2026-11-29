@@ -6,8 +6,11 @@ import {
   Users,
   File,
   MessageCircle,
+  X,
 } from "lucide-react";
 
+import LoginPage from "../Authentication/LoginPage";
+import SignUpPage from "../Authentication/SignUpPage";
 import "../CSS/sidebarLeft.css";
 
 const navItems = [
@@ -31,8 +34,12 @@ const SidebarLeft = ({
   setLeftBarItems,
   mediaMode,
   setMediaMode,
+  isLoggedin,
 }) => {
   const [width, setWidth] = useState(260);
+  const [openLogInPage, setOpenLogInPage] = useState(false);
+  const [openSignUpPage, setOpenSignUpPage] = useState(false);
+  const [loginMessage, setLoginMessage] = useState("");
   const isResizing = useRef(false);
   const sidebarRef = useRef(null);
 
@@ -54,6 +61,14 @@ const SidebarLeft = ({
       Math.min(360, Math.max(160, currentWidth + amount)),
     );
   };
+
+  const handleLoginToAccount = () => {
+    setLoginMessage("");
+    setOpenSignUpPage(false);
+    setMediaMode(true);
+    setOpenLogInPage(true);
+  };
+
 
   useEffect(() => {
     const handlePointerMove = (event) => {
@@ -85,41 +100,47 @@ const SidebarLeft = ({
       <div className="sidebar-brand">
         <h1>Akshara</h1>
       </div>
-      <nav className="sidebar-navigation" aria-label="Main navigation">
-        {mediaMode ?
-          navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                className={`nav-items ${leftBarItems === item.label ? "active" : ""}`}
-                style={{ width: `${width - 30}px` }}
-                key={item.label}
-                href={item.href}
-                onClick={() => handleLeftBarItemChange(item.label)}
-              >
-                <Icon size={24} aria-hidden="true" />
-                <span>{item.label}</span>
-              </button>
-            );
-          }) : 
-          socialNavItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                className={`nav-items ${leftBarItems === item.label ? "active" : ""}`}
-                style={{ width: `${width - 30}px` }}
-                key={item.label}
-                href={item.href}
-                onClick={() => handleLeftBarItemChange(item.label)}
-              >
-                <Icon size={24} aria-hidden="true" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })
-        }
-      </nav>
-      
+      {!isLoggedin ? (
+        <>
+          <h1>Log in to continue</h1>
+        </>
+      ) : (
+        <>
+          <nav className="sidebar-navigation" aria-label="Main navigation">
+            {mediaMode
+              ? navItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      className={`nav-items ${leftBarItems === item.label ? "active" : ""}`}
+                      style={{ width: `${width - 30}px` }}
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => handleLeftBarItemChange(item.label)}
+                    >
+                      <Icon size={24} aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })
+              : socialNavItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      className={`nav-items ${leftBarItems === item.label ? "active" : ""}`}
+                      style={{ width: `${width - 30}px` }}
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => handleLeftBarItemChange(item.label)}
+                    >
+                      <Icon size={24} aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+          </nav>
+        </>
+      )}
 
       <div
         className="sidebar-resize-handle"
@@ -137,10 +158,34 @@ const SidebarLeft = ({
         tabIndex={0}
       />
 
-      <button className="leftbar-bottom" onClick={handleMyProfile}>
-        <UserRound size={25} aria-hidden="true" />
-        <span>Dibyaranjan</span>
-      </button>
+      {!isLoggedin ? (
+        <>
+          <button className="leftbar-bottom" onClick={handleLoginToAccount}>
+            <UserRound size={25} aria-hidden="true" />
+            <span>Login here</span>
+          </button>
+        </>
+      ) : (
+        <>
+          <button className="leftbar-bottom" onClick={handleMyProfile}>
+            <UserRound size={25} aria-hidden="true" />
+            <span>Dibyaranjan</span>
+          </button>
+        </>
+      )}
+
+      {openLogInPage && (
+        <LoginPage
+          setOpenLogInPage={setOpenLogInPage}
+          loginMessage={loginMessage}
+          setLoginMessage={setLoginMessage}
+          setOpenSignUpPage={setOpenSignUpPage}
+        />
+      )}
+
+      {openSignUpPage && (
+        <SignUpPage setOpenSignUpPage={setOpenSignUpPage} setOpenLogInPage={setOpenLogInPage} />
+      )}
     </aside>
   );
 };

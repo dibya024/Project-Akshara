@@ -16,7 +16,7 @@ function App() {
   //     : "Dibya";
   const currentUser= "Pradeep";
 
-  const isLoggedin= true;
+  const isLoggedin= false;
 
   return (
     <>
@@ -30,6 +30,7 @@ function App() {
         setLeftBarItems={setLeftBarItems}
         mediaMode= {mediaMode}
         setMediaMode= {setMediaMode}
+        isLoggedin= {isLoggedin}
       />
     </>
   );
