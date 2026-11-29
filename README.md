@@ -1,39 +1,49 @@
 # Akshara
 
-Akshara is a modern social media and messaging dashboard UI built with React and Vite. It presents a dark-themed, chat-focused workspace with a left navigation rail, a central conversation area, and a right sidebar for recent chats.
-
-## Overview
-
-This project is designed to resemble a messaging/social platform where users can:
-
-- browse a left-side navigation stack
-- view recent conversations in a resizable right sidebar
-- open a detailed chat panel from the conversation list
-- interact with a clean, minimal UI tailored for chat and communication workflows
+Akshara is a responsive social and messaging dashboard built with React and Vite. It combines a private chat workspace with a social-style home experience in a dark, desktop-focused interface.
 
 ## Features
 
-- Responsive dark-mode interface
+- Private and social interface modes
 - Resizable left and right sidebars
-- Recent chat list with quick conversation entry
-- Detailed conversation view with message composer
-- Clean component-based structure using React
-- Fast development workflow with Vite
+- Recent conversation and contact views
+- Detailed chat panel
+- Profile, settings, media, and files sections
+- Login and signup popup dialogs
+- Password visibility controls and accessible form states
+- Orange and aqua visual system with mobile-friendly layouts
+- Lucide icon set
+
+## Interface
+
+The application is organized into three main areas:
+
+- **Left sidebar:** Navigation, account access, profile actions, and resizable width controls
+- **Main workspace:** Private/social mode switcher, profiles, settings, media, contacts, and chat content
+- **Right sidebar:** Recent conversations and a resizable chat-list area
+
+Authentication is currently a frontend demonstration. Login and signup submissions do not connect to a backend or create persistent accounts yet.
 
 ## Tech Stack
 
 - React 19
-- Vite
-- JavaScript
-- CSS modules / custom CSS
-- Lucide React icons
+- Vite 8
+- JavaScript (ES modules)
+- Tailwind CSS 4
+- Custom CSS
+- Lucide React
+- React Router DOM
+- Socket.IO client
+- Bootstrap
+
+The project also includes server-oriented dependencies such as Express, Mongoose, JWT, bcrypt, and Cloudinary, but the current UI does not require a backend for local use.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+
-- npm or yarn
+- Node.js 18 or newer
+- npm
 
 ### Installation
 
@@ -41,56 +51,72 @@ This project is designed to resemble a messaging/social platform where users can
 npm install
 ```
 
-### Run the app locally
+### Run locally
 
 ```bash
 npm run dev
 ```
 
-This starts the Vite development server, typically available at:
+Open the address shown by Vite, normally:
 
 ```text
 http://localhost:5173
 ```
 
-### Build for production
+### Production build
 
 ```bash
 npm run build
 ```
 
-### Preview the production build
+### Preview the build
 
 ```bash
 npm run preview
 ```
 
+### Lint
+
+```bash
+npm run lint
+```
+
 ## Project Structure
 
 ```text
-Akshara/
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── CSS/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-├── index.html
-├── package.json
-├── vite.config.js
-├── eslint.config.js
-└── README.md
+src/
+├── Authentication/
+│   ├── LoginPage.jsx
+│   ├── SignUpPage.jsx
+│   └── authentication.css
+├── components/
+│   ├── AllContacts.jsx
+│   ├── DetailedChat.jsx
+│   ├── HomePage.jsx
+│   ├── MediaAndFiles.jsx
+│   ├── MyProfilePage.jsx
+│   ├── RecentChats.jsx
+│   ├── RightSidebar.jsx
+│   ├── Settings.jsx
+│   └── SidebarLeft.jsx
+├── CSS/
+├── socialComponents/
+│   └── HomeSocial.jsx
+├── socialCSS/
+├── App.jsx
+├── App.css
+├── main.jsx
+└── index.css
 ```
 
-## Notes
+## Development Status
 
-This repository currently focuses on the frontend UI and interaction layer for a social chat experience. It can be extended with backend services, authentication, database storage, and real-time messaging if you want to turn it into a full functional social platform.
+The visual workspace and navigation are implemented. Authentication, real-time messaging, media uploads, and persistent social data remain areas for backend integration.
 
 ## Author
+
 Dibyaranjan Sahoo
 
 ## License
 
-This project is for educational/demo purposes unless otherwise specified by the owner.
+For educational and demonstration use unless the repository owner specifies otherwise.
