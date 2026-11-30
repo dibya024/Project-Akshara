@@ -88,6 +88,13 @@
   cursor: pointer;
 }
 
+.post-author-details:hover {
+  text-decoration: underline;
+  color:orange;
+  transform: scale(1.01);
+  transition: transform 150ms ease, color 150ms ease;
+}
+
 .post-author-name {
   font-size: 0.9rem;
   font-weight: 650;

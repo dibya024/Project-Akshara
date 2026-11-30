@@ -1,20 +1,9 @@
 import { useState } from "react";
 
 import { UserRound, X } from "lucide-react";
+import { chatContacts } from "./chatContacts";
 
 import "../CSS/recentChats.css";
-
-const recentChats = [
-  { label: "Sender_One" },
-  { label: "Receiver_One" },
-  { label: "Dibya" },
-  { label: "Pradeep" },
-  { label: "Ranjan" },
-  { label: "Sahoo" },
-  { label: "Dipu" },
-  { label: "Raj" },
-  { label: "Dibyaranjan " },
-];
 
 const RecentChats = ({
   currentUser,
@@ -69,7 +58,7 @@ const RecentChats = ({
           </li>
         ))} */}
 
-        {recentChats
+        {chatContacts
           .filter(({ label }) => label !== currentUser)
           .map(({ label }) => (
             <li

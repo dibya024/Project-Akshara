@@ -54,7 +54,7 @@
   cursor: pointer;
 }
 
-.nav-items.active{
+.nav-items.active {
   background-color: #333333;
 }
 
@@ -104,4 +104,26 @@
   cursor: pointer;
   border-color: #71717a;
   background-color: rgba(77, 93, 108, 0.788);
+}
+
+.sidebar-media-option {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: transparent;
+  color: #77778c;
+  box-shadow: none;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.sidebar-media-option.active {
+  background: #ffffff;
+  color: #3b3b55;
+  box-shadow: 0 2px 8px rgba(30, 30, 60, 0.12);
+  font-weight: 600;
 }

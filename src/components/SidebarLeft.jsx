@@ -35,6 +35,7 @@ const SidebarLeft = ({
   mediaMode,
   setMediaMode,
   isLoggedin,
+  setDetailedChat,
 }) => {
   const [width, setWidth] = useState(260);
   const [openLogInPage, setOpenLogInPage] = useState(false);
@@ -69,7 +70,6 @@ const SidebarLeft = ({
     setOpenLogInPage(true);
   };
 
-
   useEffect(() => {
     const handlePointerMove = (event) => {
       if (!isResizing.current) return;
@@ -91,6 +91,22 @@ const SidebarLeft = ({
     };
   }, []);
 
+   const changeMediaModeToPrivate = () => {
+    if (!mediaMode) {
+      setMediaMode(true);
+    }
+  };
+
+  const changeMediaModeToSocial = () => {
+    setDetailedChat(null);
+    setMyProfile(false);
+    setLeftBarItems(null);
+
+    if (mediaMode) {
+      setMediaMode(false);
+    }
+  };
+
   return (
     <aside
       ref={sidebarRef}
@@ -100,6 +116,22 @@ const SidebarLeft = ({
       <div className="sidebar-brand">
         <h1>Akshara</h1>
       </div>
+
+      <div className="flex gap-4">
+        <button
+          className="home-mode-button home-mode-button-private"
+          onClick={changeMediaModeToPrivate}
+        >
+          Private
+        </button>
+        <button
+          className="home-mode-button home-mode-button-social"
+          onClick={changeMediaModeToSocial}
+        >
+          Social
+        </button>
+      </div>
+
       {!isLoggedin ? (
         <>
           <h1>Log in to continue</h1>
@@ -184,7 +216,10 @@ const SidebarLeft = ({
       )}
 
       {openSignUpPage && (
-        <SignUpPage setOpenSignUpPage={setOpenSignUpPage} setOpenLogInPage={setOpenLogInPage} />
+        <SignUpPage
+          setOpenSignUpPage={setOpenSignUpPage}
+          setOpenLogInPage={setOpenLogInPage}
+        />
       )}
     </aside>
   );

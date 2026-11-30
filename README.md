@@ -1,28 +1,32 @@
 # Akshara
 
-Akshara is a responsive social and messaging dashboard built with React and Vite. It combines a private chat workspace with a social-style home experience in a dark, desktop-focused interface.
+Akshara is a social and messaging dashboard built with React and Vite. It provides a private chat workspace and a social feed in a responsive, dark interface.
+
+## Overview
+
+Akshara combines private conversations, community posts, contact management, profiles, settings, and media views in one application. The interface can switch between **Private** and **Social** modes.
 
 ## Features
 
-- Private and social interface modes
+- Private and social workspace modes
+- Recent chat and contact views
+- Detailed conversation panel
+- Social home feed and post-owner view
+- Profile and settings pages
+- Media and files sections
+- Login and signup dialogs
+- Password visibility controls
 - Resizable left and right sidebars
-- Recent conversation and contact views
-- Detailed chat panel
-- Profile, settings, media, and files sections
-- Login and signup popup dialogs
-- Password visibility controls and accessible form states
-- Orange and aqua visual system with mobile-friendly layouts
-- Lucide icon set
+- React Router navigation
+- Responsive layout with Lucide icons
 
-## Interface
+## Interface areas
 
-The application is organized into three main areas:
+- **Left sidebar:** Workspace mode controls, navigation, profile access, authentication dialogs, and resizing
+- **Main workspace:** Chats, contacts, profile, settings, media, and social content
+- **Right sidebar:** Recent conversations and a resizable chat list
 
-- **Left sidebar:** Navigation, account access, profile actions, and resizable width controls
-- **Main workspace:** Private/social mode switcher, profiles, settings, media, contacts, and chat content
-- **Right sidebar:** Recent conversations and a resizable chat-list area
-
-Authentication is currently a frontend demonstration. Login and signup submissions do not connect to a backend or create persistent accounts yet.
+> Authentication, messaging, uploads, and social data are currently frontend demonstrations. The app is not connected to a backend and does not persist accounts or content.
 
 ## Tech Stack
 
@@ -36,18 +40,27 @@ Authentication is currently a frontend demonstration. Login and signup submissio
 - Socket.IO client
 - Bootstrap
 
-The project also includes server-oriented dependencies such as Express, Mongoose, JWT, bcrypt, and Cloudinary, but the current UI does not require a backend for local use.
+The dependencies also include server-oriented packages such as Express, Mongoose, JWT, bcrypt, and Cloudinary for planned backend integration.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18 or newer
+- Node.js 20.19+ or 22.12+
 - npm
+- Git
 
 ### Installation
 
 ```bash
+npm install
+```
+
+Or clone and install the project:
+
+```bash
+git clone https://github.com/dibya024/Project-Akshara.git
+cd Project-Akshara
 npm install
 ```
 
@@ -57,7 +70,7 @@ npm install
 npm run dev
 ```
 
-Open the address shown by Vite, normally:
+Open the local address printed by Vite, usually:
 
 ```text
 http://localhost:5173
@@ -75,7 +88,7 @@ npm run build
 npm run preview
 ```
 
-### Lint
+### Run the linter
 
 ```bash
 npm run lint
@@ -89,19 +102,24 @@ src/
 │   ├── LoginPage.jsx
 │   ├── SignUpPage.jsx
 │   └── authentication.css
+├── combinedComponents/
+│   └── ParentHomePage.jsx
 ├── components/
 │   ├── AllContacts.jsx
 │   ├── DetailedChat.jsx
-│   ├── HomePage.jsx
 │   ├── MediaAndFiles.jsx
 │   ├── MyProfilePage.jsx
+│   ├── PrivateHomePage.jsx
 │   ├── RecentChats.jsx
 │   ├── RightSidebar.jsx
 │   ├── Settings.jsx
-│   └── SidebarLeft.jsx
+│   ├── SidebarLeft.jsx
+│   └── WideChatView.jsx
 ├── CSS/
 ├── socialComponents/
-│   └── HomeSocial.jsx
+│   ├── HomeSocial.jsx
+│   ├── PostOwnerPage.jsx
+│   └── SocialHomePage.jsx
 ├── socialCSS/
 ├── App.jsx
 ├── App.css
@@ -109,9 +127,23 @@ src/
 └── index.css
 ```
 
+## Frontend Routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Default private or social home view |
+| `/myProfile` | User profile |
+| `/private/all-contacts` | Private contacts |
+| `/private/chats` | Private chats |
+| `/private/media-and-files` | Private media and files |
+| `/private/settings` | Private settings |
+| `/social/media-and-files` | Social media and files |
+| `/social/settings` | Social settings |
+| `/social/post-owner/akshar-community` | Community post-owner page |
+
 ## Development Status
 
-The visual workspace and navigation are implemented. Authentication, real-time messaging, media uploads, and persistent social data remain areas for backend integration.
+The application shell, navigation, page layouts, and interactive dialogs are implemented. Authentication, real-time messaging, media uploads, and persistent social data still require backend integration.
 
 ## Author
 

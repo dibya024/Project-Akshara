@@ -1,0 +1,125 @@
+import React from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+
+import SidebarLeft from "./SidebarLeft";
+import RightSidebar from "./RightSidebar";
+import DetailedChat from "./DetailedChat";
+import MyProfilePage from "./MyProfilePage";
+import MediaAndFiles from "./MediaAndFiles";
+import SettingsPage from "./Settings";
+import AllContacts from "./AllContacts";
+import WideChatView from "./WideChatView";
+
+import "../CSS/homePage.css";
+
+const socialPaths = {
+  Home: "/",
+  "All Contacts": "./private/all-contacts",
+  Chats: "./private/chats",
+  "Media & Files": "/private/media-and-files",
+  Settings: "/private/settings",
+};
+
+const PrivateHomePage = ({
+  currentUser,
+  detailedChat,
+  setDetailedChat,
+  myProfile,
+  setMyProfile,
+  leftBarItems,
+  setLeftBarItems,
+  mediaMode,
+  setMediaMode,
+  isLoggedin,
+}) => {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  const handlMyProfileChange = (isOpen) => {
+    setMyProfile(isOpen);
+    if (isOpen) {
+      setDetailedChat(null);
+      navigate("/myProfile");
+    }
+    setLeftBarItems(null);
+  };
+
+  const handleDetailedChatChange = (chat) => {
+    setDetailedChat(chat);
+    if (chat) setMyProfile(false);
+    setLeftBarItems(null);
+  };
+
+  const handleLeftBarItems = (page) => {
+    navigate(socialPaths[page] ?? "/");
+    setLeftBarItems(page);
+    setDetailedChat(null);
+    setMyProfile(false);
+  };
+
+  let mainContent;
+
+  switch (pathname) {
+    case "/myProfile":
+      mainContent = <MyProfilePage />;
+      break;
+    case socialPaths["Media & Files"]:
+      mainContent = <MediaAndFiles />;
+      break;
+    case socialPaths["All Contacts"]:
+      mainContent = <AllContacts />;
+      break;
+    case socialPaths.Settings:
+      mainContent = <SettingsPage />;
+      break;
+
+    default:
+      mainContent = (
+        <WideChatView
+          isLoggedin={isLoggedin}
+          currentUser={currentUser}
+          onSelectChat={handleDetailedChatChange}
+        />
+      );
+  }
+
+  return (
+    <div className="flex h-screen overflow-hidden bg-black text-white justify-between">
+      <SidebarLeft
+        myProfile={myProfile}
+        leftBarItems={leftBarItems}
+        setLeftBarItems={handleLeftBarItems}
+        setMyProfile={handlMyProfileChange}
+        mediaMode={mediaMode}
+        setMediaMode={setMediaMode}
+        isLoggedin={isLoggedin}
+        setDetailedChat={setDetailedChat}
+      />
+      <main className="flex-1 min-w-0 p-15 overflow-y-auto hide-scrollbar">
+        {!detailedChat && myProfile && pathname === "/myProfile" && (
+          <MyProfilePage />
+        )}
+        {!myProfile && detailedChat && (
+          <DetailedChat
+            currentUser={currentUser}
+            contactName={detailedChat}
+            mediaMode={mediaMode}
+            setMediaMode={setMediaMode}
+          />
+        )}
+
+        {!detailedChat && !myProfile && isLoggedin && mainContent}
+      </main>
+      <RightSidebar
+        currentUser={currentUser}
+        detailedChat={detailedChat}
+        setDetailedChat={handleDetailedChatChange}
+        mediaMode={mediaMode}
+        setMediaMode={setMediaMode}
+        isLoggedin={isLoggedin}
+      />
+    </div>
+  );
+};
+
+export default PrivateHomePage;
