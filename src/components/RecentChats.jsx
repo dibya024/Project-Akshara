@@ -13,13 +13,14 @@ const RecentChats = ({
   setMediaMode,
 }) => {
   const [profileInfo, setProfileInfo] = useState(null);
+  const contacts = chatContacts.filter(({ label }) => label !== currentUser);
 
   // const recentChats = ["Dibya", "Pradeep"].filter(
   //   (name) => name !== currentUser,
   // );
 
   const handleDetailChat = (name) => {
-    if (!mediaMode){
+    if (!mediaMode) {
       setMediaMode(true);
     }
     setDetailedChat(name);
@@ -32,59 +33,29 @@ const RecentChats = ({
   return (
     <section className="recent-chats" aria-label="Recent chats">
       <ul className="recent-chats-list">
-        {/* {recentChats.map((name) => (
+        {contacts.map(({ label }) => (
           <li
-            className={`recent-chat ${detailedChat === name ? "active" : ""}`}
-            key={name}
-            onClick={() => handleDetailChat(name)}
+            className={`recent-chat ${detailedChat === label ? "active" : ""}`}
+            key={label}
           >
             <button
-              className="recent-chat-open transition-transform duration-900 ease-in-out hover:scale-101 "
+              className="recent-chat-open"
               type="button"
+              onClick={() => handleDetailChat(label)}
+              aria-pressed={detailedChat === label}
             >
-              <span className="recent-chat-name ">{name}</span>
+              <span className="recent-chat-name">{label}</span>
             </button>
             <button
               className="recent-chat-avatar"
               type="button"
-              aria-label={`View ${name}'s profile`}
-              onClick={(event) => {
-                event.stopPropagation();
-                handleAvatarInfo(name);
-              }}
+              aria-label={`View ${label}'s profile`}
+              onClick={() => handleAvatarInfo(label)}
             >
-              <UserRound size={20} />
+              <UserRound size={20} aria-hidden="true" />
             </button>
           </li>
-        ))} */}
-
-        {chatContacts
-          .filter(({ label }) => label !== currentUser)
-          .map(({ label }) => (
-            <li
-              className={`recent-chat ${detailedChat === label ? "active" : ""}`}
-              key={label}
-              onClick={() => handleDetailChat(label)}
-            >
-              <button
-                className="recent-chat-open transition-transform duration-900 ease-in-out hover:scale-101 "
-                type="button"
-              >
-                <span className="recent-chat-name ">{label}</span>
-              </button>
-              <button
-                className="recent-chat-avatar"
-                type="button"
-                aria-label={`View ${label}'s profile`}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  handleAvatarInfo(label);
-                }}
-              >
-                <UserRound size={20} />
-              </button>
-            </li>
-          ))}
+        ))}
       </ul>
 
       {profileInfo && (

@@ -16,7 +16,7 @@
 
 .wide-chat-view__eyebrow {
   margin: 0 0 6px;
-  color: #67e8f9;
+  color: orange;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -67,7 +67,7 @@
 
 .wide-chat-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(103, 232, 249, 0.65);
+  border-color: rgba(247, 158, 5, 0.65);
   background: #202024;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
 }
@@ -88,7 +88,7 @@
   border: 1px solid #3f4b52;
   border-radius: 50%;
   background: #242f36;
-  color: #67e8f9;
+  color: orange;
 }
 
 .wide-chat-card__name {

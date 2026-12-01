@@ -101,6 +101,7 @@ const PrivateHomePage = ({
         )}
         {!myProfile && detailedChat && (
           <DetailedChat
+            key={`${currentUser}:${detailedChat}`}
             currentUser={currentUser}
             contactName={detailedChat}
             mediaMode={mediaMode}

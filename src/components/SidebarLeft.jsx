@@ -6,7 +6,8 @@ import {
   Users,
   File,
   MessageCircle,
-  X,
+  LockKeyhole,
+  Globe2,
 } from "lucide-react";
 
 import LoginPage from "../Authentication/LoginPage";
@@ -91,10 +92,11 @@ const SidebarLeft = ({
     };
   }, []);
 
-   const changeMediaModeToPrivate = () => {
-    if (!mediaMode) {
-      setMediaMode(true);
-    }
+  const changeMediaModeToPrivate = () => {
+    setMediaMode(true);
+    setDetailedChat(null);
+    setMyProfile(false);
+    setLeftBarItems("Home");
   };
 
   const changeMediaModeToSocial = () => {
@@ -113,31 +115,48 @@ const SidebarLeft = ({
       style={{ width: `${width}px` }}
       className="left-bar-heading"
     >
-      <div className="sidebar-brand">
-        <h1>Akshara</h1>
+      <div className="sidebar-brand" aria-label="Akshara">
+        <span className="sidebar-brand-mark" aria-hidden="true">A</span>
+        <div className="sidebar-brand-copy">
+          <h1>Akshara</h1>
+          <span>{mediaMode ? "Private space" : "Social space"}</span>
+        </div>
       </div>
 
-      <div className="flex gap-4">
+      <div className="sidebar-mode-switch" aria-label="Choose workspace">
         <button
-          className="home-mode-button home-mode-button-private"
+          className={`home-mode-button ${mediaMode ? "active" : ""}`}
           onClick={changeMediaModeToPrivate}
+          aria-pressed={mediaMode}
+          title="Private"
         >
-          Private
+          <LockKeyhole size={16} aria-hidden="true" />
+          <span>Private</span>
         </button>
         <button
-          className="home-mode-button home-mode-button-social"
+          className={`home-mode-button ${!mediaMode ? "active" : ""}`}
           onClick={changeMediaModeToSocial}
+          aria-pressed={!mediaMode}
+          title="Social"
         >
-          Social
+          <Globe2 size={16} aria-hidden="true" />
+          <span>Social</span>
         </button>
       </div>
 
       {!isLoggedin ? (
-        <>
-          <h1>Log in to continue</h1>
-        </>
+        <div className="sidebar-logged-out">
+          <div className="sidebar-empty-icon">
+            <LockKeyhole size={22} aria-hidden="true" />
+          </div>
+          <strong>Welcome back</strong>
+          <p>Sign in to access your conversations.</p>
+        </div>
       ) : (
         <>
+          <div className="sidebar-section-heading">
+            <span>Workspace</span>
+          </div>
           <nav className="sidebar-navigation" aria-label="Main navigation">
             {mediaMode
               ? navItems.map((item) => {
@@ -145,13 +164,15 @@ const SidebarLeft = ({
                   return (
                     <button
                       className={`nav-items ${leftBarItems === item.label ? "active" : ""}`}
-                      style={{ width: `${width - 30}px` }}
                       key={item.label}
-                      href={item.href}
                       onClick={() => handleLeftBarItemChange(item.label)}
+                      aria-current={leftBarItems === item.label ? "page" : undefined}
+                      title={item.label}
                     >
-                      <Icon size={24} aria-hidden="true" />
-                      <span>{item.label}</span>
+                      <span className="nav-icon">
+                        <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
+                      </span>
+                      <span className="nav-label">{item.label}</span>
                     </button>
                   );
                 })
@@ -160,13 +181,15 @@ const SidebarLeft = ({
                   return (
                     <button
                       className={`nav-items ${leftBarItems === item.label ? "active" : ""}`}
-                      style={{ width: `${width - 30}px` }}
                       key={item.label}
-                      href={item.href}
                       onClick={() => handleLeftBarItemChange(item.label)}
+                      aria-current={leftBarItems === item.label ? "page" : undefined}
+                      title={item.label}
                     >
-                      <Icon size={24} aria-hidden="true" />
-                      <span>{item.label}</span>
+                      <span className="nav-icon">
+                        <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
+                      </span>
+                      <span className="nav-label">{item.label}</span>
                     </button>
                   );
                 })}
@@ -193,15 +216,26 @@ const SidebarLeft = ({
       {!isLoggedin ? (
         <>
           <button className="leftbar-bottom" onClick={handleLoginToAccount}>
-            <UserRound size={25} aria-hidden="true" />
-            <span>Login here</span>
+            <span className="profile-avatar">
+              <UserRound size={19} aria-hidden="true" />
+            </span>
+            <span className="profile-copy">
+              <strong>Log in</strong>
+              <small>Continue to Akshara</small>
+            </span>
           </button>
         </>
       ) : (
         <>
           <button className="leftbar-bottom" onClick={handleMyProfile}>
-            <UserRound size={25} aria-hidden="true" />
-            <span>Dibyaranjan</span>
+            <span className="profile-avatar">
+              <UserRound size={19} aria-hidden="true" />
+              <span className="profile-status" aria-label="Online" />
+            </span>
+            <span className="profile-copy">
+              <strong>Dibyaranjan</strong>
+              <small>View profile</small>
+            </span>
           </button>
         </>
       )}

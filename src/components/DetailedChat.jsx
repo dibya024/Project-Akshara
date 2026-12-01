@@ -9,6 +9,7 @@ import {
   EllipsisVertical,
 } from "lucide-react";
 
+import { getConversationId, readChatCache, writeChatCache } from "../utils/chatCache";
 import "../CSS/detailedChat.css";
 
 const DetailedChat = ({
@@ -17,14 +18,27 @@ const DetailedChat = ({
   mediaMode,
   setMediaMode,
 }) => {
+
+  const conversationId= getConversationId(currentUser, contactName);
+  const initialMessages= readChatCache(currentUser)[conversationId] ?? [];
+
   const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState(initialMessages);
+  const messageRef= useRef(initialMessages);
+
   const [status, setStatus] = useState("Connecting...");
   const [error, setError] = useState("");
 
   const [profileInfo, setProfileInfo] = useState(null);
 
   const socketRef = useRef(null);
+
+  const saveCachedMessages= (updatedMessages) => {
+    const cache= readChatCache(currentUser);
+    writeChatCache(currentUser, {
+      ...cache, [conversationId]:updatedMessages,
+    });
+  };
 
   useEffect(() => {
     const socket = io("http://localhost:5000");
@@ -41,11 +55,16 @@ const DetailedChat = ({
     });
 
     socket.on("chatHistory", (history) => {
+      messageRef.current= history;
       setMessages(history);
+      saveCachedMessages(history);
     });
 
     socket.on("newMessage", (newMessage) => {
-      setMessages((current) => [...current, newMessage]);
+      const updatedMessages= [...messageRef.current, newMessage];
+      messageRef.current= updatedMessages;
+      setMessages(updatedMessages);
+      saveCachedMessages(updatedMessages);
     });
 
     socket.on("chatError", (message) => {
@@ -156,7 +175,7 @@ const DetailedChat = ({
           type="submit"
           aria-label="Send message"
         >
-          <Send size={18} />
+          <Send size={20} />
         </button>
       </form>
 

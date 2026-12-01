@@ -25,13 +25,13 @@ function App() {
     }
   }, [navigate]);
 
-  // const currentUser =
-  //   new URLSearchParams(window.location.search).get("user") === "Pradeep"
-  //     ? "Pradeep"
-  //     : "Dibya";
-  const currentUser = "Pradeep";
+  const currentUser =
+    new URLSearchParams(window.location.search).get("user") === "Pradeep"
+      ? "Pradeep"
+      : "Dibya";
+  // const currentUser = "Pradeep";
 
-  const isLoggedin = false;
+  const isLoggedin = true;
 
   return (
     <>

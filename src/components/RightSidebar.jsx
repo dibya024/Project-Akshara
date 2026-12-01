@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { MessageCircle, UserRound } from "lucide-react";
 
 import RecentChats from "./RecentChats";
 
@@ -26,6 +27,17 @@ const RightSidebar = ({
       Math.min(450, Math.max(200, currentWidth + amount)),
     );
   };
+
+  const renderBrand = () => (
+    <div className="right-sidebar-brand">
+      <span className="right-sidebar-brand-mark" aria-hidden="true">
+        <MessageCircle size={19} strokeWidth={2} />
+      </span>
+      <div className="right-sidebar-brand-copy">
+        <h1>Vartaa</h1>
+      </div>
+    </div>
+  );
 
   useEffect(() => {
     const handlePointerMove = (event) => {
@@ -58,18 +70,20 @@ const RightSidebar = ({
     >
       {!isLoggedin ? (
         <>
-          <div className="right-sidebar-brand">
-            <h1>Vartaa</h1>
+          {renderBrand()}
+          <div className="right-sidebar-login-prompt">
+            <span className="right-sidebar-login-icon" aria-hidden="true">
+              <UserRound size={21} />
+            </span>
+            <strong>Sign in to continue</strong>
+            <p>Log in to see your conversations and connect with people.</p>
           </div>
-          <h1>Login to your account to continue</h1>
         </>
       ) : (
         <>
-          <div className="right-sidebar-brand">
-            <h1>Vartaa</h1>
-          </div>
+          {renderBrand()}
 
-          <div>
+          <div className="right-sidebar-content">
             <RecentChats
               currentUser={currentUser}
               detailedChat={detailedChat}
