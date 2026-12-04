@@ -14,6 +14,8 @@ const ParentHomePage = ({
   mediaMode,
   setMediaMode,
   isLoggedin,
+  onLogin,
+  onLogout,
 }) => {
   return (
     <>
@@ -30,6 +32,8 @@ const ParentHomePage = ({
             mediaMode={mediaMode}
             setMediaMode={setMediaMode}
             isLoggedin={isLoggedin}
+            onLogin={onLogin}
+            onLogout={onLogout}
           />
         </>
       ) : (
@@ -45,6 +49,7 @@ const ParentHomePage = ({
             mediaMode={mediaMode}
             setMediaMode={setMediaMode}
             isLoggedin={isLoggedin}
+            onLogin={onLogin}
           />
         </>
       )}

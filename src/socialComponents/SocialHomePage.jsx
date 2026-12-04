@@ -3,11 +3,13 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import SidebarLeft from "../components/SidebarLeft";
 import RightSidebar from "../components/RightSidebar";
-import MyProfilePage from "../components/MyProfilePage";
+import SocialProfilePage from "./SocialProfilePage";
 import MediaAndFiles from "../components/MediaAndFiles";
 import SettingsPage from "../components/Settings";
 import HomeSocial from "./HomeSocial";
 import PostOwnerPage from "./PostOwnerPage";
+import OwnerProfessionPage from "./OwnerProfessionPage";
+import OwnerPersonalPage from "./OwnerPersonalPage";
 
 import "../CSS/homePage.css";
 
@@ -28,6 +30,7 @@ const SocialHomePage = ({
   mediaMode,
   setMediaMode,
   isLoggedin,
+  onLogin,
 }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -36,7 +39,7 @@ const SocialHomePage = ({
     setMyProfile(isOpen);
     if (isOpen) {
       setDetailedChat(null);
-      navigate("/myProfile");
+      navigate("/mySocialProfile");
     }
     setLeftBarItems(null);
   };
@@ -58,8 +61,8 @@ const SocialHomePage = ({
   let mainContent;
 
   switch (pathname) {
-    case "/myProfile":
-      mainContent = <MyProfilePage />;
+    case "/mySocialProfile":
+      mainContent = <SocialProfilePage currentUser={currentUser} />;
       break;
     case socialPaths["Media & Files"]:
       mainContent = <MediaAndFiles />;
@@ -69,6 +72,12 @@ const SocialHomePage = ({
       break;
     case "/social/post-owner/akshar-community":
       mainContent = <PostOwnerPage />;
+      break;
+    case "/social/owner-professional-page/akshar-community":
+      mainContent = <OwnerProfessionPage />;
+      break;
+    case "/social/owner-personal-page/akshar-community":
+      mainContent = <OwnerPersonalPage currentUser={currentUser} />;
       break;
     default:
       mainContent = (
@@ -86,6 +95,7 @@ const SocialHomePage = ({
         mediaMode={mediaMode}
         setMediaMode={setMediaMode}
         isLoggedin={isLoggedin}
+        onLogin={onLogin}
       />
       <main className="flex-1 min-w-0 p-15 overflow-y-auto hide-scrollbar">
         {mainContent}

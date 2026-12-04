@@ -1,17 +1,37 @@
-import React from "react";
+import React, { useState } from "react";
 import { X, ArrowRight } from "lucide-react";
+
 import "./authentication.css";
+import { loginAccount } from "../api/auth";
 
 const LoginPage = ({
   setOpenLogInPage,
   loginMessage,
   setLoginMessage,
   setOpenSignUpPage,
-  
+  onLogin,
 }) => {
-  const handleLoginSubmit = (event) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleLoginSubmit = async (event) => {
     event.preventDefault();
-    setLoginMessage("Login isn't connected to an account service yet.");
+    const formData = new FormData(event.currentTarget);
+
+    setLoginMessage("");
+    setIsSubmitting(true);
+
+    try {
+      const user = await loginAccount({
+        email: formData.get("email"),
+        password: formData.get("password"),
+      });
+      onLogin(user);
+      setOpenLogInPage(false);
+    } catch (error) {
+      setLoginMessage(error instanceof Error ? error.message : "Login failed");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleCreateNewAccount = () => {
@@ -75,9 +95,9 @@ const LoginPage = ({
             />
           </div>
 
-          <button className="auth-submit" type="submit">
-            <span>Sign in</span>
-            <ArrowRight size={17} />
+          <button className="auth-submit" type="submit" disabled={isSubmitting}>
+            <span>{isSubmitting ? "Signing you in..." : "Sign in"}</span>
+            <ArrowRight size={18} />
           </button>
 
           {loginMessage && (

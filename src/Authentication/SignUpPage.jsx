@@ -1,23 +1,43 @@
 import React, { useState } from "react";
 import { X, ArrowRight, Eye, EyeOff } from "lucide-react";
+
 import "./authentication.css";
+import { signUpAccount } from "../api/auth";
 
 const SignUpPage = ({ setOpenSignUpPage, setOpenLogInPage }) => {
   const [showPassword, setShowPassword] = useState(false);
+  const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSignUpSubmit = (event) => {
+  const handleSignUpSubmit = async (event) => {
     event.preventDefault();
 
+    const form = event.currentTarget;
     const formData = new FormData(event.currentTarget);
+    const password = formData.get("password");
 
-    const userData = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      password: formData.get("password"),
-    };
+    if (password !== formData.get("passwordConfirm")) {
+      setMessage("Passwords donot match!");
+      return;
+    }
+    setIsSubmitting(true);
+    setMessage("");
 
-    // Connect your signup API here.
-    console.log(userData);
+    try {
+      const userData = await signUpAccount({
+        name: formData.get("name"),
+        email: formData.get("email"),
+        password,
+      });
+      setMessage(`Account created successfuly for ${userData.email}.`);
+      form.reset();
+    } catch (error) {
+      setMessage(
+        error instanceof Error ? error.message : "Couldnot create account!",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -106,12 +126,12 @@ const SignUpPage = ({ setOpenSignUpPage, setOpenLogInPage }) => {
           </div>
 
           <div className="auth-field">
-            <label htmlFor="signup-password">Verify Password</label>
+            <label htmlFor="signup-password-confirm">Verify Password</label>
 
             <div className="password-input-wrapper">
               <input
-                id="signup-password"
-                name="password"
+                id="signup-password-confirm"
+                name="passwordConfirm"
                 type={showPassword ? "text" : "password"}
                 autoComplete="new-password"
                 placeholder="Enter your new password"
@@ -131,13 +151,17 @@ const SignUpPage = ({ setOpenSignUpPage, setOpenLogInPage }) => {
             </div>
           </div>
 
-          <button className="auth-submit" type="submit">
+          <button className="auth-submit" type="submit" disabled={isSubmitting}>
             <span>Create account</span>
             <ArrowRight size={17} />
           </button>
+          {message && (
+            <p className="auth-message" role="status">
+              {message}
+            </p>
+          )}
         </form>
 
-        {/* Bottom */}
         <div className="signup-bottom">
           Already have an account?
           <button

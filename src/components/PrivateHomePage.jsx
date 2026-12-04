@@ -4,7 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import SidebarLeft from "./SidebarLeft";
 import RightSidebar from "./RightSidebar";
 import DetailedChat from "./DetailedChat";
-import MyProfilePage from "./MyProfilePage";
+import PrivateProfilePage from "./PrivateProfilePage";
 import MediaAndFiles from "./MediaAndFiles";
 import SettingsPage from "./Settings";
 import AllContacts from "./AllContacts";
@@ -31,6 +31,8 @@ const PrivateHomePage = ({
   mediaMode,
   setMediaMode,
   isLoggedin,
+  onLogin,
+  onLogout,
 }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -39,7 +41,7 @@ const PrivateHomePage = ({
     setMyProfile(isOpen);
     if (isOpen) {
       setDetailedChat(null);
-      navigate("/myProfile");
+      navigate("/myPrivateProfile");
     }
     setLeftBarItems(null);
   };
@@ -60,8 +62,8 @@ const PrivateHomePage = ({
   let mainContent;
 
   switch (pathname) {
-    case "/myProfile":
-      mainContent = <MyProfilePage />;
+    case "/myPrivateProfile":
+      mainContent = <PrivateProfilePage onLogout={onLogout} />;
       break;
     case socialPaths["Media & Files"]:
       mainContent = <MediaAndFiles />;
@@ -94,10 +96,11 @@ const PrivateHomePage = ({
         setMediaMode={setMediaMode}
         isLoggedin={isLoggedin}
         setDetailedChat={setDetailedChat}
+        onLogin={onLogin}
       />
       <main className="flex-1 min-w-0 p-15 overflow-y-auto hide-scrollbar">
-        {!detailedChat && myProfile && pathname === "/myProfile" && (
-          <MyProfilePage />
+        {!detailedChat && myProfile && pathname === "/myPrivateProfile" && (
+          <PrivateProfilePage onLogout={onLogout} />
         )}
         {!myProfile && detailedChat && (
           <DetailedChat

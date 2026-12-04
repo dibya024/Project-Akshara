@@ -37,6 +37,7 @@ const SidebarLeft = ({
   setMediaMode,
   isLoggedin,
   setDetailedChat,
+  onLogin,
 }) => {
   const [width, setWidth] = useState(260);
   const [openLogInPage, setOpenLogInPage] = useState(false);
@@ -116,7 +117,9 @@ const SidebarLeft = ({
       className="left-bar-heading"
     >
       <div className="sidebar-brand" aria-label="Akshara">
-        <span className="sidebar-brand-mark" aria-hidden="true">A</span>
+        <span className="sidebar-brand-mark" aria-hidden="true">
+          A
+        </span>
         <div className="sidebar-brand-copy">
           <h1>Akshara</h1>
           <span>{mediaMode ? "Private space" : "Social space"}</span>
@@ -166,7 +169,9 @@ const SidebarLeft = ({
                       className={`nav-items ${leftBarItems === item.label ? "active" : ""}`}
                       key={item.label}
                       onClick={() => handleLeftBarItemChange(item.label)}
-                      aria-current={leftBarItems === item.label ? "page" : undefined}
+                      aria-current={
+                        leftBarItems === item.label ? "page" : undefined
+                      }
                       title={item.label}
                     >
                       <span className="nav-icon">
@@ -183,7 +188,9 @@ const SidebarLeft = ({
                       className={`nav-items ${leftBarItems === item.label ? "active" : ""}`}
                       key={item.label}
                       onClick={() => handleLeftBarItemChange(item.label)}
-                      aria-current={leftBarItems === item.label ? "page" : undefined}
+                      aria-current={
+                        leftBarItems === item.label ? "page" : undefined
+                      }
                       title={item.label}
                     >
                       <span className="nav-icon">
@@ -246,6 +253,7 @@ const SidebarLeft = ({
           loginMessage={loginMessage}
           setLoginMessage={setLoginMessage}
           setOpenSignUpPage={setOpenSignUpPage}
+          onLogin={onLogin}
         />
       )}
 

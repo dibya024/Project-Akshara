@@ -35,7 +35,7 @@
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
 }
 
-.personality-status {
+.professional-status {
   display: grid;
   width: 42px;
   height: 42px;
@@ -48,9 +48,9 @@
   font-weight: 700;
 }
 
-.personality-status:hover {
-  border-color: orange;
-  box-shadow: 0 0 15px 0 orange;
+.professional-status:hover {
+  border-color: cyan;
+  box-shadow: 0 0 15px 0 cyan;
 }
 
 .post-owner {
@@ -77,8 +77,8 @@
 .profile-image:hover {
   transform: scale(1.01);
   transition: transform 150ms ease;
-  border-color: aqua;
-  box-shadow: 0 0 15px 0 aqua;
+  border-color: orange;
+  box-shadow: 0 0 15px 0 orange;
 }
 
 .post-author-details {

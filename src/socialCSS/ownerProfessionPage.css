@@ -1,0 +1,411 @@
+.owner-profession-page {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 26px;
+  box-sizing: border-box;
+  color: #f4f4f5;
+}
+
+.owner-profession-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 4px 2px 24px;
+  border-bottom: 1px solid #30343b;
+}
+
+.owner-profession-page__eyebrow,
+.owner-profession-page__profile-label,
+.owner-profession-page__section-label {
+  margin: 0;
+  color: #67e8f9;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.owner-profession-page__header h1 {
+  margin: 8px 0 0;
+  color: #f4f4f5;
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 740;
+  letter-spacing: -0.035em;
+}
+
+.owner-profession-page__intro {
+  max-width: 620px;
+  margin: 9px 0 0;
+  color: #a1a1aa;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.owner-profession-page__monogram {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+  place-items: center;
+  border: 1px solid rgba(103, 232, 249, 0.25);
+  border-radius: 16px;
+  background: rgba(34, 211, 238, 0.08);
+  color: #a5f3fc;
+  font-size: 1.1rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+}
+
+.owner-profession-page__profile {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 26px;
+  margin-top: 22px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(103, 232, 249, 0.08), transparent 40%),
+    #18181b;
+}
+
+.owner-profession-page__profile-top {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.owner-profession-page__avatar {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  place-items: center;
+  border: 1px solid rgba(103, 232, 249, 0.38);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #17323a, #252737);
+  color: #a5f3fc;
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.owner-profession-page__profile-copy {
+  min-width: 0;
+}
+
+.owner-profession-page__profile-copy h2 {
+  margin: 7px 0 0;
+  color: #f4f4f5;
+  font-size: 1.35rem;
+  font-weight: 720;
+  letter-spacing: -0.025em;
+}
+
+.owner-profession-page__title {
+  margin: 6px 0 0;
+  color: #d4d4d8;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.owner-profession-page__title span {
+  padding: 0 3px;
+  color: #67e8f9;
+}
+
+.owner-profession-page__profile-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.owner-profession-page__profile-details > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 0.78rem;
+}
+
+.owner-profession-page__profile-details > p:first-child svg {
+  flex: 0 0 auto;
+  color: #67e8f9;
+}
+
+.owner-profession-page__profile-details .owner-profession-page__bio {
+  margin: 0;
+  color: #d4d4d8;
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+.owner-profession-page__notice {
+  margin: 14px 0 0;
+  padding: 10px 13px;
+  border-left: 2px solid #67e8f9;
+  background: rgba(34, 211, 238, 0.055);
+  color: #a1a1aa;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.owner-profession-page__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  align-items: start;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.owner-profession-page__main,
+.owner-profession-page__sidebar {
+  display: grid;
+  min-width: 0;
+  gap: 18px;
+}
+
+.owner-profession-page__card,
+.owner-profession-page__statement {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 15px;
+  background: #18181b;
+}
+
+.owner-profession-page__card {
+  padding: 21px;
+}
+
+.owner-profession-page__section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.owner-profession-page__section-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border: 1px solid rgba(103, 232, 249, 0.16);
+  border-radius: 11px;
+  background: rgba(34, 211, 238, 0.07);
+  color: #67e8f9;
+}
+
+.owner-profession-page__section-heading h2 {
+  margin: 4px 0 0;
+  color: #f4f4f5;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.owner-profession-page__section-label {
+  font-size: 0.63rem;
+}
+
+.owner-profession-page__timeline {
+  position: relative;
+  display: grid;
+  gap: 15px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.owner-profession-page__timeline::before {
+  position: absolute;
+  top: 10px;
+  bottom: 20px;
+  left: 7px;
+  width: 1px;
+  background: #3f3f46;
+  content: "";
+}
+
+.owner-profession-page__timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.owner-profession-page__timeline-marker {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  margin: 5px 0 0 3px;
+  border: 2px solid #71717a;
+  border-radius: 50%;
+  background: #18181b;
+}
+
+.owner-profession-page__timeline-item.is-current
+  .owner-profession-page__timeline-marker {
+  border-color: #67e8f9;
+  background: #67e8f9;
+  box-shadow: 0 0 0 4px rgba(103, 232, 249, 0.1);
+}
+
+.owner-profession-page__role {
+  padding: 0 0 17px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.owner-profession-page__timeline-item:last-child
+  .owner-profession-page__role {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.owner-profession-page__period {
+  margin: 0;
+  color: #67e8f9;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.owner-profession-page__role h3,
+.owner-profession-page__qualification h3 {
+  margin: 6px 0 0;
+  color: #f4f4f5;
+  font-size: 0.89rem;
+  font-weight: 680;
+}
+
+.owner-profession-page__organization {
+  margin: 4px 0 0;
+  color: #a1a1aa;
+  font-size: 0.77rem;
+}
+
+.owner-profession-page__description {
+  max-width: 660px;
+  margin: 10px 0 0;
+  color: #a1a1aa;
+  font-size: 0.79rem;
+  line-height: 1.65;
+}
+
+.owner-profession-page__qualification {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 19px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.owner-profession-page__qualification p {
+  margin: 5px 0 0;
+  color: #a1a1aa;
+  font-size: 0.78rem;
+}
+
+.owner-profession-page__qualification > span {
+  color: #a1a1aa;
+  font-size: 0.73rem;
+  white-space: nowrap;
+}
+
+.owner-profession-page__expertise {
+  display: grid;
+  gap: 11px;
+  margin: 19px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.owner-profession-page__expertise li {
+  position: relative;
+  padding-left: 15px;
+  color: #d4d4d8;
+  font-size: 0.79rem;
+  line-height: 1.5;
+}
+
+.owner-profession-page__expertise li::before {
+  position: absolute;
+  top: 0.56em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #67e8f9;
+  content: "";
+}
+
+.owner-profession-page__statement {
+  padding: 21px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(103, 232, 249, 0.08), transparent 50%),
+    #18181b;
+}
+
+.owner-profession-page__statement blockquote {
+  margin: 15px 0 0;
+  color: #e4e4e7;
+  font-size: 0.87rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 850px) {
+  .owner-profession-page__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .owner-profession-page__sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .owner-profession-page {
+    padding: 16px;
+  }
+
+  .owner-profession-page__header {
+    align-items: flex-start;
+    padding-bottom: 18px;
+  }
+
+  .owner-profession-page__monogram {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+    border-radius: 13px;
+    font-size: 0.9rem;
+  }
+
+  .owner-profession-page__profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .owner-profession-page__avatar {
+    width: 60px;
+    height: 60px;
+    flex-basis: 60px;
+  }
+
+  .owner-profession-page__sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .owner-profession-page__card,
+  .owner-profession-page__statement {
+    padding: 17px;
+  }
+}
+

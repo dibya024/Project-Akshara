@@ -13,8 +13,7 @@ import {
 } from "lucide-react";
 
 const HomeSocial = ({ mediaMode, setMediaMode }) => {
-
-  const navigate= useNavigate();
+  const navigate = useNavigate();
 
   const changeMediaModeToPrivate = () => {
     if (!mediaMode) {
@@ -26,13 +25,22 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
     navigate("/social/post-owner/akshar-community");
   };
 
+  const handleProfessionalStatusPage = () => {
+    navigate("/social/owner-professional-page/akshar-community");
+  };
+
+  const handlePersonalStatusPage = () => {
+    navigate("/social/owner-personal-page/akshar-community");
+  };
+
   return (
     <div className="social-home-page">
       <div className="home-social-contents">
         <div className="each-content">
           <div className="post-owner">
             <button
-              className="personality-status cursor-pointer transition-transform-duration-900 ease-in-out hover:scale-101"
+              className="professional-status cursor-pointer transition-transform-duration-900 ease-in-out hover:scale-101"
+              onClick={handleProfessionalStatusPage}
               aria-hidden="true"
             >
               P
@@ -43,7 +51,11 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
             >
               <span className="post-author-name">Akshara Community</span>
             </button>
-            <button className="profile-image" aria-hidden="true">
+            <button
+              className="profile-image"
+              aria-hidden="true"
+              onClick={handlePersonalStatusPage}
+            >
               A
             </button>
           </div>
