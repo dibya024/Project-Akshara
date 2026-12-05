@@ -36,6 +36,7 @@ function App() {
       : "Dibya";
   // const currentUser = "Pradeep";
 
+
   /*Restore the login using cookies*/
   const [isAuthLoading, setIsAuthLoading] = useState(true);
   const [authError, setAuthError] = useState("");
@@ -108,6 +109,7 @@ function App() {
         isLoggedin={isLoggedin}
         onLogin={handleLogin}
         onLogout={handleLogout}
+        loginUser= {authUser}
       />
     </>
   );

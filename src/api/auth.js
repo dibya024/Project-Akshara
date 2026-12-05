@@ -60,3 +60,18 @@ export async function logOutAccount() {
     }
     return result;
 }
+
+export async function updateProfileFields({ field, value }) {
+    const response = await fetch(`${API_BASE_URL}/api/auth/profileUpdates`, {
+        method: "PATCH",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ field, value }),
+    });
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error || `Profile updatation failed (${response.status}).`);
+    }
+    return result.user;
+}

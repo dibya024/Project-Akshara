@@ -33,6 +33,7 @@ const PrivateHomePage = ({
   isLoggedin,
   onLogin,
   onLogout,
+  loginUser,
 }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -63,7 +64,9 @@ const PrivateHomePage = ({
 
   switch (pathname) {
     case "/myPrivateProfile":
-      mainContent = <PrivateProfilePage onLogout={onLogout} />;
+      mainContent = (
+        <PrivateProfilePage onLogout={onLogout} loginUser={loginUser} />
+      );
       break;
     case socialPaths["Media & Files"]:
       mainContent = <MediaAndFiles />;
@@ -100,7 +103,7 @@ const PrivateHomePage = ({
       />
       <main className="flex-1 min-w-0 p-15 overflow-y-auto hide-scrollbar">
         {!detailedChat && myProfile && pathname === "/myPrivateProfile" && (
-          <PrivateProfilePage onLogout={onLogout} />
+          <PrivateProfilePage onLogout={onLogout} loginUser={loginUser} />
         )}
         {!myProfile && detailedChat && (
           <DetailedChat

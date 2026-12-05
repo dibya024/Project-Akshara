@@ -16,6 +16,7 @@ const ParentHomePage = ({
   isLoggedin,
   onLogin,
   onLogout,
+  loginUser
 }) => {
   return (
     <>
@@ -34,6 +35,7 @@ const ParentHomePage = ({
             isLoggedin={isLoggedin}
             onLogin={onLogin}
             onLogout={onLogout}
+            loginUser={loginUser}
           />
         </>
       ) : (

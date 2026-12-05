@@ -215,6 +215,12 @@
   flex-direction: column;
 }
 
+.my-profile-error {
+  margin: 0 0 12px;
+  color: #ff8585;
+  font-size: 12px;
+}
+
 .my-profile-detail {
   display: flex;
   align-items: center;
@@ -260,6 +266,19 @@
   color: #e3e8ea;
   font-size: 13px;
   font-weight: 500;
+}
+
+.my-profile-detail-value-btn {
+  margin: 0;
+  color: #e3e8ea;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.my-profile-detail-value-btn:hover {
+  color: orange;
+  text-decoration: underline;
 }
 
 .my-profile-status-card {

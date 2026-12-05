@@ -9,38 +9,104 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+import { updateProfileFields } from "../api/auth";
+
 import "../CSS/privateProfilePage.css";
 
-const profileDetails = [
-  {
-    label: "Email address",
-    value: "Not added yet",
-    Icon: Mail,
-  },
-  {
-    label: "Phone number",
-    value: "Not added yet",
-    Icon: Phone,
-  },
-  {
-    label: "Verification Id",
-    value: "Not added yet",
-    Icon: BadgeCheck,
-  },
-  {
-    label: "Location",
-    value: "Not added yet",
-    Icon: MapPin,
-  },
-  {
-    label: "Member since",
-    value: "Member",
-    Icon: CalendarDays,
-  },
-];
+const PrivateProfilePage = ({ onLogout, loginUser }) => {
+  const [editingField, setEditingField] = useState(null);
+  const [inputVal, setInputVal] = useState("");
 
-const PrivateProfilePage = ({ onLogout }) => {
-  const [verified, setVerified] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const [savedValues, setSavedValues] = useState({
+    phoneNumber: loginUser?.phoneNumber ?? "",
+    location: loginUser?.location ?? "",
+    proofId: loginUser?.hasProofId ? "Submitted" : "",
+  });
+
+  const profileDetails = [
+    {
+      label: "Email address",
+      field: "email",
+      value: loginUser?.email ?? "",
+      editable: false,
+      Icon: Mail,
+    },
+    {
+      label: "Phone number",
+      field: "phoneNumber",
+      value: savedValues.phoneNumber,
+      editable: true,
+      Icon: Phone,
+    },
+    {
+      label: "Profile Proof Id",
+      field: "proofId",
+      value: savedValues.proofId,
+      editable: true,
+      Icon: BadgeCheck,
+    },
+    {
+      label: "Location",
+      field: "location",
+      value: savedValues.location,
+      editable: true,
+      Icon: MapPin,
+    },
+    {
+      label: "Member subscription",
+      field: "memberSubs",
+      value: "Managed by Akshara",
+      editable: false,
+      Icon: CalendarDays,
+    },
+  ];
+
+  const handleAddValueBtn = (field) => {
+    setEditingField(field);
+    setInputVal("");
+    setSaveError("");
+  };
+
+  const handleProfileValueSubmit = async (event) => {
+    event.preventDefault();
+
+    const allowedFields = ["phoneNumber", "proofId", "location"];
+    const value = inputVal.trim();
+
+    if (!editingField || !allowedFields.includes(editingField)) {
+      setSaveError("No field updated!");
+      return;
+    }
+    if (!value) {
+      setSaveError("Enter a valid value to continue!");
+      return;
+    }
+
+    setIsSaving(true);
+    setSaveError("");
+
+    try {
+      const updatedUser = await updateProfileFields({
+        field: editingField,
+        value,
+      });
+      setSavedValues({
+        phoneNumber: updatedUser.phoneNumber ?? "",
+        location: updatedUser.location ?? "",
+        proofId: updatedUser.hasProofId ? "Submitted" : "",
+      });
+      setInputVal("");
+      setEditingField(null);
+    } catch (error) {
+      setSaveError(
+        error instanceof Error ? error.message : "Unable to save profile!",
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   return (
     <main className="my-profile-page">
@@ -62,14 +128,18 @@ const PrivateProfilePage = ({ onLogout }) => {
 
           <div className="my-profile-identity-copy">
             <div className="my-profile-name-row">
-              <h2 className="my-profile-name">Your Name</h2>
+              <h2 className="my-profile-name">
+                {loginUser?.name ?? "Your Name"}
+              </h2>
               <span className="my-profile-member-badge">
                 <ShieldCheck size={13} />
                 Member
               </span>
             </div>
 
-            <p className="my-profile-username">@username</p>
+            <p className="my-profile-username">
+              @{loginUser?.name ?? "member"}
+            </p>
 
             <p className="my-profile-bio">
               Add a short introduction to let people know a little about you.
@@ -93,7 +163,13 @@ const PrivateProfilePage = ({ onLogout }) => {
           </div>
 
           <div className="my-profile-details">
-            {profileDetails.map(({ label, value, Icon }) => (
+            {saveError && (
+              <p role="alert" className="my-profile-error">
+                {saveError}
+              </p>
+            )}
+
+            {profileDetails.map(({ label, field, value, editable, Icon }) => (
               <div
                 key={label}
                 className="my-profile-detail flex justify-between"
@@ -105,12 +181,46 @@ const PrivateProfilePage = ({ onLogout }) => {
 
                   <div className="my-profile-detail-copy">
                     <p className="my-profile-detail-label">{label}</p>
-                    <p className="my-profile-detail-value">{value}</p>
+                    {editingField === field ? (
+                      <form onSubmit={handleProfileValueSubmit}>
+                        <input
+                          value={inputVal}
+                          onChange={(event) => setInputVal(event.target.value)}
+                          type={field === "phoneNumber" ? "tel" : "text"}
+                          autoComplete="off"
+                          required
+                        />
+                        <button type="submit" disabled={isSaving}>
+                          {isSaving ? "Saving..." : "Save"}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isSaving}
+                          onClick={() => {
+                            setEditingField(null);
+                            setInputVal("");
+                            setSaveError("");
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      </form>
+                    ) : value ? (
+                      <p className="my-profile-detail-value">{value}</p>
+                    ) : (
+                      editable ? (
+                        <button
+                          type="button"
+                          className="my-profile-detail-value-btn"
+                          onClick={() => handleAddValueBtn(field)}
+                        >
+                          Click to add
+                        </button>
+                      ) : (
+                        <p className="my-profile-detail-value">{value}</p>
+                      )
+                    )}
                   </div>
-                </div>
-
-                <div className="check-verification">
-                  {verified ? "Verified" : "Verify now"}
                 </div>
               </div>
             ))}
