@@ -34,8 +34,6 @@ function App() {
     new URLSearchParams(window.location.search).get("user") === "Pradeep"
       ? "Pradeep"
       : "Dibya";
-  // const currentUser = "Pradeep";
-
 
   /*Restore the login using cookies*/
   const [isAuthLoading, setIsAuthLoading] = useState(true);
@@ -52,7 +50,7 @@ function App() {
         if (!active) return;
         console.error("Failed to restore login credentials : ", error.message);
         setAuthError(
-          "Unable to verify your saved login, Check backend and retry!",
+          "Unable to verify your saved login, Check backend and try again!",
         );
       })
       .finally(() => {
@@ -83,19 +81,19 @@ function App() {
       setDetailedChat(null);
       setLeftBarItems(null);
       navigate("/");
+      return true;
     } catch (error) {
       setAuthError(
         error instanceof Error
           ? error.message
           : "Unable to logout. Try again after some time.",
       );
+      return false;
     }
   };
 
   return (
     <>
-      {authError && <p role="alert">{authError}</p>}
-
       <ParentHomePage
         currentUser={currentUser}
         detailedChat={detailedChat}
@@ -109,7 +107,8 @@ function App() {
         isLoggedin={isLoggedin}
         onLogin={handleLogin}
         onLogout={handleLogout}
-        loginUser= {authUser}
+        loginUser={authUser}
+        authError={authError}
       />
     </>
   );

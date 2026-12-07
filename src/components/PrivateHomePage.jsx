@@ -34,6 +34,7 @@ const PrivateHomePage = ({
   onLogin,
   onLogout,
   loginUser,
+  authError,
 }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -83,6 +84,7 @@ const PrivateHomePage = ({
         <WideChatView
           isLoggedin={isLoggedin}
           currentUser={currentUser}
+          currentUserId={loginUser?.id}
           onSelectChat={handleDetailedChatChange}
         />
       );
@@ -102,16 +104,16 @@ const PrivateHomePage = ({
         onLogin={onLogin}
       />
       <main className="flex-1 min-w-0 p-15 overflow-y-auto hide-scrollbar">
+        {authError && <p role="alert">{authError}</p>}
         {!detailedChat && myProfile && pathname === "/myPrivateProfile" && (
           <PrivateProfilePage onLogout={onLogout} loginUser={loginUser} />
         )}
         {!myProfile && detailedChat && (
           <DetailedChat
-            key={`${currentUser}:${detailedChat}`}
-            currentUser={currentUser}
-            contactName={detailedChat}
-            mediaMode={mediaMode}
-            setMediaMode={setMediaMode}
+            key={`${currentUser}:${detailedChat?.id ?? detailedChat}`}
+            currentUserId={loginUser?.id}
+            contactId={detailedChat?.id}
+            contactName={detailedChat?.name ?? detailedChat}
           />
         )}
 

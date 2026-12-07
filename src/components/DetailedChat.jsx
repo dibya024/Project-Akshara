@@ -9,22 +9,21 @@ import {
   EllipsisVertical,
 } from "lucide-react";
 
-import { getConversationId, readChatCache, writeChatCache } from "../utils/chatCache";
+import {
+  getConversationId,
+  readChatCache,
+  writeChatCache,
+} from "../utils/chatCache";
 import "../CSS/detailedChat.css";
 
-const DetailedChat = ({
-  currentUser,
-  contactName,
-  mediaMode,
-  setMediaMode,
-}) => {
-
-  const conversationId= getConversationId(currentUser, contactName);
-  const initialMessages= readChatCache(currentUser)[conversationId] ?? [];
+const DetailedChat = ({ currentUserId, contactId, contactName }) => {
+  const conversationId = getConversationId(currentUserId, contactId);
+  const initialMessages = readChatCache(currentUserId)[conversationId] ?? [];
 
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState(initialMessages);
-  const messageRef= useRef(initialMessages);
+  const messageRef = useRef(initialMessages);
+  const chatContentRef = useRef(null);
 
   const [status, setStatus] = useState("Connecting...");
   const [error, setError] = useState("");
@@ -33,36 +32,39 @@ const DetailedChat = ({
 
   const socketRef = useRef(null);
 
-  const saveCachedMessages= (updatedMessages) => {
-    const cache= readChatCache(currentUser);
-    writeChatCache(currentUser, {
-      ...cache, [conversationId]:updatedMessages,
+  useEffect(() => {
+    const chatContent = chatContentRef.current;
+    if (chatContent) chatContent.scrollTop = chatContent.scrollHeight;
+  }, [messages]);
+
+  const saveCachedMessages = (updatedMessages) => {
+    const cache = readChatCache(currentUserId);
+    writeChatCache(currentUserId, {
+      ...cache,
+      [conversationId]: updatedMessages,
     });
   };
 
   useEffect(() => {
-    const socket = io("http://localhost:5000");
+    const socket = io("http://localhost:5000", { withCredentials: true });
 
     socketRef.current = socket;
-    // setMessage([]);
-    // setError("");
-    // setStatus("Connecting...");
 
     socket.on("connect", () => {
       setStatus("Connected");
       setError("");
-      socket.emit("joinChat", { currentUser, contactName });
+      socket.emit("joinChat", { contactId });
     });
 
     socket.on("chatHistory", (history) => {
-      messageRef.current= history;
+      messageRef.current = history;
       setMessages(history);
       saveCachedMessages(history);
     });
 
     socket.on("newMessage", (newMessage) => {
-      const updatedMessages= [...messageRef.current, newMessage];
-      messageRef.current= updatedMessages;
+      const updatedMessages = [...messageRef.current, newMessage];
+      messageRef.current = updatedMessages;
       setMessages(updatedMessages);
       saveCachedMessages(updatedMessages);
     });
@@ -83,7 +85,7 @@ const DetailedChat = ({
       socket.disconnect();
       socketRef.current = null;
     };
-  }, [contactName, currentUser]);
+  }, [contactId, currentUserId]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -109,26 +111,41 @@ const DetailedChat = ({
   return (
     <section className="detailed-main" aria-label="Chat conversation">
       <header className="detailed-chat-header">
-        <button className="more-settings" onClick={handleMoreSettings}>
-          <EllipsisVertical />
+        <button
+          className="more-settings"
+          type="button"
+          aria-label="More chat options"
+          onClick={handleMoreSettings}
+        >
+          <EllipsisVertical size={20} />
         </button>
-        <div className="detailed-chat-contact">
-          <button className="chatName">{contactName}</button>
-          {/* <p>{status}</p> */}
+        <div className="detailed-chat-contact-copy">
+          <button
+            className="chatName"
+            type="button"
+            onClick={() => handleAvatarInfo(contactName)}
+          >
+            {contactName}
+          </button>
+          <span
+            className={`detailed-chat-status${status === "Connected" ? " is-connected" : ""}`}
+            role="status"
+          >
+            {status}
+          </span>
         </div>
         <button
           className="detailed-chat-avatar"
-          aria-hidden="true"
-          onClick={(event) => {
-            // event.stopPropagation();
-            handleAvatarInfo(currentUser);
-          }}
+          type="button"
+          aria-label={`View ${contactName}'s profile`}
+          onClick={() => handleAvatarInfo(contactName)}
         >
-          <UserRound size={22} />
+          <UserRound size={21} />
         </button>
       </header>
 
       <div
+        ref={chatContentRef}
         className={`detailed-chat-content${messages.length === 0 ? " detailed-chat-content--empty" : ""}`}
       >
         {messages.length === 0 ? (
@@ -142,7 +159,7 @@ const DetailedChat = ({
         ) : (
           messages.map((item) => (
             <p
-              className={`chat-msg ${item.sender === currentUser ? "chat-msg--sent" : "chat-msg--received"}`}
+              className={`chat-msg ${item.senderId === currentUserId ? "chat-msg--sent" : "chat-msg--received"}`}
               key={item._id}
             >
               {item.text}
@@ -151,7 +168,11 @@ const DetailedChat = ({
         )}
       </div>
 
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p className="detailed-chat-error" role="alert">
+          {error}
+        </p>
+      )}
 
       <form className="chat-msg-composer" onSubmit={handleSubmit}>
         <button

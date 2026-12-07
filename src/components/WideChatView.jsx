@@ -1,17 +1,19 @@
 import { useState, useEffect } from "react";
 import { UserRound } from "lucide-react";
 
-import { chatContacts } from "./chatContacts";
 import { fetchConversations } from "../api/conversations";
+import { fetchContacts } from "../api/contacts";
 
 import "../CSS/wideChatView.css";
 
-const WideChatView = ({ isLoggedin, currentUser, onSelectChat }) => {
-  const contacts = chatContacts.filter(
-    ({ label }) => label !== currentUser?.trim(),
-  );
-
+const WideChatView = ({
+  isLoggedin,
+  currentUser,
+  currentUserId,
+  onSelectChat,
+}) => {
   const [conversations, setConversations] = useState([]);
+  const [contacts, setContacts] = useState([]);
   const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
@@ -36,6 +38,27 @@ const WideChatView = ({ isLoggedin, currentUser, onSelectChat }) => {
     };
   }, [currentUser]);
 
+  useEffect(() => {
+    let cancelled = false;
+
+    fetchContacts()
+      .then((items) => {
+        if (!cancelled) setContacts(items);
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          setLoadError(
+            error instanceof Error
+              ? error.message
+              : "Could node load contacts.",
+          );
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <section className="wide-chat-view" aria-labelledby="wide-chat-view-title">
       <header className="wide-chat-view__header">
@@ -53,23 +76,23 @@ const WideChatView = ({ isLoggedin, currentUser, onSelectChat }) => {
       {loadError && <p role="alert">{loadError}</p>}
 
       <div className="wide-chat-view__grid">
-        {contacts.map(({ label }) => {
+        {contacts.map((contact) => {
           const lastMsg = conversations.find(
-            (conversation) => conversation.contactName === label,
+            (conversation) => conversation.contactId === contact.id,
           )?.lastMessage;
           const direction =
-            lastMsg?.sender === currentUser ? "sent" : "received";
+            lastMsg?.senderId === currentUserId ? "sent" : "received";
 
           return (
             <button
               className="wide-chat-card"
-              key={label}
+              key={contact.id}
               type="button"
-              onClick={() => onSelectChat(label)}
-              aria-label={`Open chat with ${label}`}
+              onClick={() => onSelectChat(contact)}
+              aria-label={`Open chat with ${contact.name}`}
             >
               <span className="wide-chat-card__contact justify-between">
-                <span className="wide-chat-card__name">{label}</span>
+                <span className="wide-chat-card__name">{contact.name}</span>
                 <span className="wide-chat-card__avatar" aria-hidden="true">
                   <UserRound size={19} />
                 </span>
@@ -79,7 +102,7 @@ const WideChatView = ({ isLoggedin, currentUser, onSelectChat }) => {
                   <span
                     className={`wide-chat-card__direction wide-chat-card__direction--${direction}`}
                   >
-                    {direction === "sent" ? "You" : label}
+                    {direction === "sent" ? "You" : contact.name}
                   </span>
                 )}
                 <span className="wide-chat-card__preview">
