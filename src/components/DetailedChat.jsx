@@ -1,12 +1,14 @@
 import { useState, useRef, useEffect } from "react";
 import { X } from "lucide-react";
 import { io } from "socket.io-client";
+
 import {
   MessageCircle,
   UserRound,
   Send,
   Paperclip,
   EllipsisVertical,
+  ChevronDown,
 } from "lucide-react";
 
 import {
@@ -29,6 +31,7 @@ const DetailedChat = ({ currentUserId, contactId, contactName }) => {
   const [error, setError] = useState("");
 
   const [profileInfo, setProfileInfo] = useState(null);
+  const [openMessageMenu, setopenMessageMenuId] = useState(null);
 
   const socketRef = useRef(null);
 
@@ -69,6 +72,16 @@ const DetailedChat = ({ currentUserId, contactId, contactName }) => {
       saveCachedMessages(updatedMessages);
     });
 
+    socket.on("messageDeleted", ({ messageId }) => {
+      const updatedMessages = messageRef.current.filter(
+        (item) => item._id !== messageId,
+      );
+      messageRef.current = updatedMessages;
+      setMessages(updatedMessages);
+      saveCachedMessages(updatedMessages);
+      setopenMessageMenuId((openId) => (openId === messageId ? null : openId));
+    });
+
     socket.on("chatError", (message) => {
       setError(message);
     });
@@ -107,6 +120,32 @@ const DetailedChat = ({ currentUserId, contactId, contactName }) => {
   };
 
   const handleMoreSettings = () => {};
+
+  const handleEditChatMessage = () => {};
+
+  const handleDeleteChatMessage = (item) => {
+    setopenMessageMenuId(null);
+
+    if (item.senderId !== currentUserId) {
+      setError("You can only delete your own messages");
+      return;
+    }
+    if (!socketRef.current?.connected) {
+      setError("Connection failed!");
+      return;
+    }
+    if (
+      !window.confirm(
+        "Delete this message for everyone ? This can't be undone.",
+      )
+    ) {
+      return;
+    }
+    setError("");
+    socketRef.current.emit("deleteMessage", { messageId: item._id });
+  };
+
+  const handleSelectChatMessage = () => {};
 
   return (
     <section className="detailed-main" aria-label="Chat conversation">
@@ -158,12 +197,52 @@ const DetailedChat = ({ currentUserId, contactId, contactName }) => {
           </div>
         ) : (
           messages.map((item) => (
-            <p
-              className={`chat-msg ${item.senderId === currentUserId ? "chat-msg--sent" : "chat-msg--received"}`}
+            <div
+              className={`chat-msg-row ${item.senderId === currentUserId ? "chat-msg-row--sent" : "chat-msg-row--received"}`}
               key={item._id}
             >
-              {item.text}
-            </p>
+              <p
+                className={`chat-msg ${item.senderId === currentUserId ? "chat-msg--sent" : "chat-msg--received"}`}
+              >
+                {item.text}
+              </p>
+              <button
+                className="chat-msg-menu-trigger"
+                type="button"
+                aria-label="Message options"
+                onClick={() =>
+                  setopenMessageMenuId((openId) =>
+                    openId === item._id ? null : item._id,
+                  )
+                }
+              >
+                <ChevronDown size={18} aria-hidden="true" />
+              </button>
+              {openMessageMenu === item._id && (
+                <div className="chat-msg-menu">
+                  {item.senderId === currentUserId && (
+                    <button type="button" onClick={handleEditChatMessage}>
+                      Edit
+                    </button>
+                  )}
+                  <button type="button" onClick={handleSelectChatMessage}>
+                    Select
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteChatMessage(item)}
+                  >
+                    Delete
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setopenMessageMenuId(null)}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              )}
+            </div>
           ))
         )}
       </div>

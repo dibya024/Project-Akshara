@@ -174,22 +174,38 @@
   font-size: 12px;
 }
 
+.chat-msg-row {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: min(75%, 500px);
+  margin-top: 8px;
+}
+
+.chat-msg-row:first-child {
+  margin-top: auto;
+}
+
+.chat-msg-row--sent {
+  align-self: flex-end;
+}
+
+.chat-msg-row--received {
+  align-self: flex-start;
+}
+
 .chat-msg {
   align-self: flex-end;
-  max-width: min(75%, 500px);
-  margin: 0;
   margin-top: 8px;
-  padding: 10px 10px;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 30px 10px 10px;
   overflow-wrap: anywhere;
   border: 1px solid transparent;
   color: #f4f4f5;
   font-size: 14px;
   line-height: 1.4;
 }
-
-/* .chat-msg:hover{
-  
-} */
 
 .chat-msg:first-child {
   margin-top: auto;
@@ -207,6 +223,72 @@
   border-color: rgba(0, 217, 232, 0.701);
   border-radius: 14px 14px 14px 4px;
   background: linear-gradient(145deg, rgba(0, 196, 214, 0.12), rgba(5, 65, 78, 0.18));
+}
+
+.chat-msg-menu-trigger {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(57, 247, 57);
+  color: black;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chat-msg-row:hover .chat-msg-menu-trigger,
+.chat-msg-row:focus-within .chat-msg-menu-trigger {
+  opacity: 1;
+}
+
+.chat-msg-menu-trigger:focus-visible {
+  outline: 2px solid #fb923c;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .chat-msg-row {
+    max-width: 88%;
+  }
+
+  .chat-msg-menu-trigger {
+    opacity: 1;
+  }
+}
+
+.chat-msg-menu {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 4px);
+  right: 0;
+  display: flex;
+  min-width: 80px;
+  flex-direction: column;
+  padding: 1px;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  background: #1c1c1f;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.chat-msg-menu button {
+  padding: 6px 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: rgb(57, 247, 57);
+  text-align: left;
+  cursor: pointer;
+}
+
+.chat-msg-menu button:hover,
+.chat-msg-menu button:focus-visible {
+  background: #27272a;
 }
 
 .detailed-chat-error {
@@ -446,6 +528,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .more-settings,
   .detailed-chat-avatar,
   .chat-msg-input,
