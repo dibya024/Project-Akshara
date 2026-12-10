@@ -7,7 +7,7 @@ import { fetchContacts, addContactByEmail } from "../api/contacts";
 import "../CSS/recentChats.css";
 
 const RecentChats = ({
-  currentUser,
+  loginUser,
   detailedChat,
   setDetailedChat,
   mediaMode,

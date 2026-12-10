@@ -21,7 +21,6 @@ const socialPaths = {
 };
 
 const PrivateHomePage = ({
-  currentUser,
   detailedChat,
   setDetailedChat,
   myProfile,
@@ -83,7 +82,7 @@ const PrivateHomePage = ({
       mainContent = (
         <WideChatView
           isLoggedin={isLoggedin}
-          currentUser={currentUser}
+          loginUser={loginUser}
           currentUserId={loginUser?.id}
           onSelectChat={handleDetailedChatChange}
         />
@@ -110,7 +109,7 @@ const PrivateHomePage = ({
         )}
         {!myProfile && detailedChat && (
           <DetailedChat
-            key={`${currentUser}:${detailedChat?.id ?? detailedChat}`}
+            key={`${loginUser?.id}:${detailedChat?.id ?? detailedChat}`}
             currentUserId={loginUser?.id}
             contactId={detailedChat?.id}
             contactName={detailedChat?.name ?? detailedChat}
@@ -120,7 +119,7 @@ const PrivateHomePage = ({
         {!detailedChat && !myProfile && isLoggedin && mainContent}
       </main>
       <RightSidebar
-        currentUser={currentUser}
+        loginUser={loginUser}
         detailedChat={detailedChat}
         setDetailedChat={handleDetailedChatChange}
         mediaMode={mediaMode}

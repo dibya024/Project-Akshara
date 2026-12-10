@@ -1,90 +1,80 @@
 import {
   Award,
   BriefcaseBusiness,
+  Building2,
+  CalendarDays,
   GraduationCap,
   MapPin,
+  Sparkles,
 } from "lucide-react";
 
 import "../socialCSS/ownerProfessionPage.css";
 
-const careerHistory = [
-  {
-    period: "Present",
-    role: "Current position",
-    organization: "Organization",
-    description:
-      "Add a concise summary of the owner's current responsibilities and professional focus.",
-    current: true,
-  },
-  {
-    period: "Previous",
-    role: "Previous position",
-    organization: "Organization",
-    description:
-      "Describe a previous role, its scope, and a meaningful contribution or result.",
-  },
-];
+const getPeriodLabel = (item) => {
+  const start = item.startDate || item.startYear;
+  const end = item.isCurrent
+    ? "Present"
+    : item.endDate || item.endYear;
 
-const expertiseAreas = [
-  "Area of expertise",
-  "Professional skill",
-  "Industry knowledge",
-  "Leadership or collaboration",
-];
+  if (start && end) return `${start} - ${end}`;
+  return start || end || "Dates not provided";
+};
 
-const OwnerProfessionPage = () => {
+const OwnerProfessionPage = ({ loginUser }) => {
+  const displayName = loginUser?.name?.trim() || "Professional profile";
+  const location = loginUser?.location?.trim();
+  const initials = displayName
+    .split(/\s+/)
+    .map((part) => part.charAt(0))
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+  const workExperience = Array.isArray(loginUser?.workExperience)
+    ? loginUser.workExperience
+    : [];
+  const education = Array.isArray(loginUser?.education)
+    ? loginUser.education
+    : [];
+  const skills = Array.isArray(loginUser?.skills) ? loginUser.skills : [];
+  const profession = loginUser?.profession?.trim();
+  const professionalSummary = loginUser?.professionalSummary?.trim();
+
   return (
     <section
       className="owner-profession-page"
       aria-labelledby="owner-profession-title"
     >
-      <header className="owner-profession-page__header">
-        <div>
-          <p className="owner-profession-page__eyebrow">Professional profile</p>
-          <h1 id="owner-profession-title">Professional journey</h1>
-          <p className="owner-profession-page__intro">
-            A considered overview of the owner's experience, education, and
-            areas of expertise.
-          </p>
-        </div>
-        <div className="owner-profession-page__monogram" aria-hidden="true">
-          OP
-        </div>
+      <header className="owner-profession-page__cover">
+        <div className="owner-profession-page__cover-orbit" aria-hidden="true" />
+        <p className="owner-profession-page__cover-label">
+          <BriefcaseBusiness size={15} aria-hidden="true" />
+          Professional profile
+        </p>
       </header>
 
       <section
-        className="owner-profession-page__profile"
-        aria-labelledby="owner-profession-name"
+        className="owner-profession-page__identity"
+        aria-labelledby="owner-profession-title"
       >
-        <div className="owner-profession-page__profile-top">
-          <div className="owner-profession-page__avatar" aria-hidden="true">
-            ON
-          </div>
-          <div className="owner-profession-page__profile-copy">
-            <p className="owner-profession-page__profile-label">
-              Owner profile
-            </p>
-            <h2 id="owner-profession-name">[Owner's name]</h2>
-            <p className="owner-profession-page__title">
-              [Professional title] <span aria-hidden="true">·</span>{" "}
-              [Organization]
-            </p>
-          </div>
+        <div className="owner-profession-page__avatar" aria-hidden="true">
+          {initials}
         </div>
-
-        <div className="owner-profession-page__profile-details">
-          <p>
-            <MapPin size={16} aria-hidden="true" />
-            [Location or professional base]
+        <div className="owner-profession-page__identity-copy">
+          <p className="owner-profession-page__eyebrow">Career &amp; education</p>
+          <h1 id="owner-profession-title">{displayName}</h1>
+          <p className="owner-profession-page__headline">
+            {profession || "Professional title not added"}
           </p>
-          <p className="owner-profession-page__bio">
-            [Write a short introduction describing the owner's professional
-            background, values, and the work they care about.]
-          </p>
+          {location && (
+            <p className="owner-profession-page__location">
+              <MapPin size={15} aria-hidden="true" />
+              {location}
+            </p>
+          )}
         </div>
       </section>
 
-      <div className="owner-profession-page__content">
+      <div className="owner-profession-page__layout">
         <div className="owner-profession-page__main">
           <section
             className="owner-profession-page__card"
@@ -96,39 +86,52 @@ const OwnerProfessionPage = () => {
               </span>
               <div>
                 <p className="owner-profession-page__section-label">
-                  Experience
-                </p>
-                <h2 id="owner-profession-experience-title">
                   Career history
-                </h2>
+                </p>
+                <h2 id="owner-profession-experience-title">Work experience</h2>
               </div>
+              <span className="owner-profession-page__count">
+                {workExperience.length}
+              </span>
             </div>
 
-            <ol className="owner-profession-page__timeline">
-              {careerHistory.map((item) => (
-                <li
-                  className={`owner-profession-page__timeline-item${item.current ? " is-current" : ""}`}
-                  key={item.role}
-                >
-                  <span
-                    className="owner-profession-page__timeline-marker"
-                    aria-hidden="true"
-                  />
-                  <article className="owner-profession-page__role">
-                    <p className="owner-profession-page__period">
-                      {item.period}
-                    </p>
-                    <h3>{item.role}</h3>
-                    <p className="owner-profession-page__organization">
-                      {item.organization}
-                    </p>
-                    <p className="owner-profession-page__description">
-                      {item.description}
-                    </p>
-                  </article>
-                </li>
-              ))}
-            </ol>
+            {workExperience.length === 0 ? (
+              <div className="owner-profession-page__empty-state">
+                <BriefcaseBusiness size={21} aria-hidden="true" />
+                <h3>No work experience added</h3>
+                <p>Work roles and career details will appear here.</p>
+              </div>
+            ) : (
+              <ol className="owner-profession-page__timeline">
+                {workExperience.map((item, index) => (
+                  <li
+                    className={`owner-profession-page__timeline-item${item.isCurrent ? " is-current" : ""}`}
+                    key={`${item.role}-${item.organization}-${index}`}
+                  >
+                    <span
+                      className="owner-profession-page__timeline-marker"
+                      aria-hidden="true"
+                    />
+                    <article className="owner-profession-page__experience">
+                      <p className="owner-profession-page__period">
+                        <CalendarDays size={14} aria-hidden="true" />
+                        {getPeriodLabel(item)}
+                      </p>
+                      <h3>{item.role || "Role not specified"}</h3>
+                      <p className="owner-profession-page__organization">
+                        <Building2 size={15} aria-hidden="true" />
+                        {item.organization || "Organization not specified"}
+                      </p>
+                      {item.description && (
+                        <p className="owner-profession-page__description">
+                          {item.description}
+                        </p>
+                      )}
+                    </article>
+                  </li>
+                ))}
+              </ol>
+            )}
           </section>
 
           <section
@@ -141,27 +144,73 @@ const OwnerProfessionPage = () => {
               </span>
               <div>
                 <p className="owner-profession-page__section-label">
-                  Education & development
+                  Learning &amp; development
                 </p>
-                <h2 id="owner-profession-education-title">
-                  Qualifications
-                </h2>
+                <h2 id="owner-profession-education-title">Education</h2>
               </div>
+              <span className="owner-profession-page__count">
+                {education.length}
+              </span>
             </div>
-            <article className="owner-profession-page__qualification">
-              <div>
-                <h3>[Degree, certification, or qualification]</h3>
-                <p>[Institution or learning provider]</p>
+
+            {education.length === 0 ? (
+              <div className="owner-profession-page__empty-state owner-profession-page__empty-state--compact">
+                <GraduationCap size={21} aria-hidden="true" />
+                <h3>No education details added</h3>
+                <p>Qualifications and institutions will appear here.</p>
               </div>
-              <span>[Year]</span>
-            </article>
+            ) : (
+              <div className="owner-profession-page__education-list">
+                {education.map((item, index) => (
+                  <article
+                    className="owner-profession-page__education-item"
+                    key={`${item.qualification}-${item.institution}-${index}`}
+                  >
+                    <span className="owner-profession-page__education-icon">
+                      <GraduationCap size={18} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3>
+                        {item.qualification || "Qualification not specified"}
+                      </h3>
+                      <p>
+                        {item.institution || "Institution not specified"}
+                        {item.fieldOfStudy ? ` · ${item.fieldOfStudy}` : ""}
+                      </p>
+                      <span>{getPeriodLabel(item)}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </section>
         </div>
 
         <aside className="owner-profession-page__sidebar">
           <section
             className="owner-profession-page__card"
-            aria-labelledby="owner-profession-expertise-title"
+            aria-labelledby="owner-profession-summary-title"
+          >
+            <div className="owner-profession-page__section-heading">
+              <span className="owner-profession-page__section-icon">
+                <Sparkles size={18} aria-hidden="true" />
+              </span>
+              <div>
+                <p className="owner-profession-page__section-label">
+                  Introduction
+                </p>
+                <h2 id="owner-profession-summary-title">About the work</h2>
+              </div>
+            </div>
+            <p className="owner-profession-page__summary">
+              {professionalSummary ||
+                "A professional introduction has not been added yet."}
+            </p>
+          </section>
+
+          <section
+            className="owner-profession-page__card"
+            aria-labelledby="owner-profession-skills-title"
           >
             <div className="owner-profession-page__section-heading">
               <span className="owner-profession-page__section-icon">
@@ -169,28 +218,23 @@ const OwnerProfessionPage = () => {
               </span>
               <div>
                 <p className="owner-profession-page__section-label">
-                  Capabilities
+                  Strengths
                 </p>
-                <h2 id="owner-profession-expertise-title">
-                  Areas of expertise
-                </h2>
+                <h2 id="owner-profession-skills-title">Skills &amp; expertise</h2>
               </div>
             </div>
-            <ul className="owner-profession-page__expertise">
-              {expertiseAreas.map((area) => (
-                <li key={area}>{area}</li>
-              ))}
-            </ul>
-          </section>
 
-          <section className="owner-profession-page__statement">
-            <p className="owner-profession-page__section-label">
-              Professional outlook
-            </p>
-            <blockquote>
-              [Add a short statement about the owner's approach to their
-              profession or the principles that guide their work.]
-            </blockquote>
+            {skills.length === 0 ? (
+              <p className="owner-profession-page__empty-note">
+                Skills and areas of expertise have not been added yet.
+              </p>
+            ) : (
+              <ul className="owner-profession-page__skills">
+                {skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            )}
           </section>
         </aside>
       </div>

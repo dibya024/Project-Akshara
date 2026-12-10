@@ -1,5 +1,5 @@
 import React from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useMatch } from "react-router-dom";
 
 import SidebarLeft from "../components/SidebarLeft";
 import RightSidebar from "../components/RightSidebar";
@@ -20,7 +20,6 @@ const socialPaths = {
 };
 
 const SocialHomePage = ({
-  currentUser,
   detailedChat,
   setDetailedChat,
   myProfile,
@@ -31,9 +30,14 @@ const SocialHomePage = ({
   setMediaMode,
   isLoggedin,
   onLogin,
+  loginUser,
 }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const personalProfileMatch = useMatch("/social/owner-personal-page/:userId");
+  const professionalProfileMatch = useMatch(
+    "/social/owner-professional-page/:userId",
+  );
 
   const handlMyProfileChange = (isOpen) => {
     setMyProfile(isOpen);
@@ -60,29 +64,42 @@ const SocialHomePage = ({
 
   let mainContent;
 
-  switch (pathname) {
-    case "/mySocialProfile":
-      mainContent = <SocialProfilePage currentUser={currentUser} />;
-      break;
-    case socialPaths["Media & Files"]:
-      mainContent = <MediaAndFiles />;
-      break;
-    case socialPaths.Settings:
-      mainContent = <SettingsPage />;
-      break;
-    case "/social/post-owner/akshar-community":
-      mainContent = <PostOwnerPage />;
-      break;
-    case "/social/owner-professional-page/akshar-community":
-      mainContent = <OwnerProfessionPage />;
-      break;
-    case "/social/owner-personal-page/akshar-community":
-      mainContent = <OwnerPersonalPage currentUser={currentUser} />;
-      break;
-    default:
-      mainContent = (
-        <HomeSocial mediaMode={mediaMode} setMediaMode={setMediaMode} />
-      );
+  if (personalProfileMatch) {
+    mainContent = (
+      <OwnerPersonalPage
+        userId={personalProfileMatch.params.userId}
+        loginUser={loginUser}
+      />
+    );
+  } else if (professionalProfileMatch) {
+    mainContent = (
+      <OwnerProfessionPage
+        userId={professionalProfileMatch.params.userId}
+        loginUser={loginUser}
+      />
+    );
+  } else {
+    switch (pathname) {
+      case "/mySocialProfile":
+        mainContent = <SocialProfilePage loginUser={loginUser} />;
+        break;
+      case socialPaths["Media & Files"]:
+        mainContent = <MediaAndFiles />;
+        break;
+      case socialPaths.Settings:
+        mainContent = <SettingsPage />;
+        break;
+      case "/social/post-owner/akshar-community":
+        mainContent = <PostOwnerPage />;
+        break;
+      case "/social/owner-professional-page/akshar-community":
+        mainContent = <OwnerProfessionPage />;
+        break;
+      default:
+        mainContent = (
+          <HomeSocial mediaMode={mediaMode} setMediaMode={setMediaMode} />
+        );
+    }
   }
 
   return (
@@ -101,7 +118,7 @@ const SocialHomePage = ({
         {mainContent}
       </main>
       <RightSidebar
-        currentUser={currentUser}
+        loginUser={loginUser}
         detailedChat={detailedChat}
         setDetailedChat={handleDetailedChatChange}
         mediaMode={mediaMode}

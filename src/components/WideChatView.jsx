@@ -8,7 +8,7 @@ import "../CSS/wideChatView.css";
 
 const WideChatView = ({
   isLoggedin,
-  currentUser,
+  loginUser,
   currentUserId,
   onSelectChat,
 }) => {
@@ -20,7 +20,7 @@ const WideChatView = ({
     let cancelled = false;
     setLoadError("");
 
-    fetchConversations(currentUser)
+    fetchConversations(loginUser?.name)
       .then((data) => {
         if (!cancelled) setConversations(data);
       })
@@ -36,7 +36,7 @@ const WideChatView = ({
     return () => {
       cancelled = true;
     };
-  }, [currentUser]);
+  }, [loginUser?.name]);
 
   useEffect(() => {
     let cancelled = false;

@@ -10,14 +10,13 @@ function App() {
   const [detailedChat, setDetailedChat] = useState(null);
   const [leftBarItems, setLeftBarItems] = useState(null);
   const [myProfile, setMyProfile] = useState(false);
-  const [mediaMode, setMediaMode] = useState(true); //private == true
+  const [mediaMode, setMediaMode] = useState(false); //private == true
   const [authUser, setAuthUser] = useState(null);
 
   const navigate = useNavigate();
   const hasCheckedReload = useRef(false);
 
   const isLoggedin = Boolean(authUser);
-  // const isLoggedin = false;
 
   useEffect(() => {
     if (hasCheckedReload.current) return;
@@ -29,11 +28,6 @@ function App() {
       navigate("/", { replace: true });
     }
   }, [navigate]);
-
-  const currentUser =
-    new URLSearchParams(window.location.search).get("user") === "Pradeep"
-      ? "Pradeep"
-      : "Dibya";
 
   /*Restore the login using cookies*/
   const [isAuthLoading, setIsAuthLoading] = useState(true);
@@ -95,7 +89,6 @@ function App() {
   return (
     <>
       <ParentHomePage
-        currentUser={currentUser}
         detailedChat={detailedChat}
         setDetailedChat={setDetailedChat}
         myProfile={myProfile}

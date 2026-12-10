@@ -14,6 +14,13 @@ import {
 } from "lucide-react";
 
 const HomeSocial = ({ mediaMode, setMediaMode }) => {
+  const [posts, setPosts] = useState([]);
+  const [message, setMessage] = useState("");
+  const [isComposerOen, setIsComposerOen] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
   const navigate = useNavigate();
 
   const changeMediaModeToPrivate = () => {
@@ -22,73 +29,114 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
     }
   };
 
+  useEffect(() => {
+    let active = true;
+
+    fetchSocialPosts()
+      .then((loadedPosts) => {
+        if (active) setPosts(loadedPosts);
+      })
+      .catch((loadError) => {
+        if (active) {
+          setError(
+            loadError instanceof Error
+              ? loadError.message
+              : "Unable to load posts.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const handlePostOwnerPage = () => {
     navigate("/social/post-owner/akshar-community");
   };
 
-  const handleProfessionalStatusPage = () => {
-    navigate("/social/owner-professional-page/akshar-community");
+  const handleProfessionalStatusPage = (userId) => {
+    navigate(`/social/owner-professional-page/${userId}`);
   };
 
-  const handlePersonalStatusPage = () => {
-    navigate("/social/owner-personal-page/akshar-community");
+  const handlePersonalStatusPage = (userId) => {
+    navigate(`/social/owner-personal-page/${userId}`);
   };
 
   return (
     <div className="social-home-page">
       <div className="home-social-contents">
-        <div className="each-content">
-          <div className="post-owner">
-            <button
-              className="professional-status cursor-pointer transition-transform-duration-900 ease-in-out hover:scale-101"
-              onClick={handleProfessionalStatusPage}
-              aria-hidden="true"
-            >
-              P
-            </button>
-            <button
-              className="post-author-details"
-              onClick={handlePostOwnerPage}
-            >
-              <span className="post-author-name">Akshara Community</span>
-            </button>
-            <button
-              className="profile-image"
-              aria-hidden="true"
-              onClick={handlePersonalStatusPage}
-            >
-              A
-            </button>
-          </div>
+        {loading && <p role="status">Loading posts...</p>}
+        {!loading && error && <p role="alert">{error}</p>}
+        {!loading && !error && posts.length === 0 && <p>No posts yet.</p>}
 
-          <div className="post-content-area">
-            <p>
-              <p>Namaskar!</p>
-              Hii Dibya, Akshara welcomes you. Explore the features here, share
-              your experience and feedback here.
-            </p>
-          </div>
-          <span className="post-timestamp">2 hours ago</span>
+        {!loading &&
+          !error &&
+          posts.map((post) => {
+            const author = post.postOwnerId?.name || "Community member";
 
-          <div className="post-actions" aria-label="Post actions">
-            <button className="post-action post-action-like" type="button">
-              <Heart size={18} />
-              <span>Like</span>
-            </button>
-            <button className="post-action" type="button">
-              <MessageCircle size={18} />
-              <span>Comment</span>
-            </button>
-            <button className="post-action" type="button">
-              <Share2 size={18} />
-              <span>Share</span>
-            </button>
-            <button className="post-action" type="button">
-              <Repeat2 size={18} />
-              <span>Reshare</span>
-            </button>
-          </div>
-        </div>
+            return (
+              <article className="each-content" key={post._id}>
+                <div className="post-owner">
+                  <button
+                    className="professional-status cursor-pointer transition-transform-duration-900 ease-in-out hover:scale-101"
+                    onClick={() =>
+                      handleProfessionalStatusPage(post.postOwnerId?._id)
+                    }
+                    aria-hidden="true"
+                  >
+                    D
+                  </button>
+                  <button
+                    className="post-author-details"
+                    onClick={handlePostOwnerPage}
+                  >
+                    <span className="post-author-name">{author}</span>
+                  </button>
+                  <button
+                    className="profile-image"
+                    aria-hidden="true"
+                    onClick={() =>
+                      handlePersonalStatusPage(post.postOwnerId?._id)
+                    }
+                  >
+                    O
+                  </button>
+                </div>
+
+                <div className="post-content-area">
+                  <p>{post.postMessage}</p>
+                </div>
+                <span className="post-timestamp">
+                  {new Date(post.createdAt).toLocaleString()}
+                </span>
+
+                <div className="post-actions" aria-label="Post actions">
+                  <button
+                    className="post-action post-action-like"
+                    type="button"
+                  >
+                    <Heart size={18} />
+                    <span>Like</span>
+                  </button>
+                  <button className="post-action" type="button">
+                    <MessageCircle size={18} />
+                    <span>Comment</span>
+                  </button>
+                  <button className="post-action" type="button">
+                    <Share2 size={18} />
+                    <span>Share</span>
+                  </button>
+                  <button className="post-action" type="button">
+                    <Repeat2 size={18} />
+                    <span>Reshare</span>
+                  </button>
+                </div>
+              </article>
+            );
+          })}
       </div>
 
       <footer className="home-social-footer">

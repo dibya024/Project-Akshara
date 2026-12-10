@@ -3,209 +3,327 @@
   --profile-cyan-light: #a5f3fc;
   --profile-cyan-soft: rgba(6, 182, 212, 0.12);
   width: 100%;
-  max-width: 930px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 16px 18px 32px;
   box-sizing: border-box;
   color: #f4f4f5;
 }
 
 .social-profile-page__cover {
   position: relative;
-  display: flex;
-  min-height: 205px;
-  align-items: flex-end;
+  height: 150px;
   overflow: hidden;
-  padding: 28px;
-  border: 1px solid rgba(34, 211, 238, 0.28);
-  border-radius: 20px;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 18px;
   background:
-    radial-gradient(ellipse at 82% 14%, rgba(34, 211, 238, 0.24), transparent 34%),
+    radial-gradient(ellipse at 82% 14%, rgba(34, 211, 238, 0.23), transparent 34%),
     radial-gradient(ellipse at 10% 112%, rgba(8, 145, 178, 0.2), transparent 44%),
     linear-gradient(125deg, #10232a, #14242b 57%, #111b20);
 }
 
 .social-profile-page__cover-orbit {
   position: absolute;
-  top: -118px;
+  top: -150px;
   right: 12%;
-  width: 265px;
-  height: 265px;
+  width: 280px;
+  height: 280px;
   border: 1px solid rgba(165, 243, 252, 0.14);
   border-radius: 50%;
   box-shadow:
-    0 0 0 26px rgba(34, 211, 238, 0.035),
-    0 0 0 56px rgba(34, 211, 238, 0.025);
-}
-
-.social-profile-page__cover-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 600px;
-}
-
-.social-profile-page__eyebrow,
-.social-profile-page__identity-label,
-.social-profile-page__section-kicker {
-  margin: 0;
-  color: var(--profile-cyan-light);
-  font-size: 0.68rem;
-  font-weight: 750;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.social-profile-page__cover h1 {
-  margin: 11px 0 0;
-  color: #ecfeff;
-  font-size: clamp(1.65rem, 3.6vw, 2.4rem);
-  font-weight: 760;
-  letter-spacing: -0.045em;
-  line-height: 1.15;
-}
-
-.social-profile-page__cover-copy > p:last-child {
-  margin: 10px 0 0;
-  color: #c6d9db;
-  font-size: 0.88rem;
-  line-height: 1.65;
-}
-
-.social-profile-page__cover-monogram {
-  position: absolute;
-  top: 24px;
-  right: 27px;
-  display: grid;
-  width: 56px;
-  height: 56px;
-  place-items: center;
-  border: 1px solid rgba(165, 243, 252, 0.28);
-  border-radius: 17px;
-  background: rgba(34, 211, 238, 0.1);
-  color: #ecfeff;
-  font-family: Georgia, serif;
-  font-size: 1.15rem;
-  font-style: italic;
-  font-weight: 700;
-  transform: rotate(6deg);
+    0 0 0 28px rgba(34, 211, 238, 0.035),
+    0 0 0 60px rgba(34, 211, 238, 0.025);
 }
 
 .social-profile-page__identity {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
-  padding: 0 22px 24px;
+  gap: 18px;
+  padding: 0 20px 20px;
   border-bottom: 1px solid #303036;
 }
 
 .social-profile-page__avatar {
+  z-index: 1;
   display: grid;
-  width: 88px;
-  height: 88px;
-  flex: 0 0 88px;
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
   place-items: center;
-  margin-top: -22px;
+  margin-top: -28px;
   border: 5px solid #09090b;
   border-radius: 50%;
   background: linear-gradient(145deg, #67e8f9, #0891b2);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   color: #083344;
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   font-weight: 800;
 }
 
 .social-profile-page__identity-copy {
   min-width: 0;
-  padding-top: 15px;
+  padding-top: 13px;
 }
 
-.social-profile-page__identity-copy h2 {
+.social-profile-page__identity-label,
+.social-profile-page__section-kicker {
+  margin: 0;
+  color: var(--profile-cyan-light);
+  font-size: 0.67rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.social-profile-page__identity-copy h1 {
   margin: 5px 0 0;
   color: #f4f4f5;
   font-size: clamp(1.3rem, 2.7vw, 1.75rem);
   font-weight: 750;
   letter-spacing: -0.035em;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-.social-profile-page__handle {
-  margin: 4px 0 0;
-  color: #a1a1aa;
-  font-size: 0.8rem;
-}
-
-.social-profile-page__bio {
-  max-width: 680px;
-  margin: 12px 0 0;
-  color: #d4d4d8;
-  font-size: 0.85rem;
-  line-height: 1.7;
-}
-
-.social-profile-page__details {
+.social-profile-page__location {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  margin-top: 13px;
-}
-
-.social-profile-page__details span {
-  display: inline-flex;
   align-items: center;
   gap: 7px;
+  margin: 9px 0 0;
   color: #a1a1aa;
-  font-size: 0.73rem;
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
 }
 
-.social-profile-page__details svg {
+.social-profile-page__location svg {
+  flex: 0 0 auto;
   color: var(--profile-cyan-light);
 }
 
-.social-profile-page__tabs {
-  display: flex;
-  gap: 24px;
-  margin-top: 16px;
-  padding: 0 22px;
-  border-bottom: 1px solid #303036;
+.social-profile-page__information {
+  margin-top: 20px;
 }
 
-.social-profile-page__tab {
-  position: relative;
-  min-height: 48px;
-  padding: 0 3px;
-  border: 0;
-  background: transparent;
-  color: #a1a1aa;
+.social-profile-page__information-heading h2 {
+  margin: 5px 0 0;
+  color: #f4f4f5;
+  font-size: 1rem;
+  font-weight: 720;
+}
+
+.social-profile-page__information-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.social-profile-page__information-tab {
+  display: grid;
+  aspect-ratio: 1;
+  min-width: 0;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--tile-border);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 100% 0, var(--tile-glow), transparent 58%),
+    var(--tile-background);
+  color: #f4f4f5;
   cursor: pointer;
   font: inherit;
-  font-size: 0.82rem;
-  font-weight: 650;
-  transition: color 150ms ease;
+  text-align: center;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
 }
 
-.social-profile-page__tab:hover,
-.social-profile-page__tab.is-active {
+.social-profile-page__information-tab--personal {
+  --tile-background: rgba(37, 99, 235, 0.2);
+  --tile-border: rgba(96, 165, 250, 0.42);
+  --tile-glow: rgba(96, 165, 250, 0.35);
+}
+
+.social-profile-page__information-tab--posts {
+  --tile-background: rgba(147, 51, 234, 0.2);
+  --tile-border: rgba(192, 132, 252, 0.42);
+  --tile-glow: rgba(192, 132, 252, 0.32);
+}
+
+.social-profile-page__information-tab--professional {
+  --tile-background: rgba(217, 119, 6, 0.2);
+  --tile-border: rgba(251, 191, 36, 0.42);
+  --tile-glow: rgba(251, 191, 36, 0.3);
+}
+
+.social-profile-page__information-tab--education {
+  --tile-background: rgba(5, 150, 105, 0.2);
+  --tile-border: rgba(52, 211, 153, 0.42);
+  --tile-glow: rgba(52, 211, 153, 0.3);
+}
+
+.social-profile-page__information-tab--interests {
+  --tile-background: rgba(225, 29, 72, 0.19);
+  --tile-border: rgba(251, 113, 133, 0.42);
+  --tile-glow: rgba(251, 113, 133, 0.3);
+}
+
+.social-profile-page__information-tab svg {
+  width: 42px;
+  height: 42px;
+  padding: 11px;
+  box-sizing: border-box;
+  border: 1px solid var(--tile-border);
+  border-radius: 13px;
+  background: rgba(9, 9, 11, 0.25);
+  color: #fff;
+}
+
+.social-profile-page__information-tab span {
+  max-width: 120px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.social-profile-page__information-tab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.social-profile-page__information-tab.is-active {
+  border-color: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.social-profile-page__information-tab:focus-visible {
+  outline: 2px solid var(--profile-cyan-light);
+  outline-offset: 2px;
+}
+
+.social-profile-page__post-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.social-profile-page__details-panel {
+  margin-top: 16px;
+}
+
+.social-profile-page__personal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.social-profile-page__personal-item {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: #202024;
+}
+
+.social-profile-page__personal-item span {
+  color: #a1a1aa;
+  font-size: 0.72rem;
+}
+
+.social-profile-page__personal-item strong {
+  overflow-wrap: anywhere;
+  color: #f4f4f5;
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+.social-profile-page__option {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 13px;
+  background: #18181b;
+  color: #d4d4d8;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.social-profile-page__option:hover {
+  border-color: rgba(103, 232, 249, 0.45);
+  background: #202024;
+  transform: translateY(-1px);
+}
+
+.social-profile-page__option.is-active {
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(6, 182, 212, 0.1);
+}
+
+.social-profile-page__option--create {
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+.social-profile-page__option-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid rgba(34, 211, 238, 0.2);
+  border-radius: 11px;
+  background: var(--profile-cyan-soft);
   color: var(--profile-cyan-light);
 }
 
-.social-profile-page__tab.is-active::after {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--profile-cyan);
-  content: "";
+.social-profile-page__option-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.social-profile-page__option-copy strong {
+  color: #f4f4f5;
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+
+.social-profile-page__option-copy small {
+  color: #a1a1aa;
+  font-size: 0.68rem;
+  line-height: 1.4;
 }
 
 .social-profile-page__tab-panel {
-  padding-top: 18px;
+  padding-top: 16px;
 }
 
-.social-profile-page__activity,
-.social-profile-page__about {
-  padding: 21px;
+.social-profile-page__post-content {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #303036;
+}
+
+.social-profile-page__panel {
+  padding: 20px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 15px;
   background: #18181b;
@@ -218,50 +336,232 @@
   font-weight: 720;
 }
 
+.social-profile-page__section-heading h3 {
+  margin: 5px 0 0;
+  color: #f4f4f5;
+  font-size: 0.98rem;
+  font-weight: 720;
+}
+
+.social-profile-page__post-count {
+  display: grid;
+  min-width: 30px;
+  height: 30px;
+  place-items: center;
+  margin-left: auto;
+  border: 1px solid rgba(192, 132, 252, 0.32);
+  border-radius: 9px;
+  background: rgba(147, 51, 234, 0.14);
+  color: #e9d5ff;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.social-profile-page__posts-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.social-profile-page__post-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(147, 51, 234, 0.07), transparent 42%),
+    #202024;
+}
+
+.social-profile-page__post-header {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-profile-page__post-avatar {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #c084fc, #7e22ce);
+  color: #1f1230;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.social-profile-page__post-author {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.social-profile-page__post-author strong {
+  overflow: hidden;
+  color: #f4f4f5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.social-profile-page__post-author time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #a1a1aa;
+  font-size: 0.67rem;
+}
+
+.social-profile-page__post-visibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 5px 8px;
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  border-radius: 999px;
+  background: rgba(6, 182, 212, 0.08);
+  color: #a5f3fc;
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+.social-profile-page__post-message {
+  margin: 15px 0 0;
+  color: #e4e4e7;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.social-profile-page__post-footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: #a1a1aa;
+  font-size: 0.68rem;
+}
+
+.social-profile-page__post-footer svg {
+  color: #c084fc;
+}
+
+.social-profile-page__posts-status,
+.social-profile-page__posts-error {
+  margin: 18px 0 0;
+  padding: 13px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 11px;
+  background: #202024;
+  color: #a1a1aa;
+  font-size: 0.76rem;
+}
+
+.social-profile-page__posts-error {
+  border-color: rgba(248, 113, 113, 0.24);
+  color: #fca5a5;
+}
+
 .social-profile-page__empty-state {
   display: flex;
-  min-height: 230px;
+  min-height: 160px;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  padding: 22px;
+  padding: 20px;
   text-align: center;
 }
 
 .social-profile-page__empty-icon {
   display: grid;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 1px solid rgba(34, 211, 238, 0.24);
-  border-radius: 15px;
+  border-radius: 14px;
   background: var(--profile-cyan-soft);
   color: var(--profile-cyan-light);
 }
 
 .social-profile-page__empty-state h3 {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   color: #e4e4e7;
-  font-size: 0.93rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
 .social-profile-page__empty-state > p {
-  max-width: 450px;
-  margin: 8px 0 0;
+  max-width: 420px;
+  margin: 7px 0 0;
   color: #a1a1aa;
   font-size: 0.78rem;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
-.social-profile-page__write-button {
+.social-profile-page__composer-label {
+  display: block;
+  margin-top: 20px;
+  color: #d4d4d8;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.social-profile-page__composer {
+  display: block;
+  width: 100%;
+  min-height: 140px;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 13px 14px;
+  border: 1px solid #3f3f46;
+  border-radius: 12px;
+  background: #111114;
+  color: #f4f4f5;
+  font: inherit;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.social-profile-page__composer::placeholder {
+  color: #71717a;
+}
+
+.social-profile-page__composer:focus-visible {
+  border-color: var(--profile-cyan);
+  outline: 2px solid rgba(6, 182, 212, 0.25);
+  outline-offset: 1px;
+}
+
+.social-profile-page__composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 11px;
+}
+
+.social-profile-page__composer-footer > span {
+  color: #a1a1aa;
+  font-size: 0.72rem;
+}
+
+.social-profile-page__publish {
   display: inline-flex;
-  min-height: 40px;
+  min-height: 38px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-top: 17px;
-  padding: 0 14px;
+  gap: 7px;
+  padding: 0 13px;
   border: 1px solid var(--profile-cyan);
   border-radius: 10px;
   background: var(--profile-cyan);
@@ -269,25 +569,63 @@
   cursor: pointer;
   font: inherit;
   font-size: 0.76rem;
-  font-weight: 720;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    transform 150ms ease;
+  font-weight: 700;
 }
 
-.social-profile-page__write-button:hover {
-  border-color: #67e8f9;
-  background: #67e8f9;
-  transform: translateY(-1px);
+.social-profile-page__publish:disabled {
+  border-color: #3f3f46;
+  background: #3f3f46;
+  color: #a1a1aa;
+  cursor: not-allowed;
+}
+
+.social-profile-page__ui-note {
+  margin: 12px 0 0;
+  color: #71717a;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.social-profile-page__activity-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.social-profile-page__activity-card {
+  display: grid;
+  min-height: 102px;
+  align-content: center;
+  justify-items: start;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  background: #202024;
+}
+
+.social-profile-page__activity-card svg {
+  color: var(--profile-cyan-light);
+}
+
+.social-profile-page__activity-card span {
+  color: #a1a1aa;
+  font-size: 0.72rem;
+}
+
+.social-profile-page__activity-card strong {
+  color: #f4f4f5;
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .social-profile-page__about-card {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
+  align-items: center;
+  gap: 13px;
   margin-top: 18px;
-  padding: 17px;
+  padding: 15px;
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 13px;
   background: #202024;
@@ -305,100 +643,136 @@
   color: var(--profile-cyan-light);
 }
 
-.social-profile-page__about-card h3,
-.social-profile-page__about-prompt h3 {
+.social-profile-page__about-card h3 {
   margin: 0;
   color: #f4f4f5;
   font-size: 0.86rem;
   font-weight: 680;
 }
 
-.social-profile-page__about-card p,
-.social-profile-page__about-prompt p {
-  margin: 7px 0 0;
+.social-profile-page__about-card p {
+  margin: 5px 0 0;
   color: #a1a1aa;
-  font-size: 0.78rem;
-  line-height: 1.65;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-.social-profile-page__about-prompt {
-  margin-top: 14px;
-  padding: 17px;
-  border-left: 2px solid var(--profile-cyan);
-  background: rgba(34, 211, 238, 0.06);
+.social-profile-page__empty-state--about {
+  min-height: 140px;
+  margin-top: 8px;
 }
 
-.social-profile-page__tab:focus-visible,
-.social-profile-page__write-button:focus-visible {
+.social-profile-page__option:focus-visible {
   outline: 2px solid var(--profile-cyan-light);
   outline-offset: 3px;
 }
 
 @media (max-width: 600px) {
   .social-profile-page {
-    padding: 16px;
+    padding: 12px 12px 24px;
   }
 
   .social-profile-page__cover {
-    min-height: 185px;
-    padding: 22px;
-  }
-
-  .social-profile-page__cover-monogram {
-    top: 17px;
-    right: 18px;
-    width: 45px;
-    height: 45px;
-    border-radius: 14px;
-  }
-
-  .social-profile-page__cover h1 {
-    margin-right: 36px;
+    height: 118px;
+    border-radius: 16px;
   }
 
   .social-profile-page__identity {
     gap: 13px;
-    padding: 0 8px 20px;
+    padding: 0 8px 18px;
   }
 
   .social-profile-page__avatar {
-    width: 62px;
-    height: 62px;
-    flex-basis: 62px;
-    margin-top: -16px;
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+    margin-top: -23px;
     border-width: 4px;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
   }
 
   .social-profile-page__identity-copy {
-    padding-top: 11px;
+    padding-top: 10px;
   }
 
-  .social-profile-page__identity-label {
+  .social-profile-page__identity-label,
+  .social-profile-page__section-kicker {
     font-size: 0.61rem;
   }
 
-  .social-profile-page__details {
-    gap: 8px 12px;
+  .social-profile-page__location {
+    font-size: 0.74rem;
   }
 
-  .social-profile-page__details span {
-    font-size: 0.69rem;
+  .social-profile-page__information {
+    margin-top: 16px;
   }
 
-  .social-profile-page__tabs {
-    padding: 0 8px;
+  .social-profile-page__information-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
-  .social-profile-page__activity,
-  .social-profile-page__about {
+  .social-profile-page__information-tab {
+    gap: 9px;
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .social-profile-page__information-tab span {
+    font-size: 0.73rem;
+  }
+
+  .social-profile-page__post-options {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .social-profile-page__option {
+    min-height: 84px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .social-profile-page__option-icon {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .social-profile-page__option-copy small {
+    display: none;
+  }
+
+  .social-profile-page__personal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .social-profile-page__panel {
     padding: 16px;
+  }
+
+  .social-profile-page__empty-state {
+    min-height: 145px;
+    padding: 16px 8px;
+  }
+
+  .social-profile-page__activity-cards {
+    gap: 7px;
+  }
+
+  .social-profile-page__activity-card {
+    min-height: 88px;
+    padding: 10px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .social-profile-page__tab,
-  .social-profile-page__write-button {
+  .social-profile-page__option,
+  .social-profile-page__information-tab {
     transition: none;
   }
 }

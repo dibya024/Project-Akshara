@@ -4,7 +4,6 @@ import PrivateHomePage from "../components/PrivateHomePage";
 import SocialHomePage from "../socialComponents/SocialHomePage";
 
 const ParentHomePage = ({
-  currentUser,
   detailedChat,
   setDetailedChat,
   myProfile,
@@ -24,7 +23,6 @@ const ParentHomePage = ({
       {mediaMode ? (
         <>
           <PrivateHomePage
-            currentUser={currentUser}
             detailedChat={detailedChat}
             setDetailedChat={setDetailedChat}
             myProfile={myProfile}
@@ -43,7 +41,6 @@ const ParentHomePage = ({
       ) : (
         <>
           <SocialHomePage
-            currentUser={currentUser}
             detailedChat={detailedChat}
             setDetailedChat={setDetailedChat}
             myProfile={myProfile}
@@ -54,6 +51,7 @@ const ParentHomePage = ({
             setMediaMode={setMediaMode}
             isLoggedin={isLoggedin}
             onLogin={onLogin}
+            loginUser={loginUser}
           />
         </>
       )}

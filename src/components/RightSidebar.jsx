@@ -6,7 +6,7 @@ import RecentChats from "./RecentChats";
 import "../CSS/rightSidebar.css";
 
 const RightSidebar = ({
-  currentUser,
+  loginUser,
   detailedChat,
   setDetailedChat,
   mediaMode,
@@ -85,7 +85,7 @@ const RightSidebar = ({
 
           <div className="right-sidebar-content">
             <RecentChats
-              currentUser={currentUser}
+              loginUser={loginUser}
               detailedChat={detailedChat}
               setDetailedChat={setDetailedChat}
               mediaMode={mediaMode}

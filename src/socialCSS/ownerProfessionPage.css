@@ -1,189 +1,159 @@
 .owner-profession-page {
+  --profession-cyan: #06b6d4;
+  --profession-cyan-light: #a5f3fc;
+  --profession-cyan-soft: rgba(6, 182, 212, 0.1);
+  --profession-border: rgba(255, 255, 255, 0.09);
   width: 100%;
-  max-width: 1060px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 26px;
+  padding: 18px 20px 32px;
   box-sizing: border-box;
   color: #f4f4f5;
 }
 
-.owner-profession-page__header {
+.owner-profession-page__cover {
+  position: relative;
   display: flex;
+  min-height: 158px;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: 23px;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse at 86% 12%, rgba(34, 211, 238, 0.25), transparent 35%),
+    radial-gradient(ellipse at 6% 110%, rgba(8, 145, 178, 0.2), transparent 42%),
+    linear-gradient(125deg, #10232a, #14242b 57%, #111b20);
+}
+
+.owner-profession-page__cover-orbit {
+  position: absolute;
+  top: -165px;
+  right: 12%;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(165, 243, 252, 0.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px rgba(34, 211, 238, 0.035),
+    0 0 0 62px rgba(34, 211, 238, 0.025);
+}
+
+.owner-profession-page__cover-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 4px 2px 24px;
-  border-bottom: 1px solid #30343b;
+  gap: 8px;
+  margin: 0;
+  color: var(--profession-cyan-light);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.owner-profession-page__identity {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 0 21px 20px;
+  border-bottom: 1px solid #303036;
+}
+
+.owner-profession-page__avatar {
+  z-index: 1;
+  display: grid;
+  width: 84px;
+  height: 84px;
+  flex: 0 0 84px;
+  place-items: center;
+  margin-top: -30px;
+  border: 5px solid #09090b;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #67e8f9, #0891b2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color: #083344;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.owner-profession-page__identity-copy {
+  min-width: 0;
+  padding-top: 13px;
 }
 
 .owner-profession-page__eyebrow,
-.owner-profession-page__profile-label,
 .owner-profession-page__section-label {
   margin: 0;
-  color: #67e8f9;
-  font-size: 0.7rem;
-  font-weight: 700;
+  color: var(--profession-cyan-light);
+  font-size: 0.65rem;
+  font-weight: 750;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
-.owner-profession-page__header h1 {
-  margin: 8px 0 0;
+.owner-profession-page__identity-copy h1 {
+  margin: 5px 0 0;
   color: #f4f4f5;
-  font-size: clamp(1.6rem, 3vw, 2.15rem);
-  font-weight: 740;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  font-weight: 760;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
-.owner-profession-page__intro {
-  max-width: 620px;
-  margin: 9px 0 0;
-  color: #a1a1aa;
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-
-.owner-profession-page__monogram {
-  display: grid;
-  width: 60px;
-  height: 60px;
-  flex: 0 0 60px;
-  place-items: center;
-  border: 1px solid rgba(103, 232, 249, 0.25);
-  border-radius: 16px;
-  background: rgba(34, 211, 238, 0.08);
-  color: #a5f3fc;
-  font-size: 1.1rem;
-  font-weight: 750;
-  letter-spacing: 0.06em;
-}
-
-.owner-profession-page__profile {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 26px;
-  margin-top: 22px;
-  padding: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 16px;
-  background:
-    radial-gradient(ellipse at 100% 0, rgba(103, 232, 249, 0.08), transparent 40%),
-    #18181b;
-}
-
-.owner-profession-page__profile-top {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-}
-
-.owner-profession-page__avatar {
-  display: grid;
-  width: 72px;
-  height: 72px;
-  flex: 0 0 72px;
-  place-items: center;
-  border: 1px solid rgba(103, 232, 249, 0.38);
-  border-radius: 50%;
-  background: linear-gradient(145deg, #17323a, #252737);
-  color: #a5f3fc;
-  font-size: 1.05rem;
-  font-weight: 750;
-  letter-spacing: 0.04em;
-}
-
-.owner-profession-page__profile-copy {
-  min-width: 0;
-}
-
-.owner-profession-page__profile-copy h2 {
-  margin: 7px 0 0;
-  color: #f4f4f5;
-  font-size: 1.35rem;
-  font-weight: 720;
-  letter-spacing: -0.025em;
-}
-
-.owner-profession-page__title {
+.owner-profession-page__headline {
   margin: 6px 0 0;
   color: #d4d4d8;
-  font-size: 0.82rem;
-  line-height: 1.55;
+  font-size: 0.84rem;
 }
 
-.owner-profession-page__title span {
-  padding: 0 3px;
-  color: #67e8f9;
-}
-
-.owner-profession-page__profile-details {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-}
-
-.owner-profession-page__profile-details > p:first-child {
+.owner-profession-page__location {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 0;
+  gap: 7px;
+  margin: 8px 0 0;
   color: #a1a1aa;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
 }
 
-.owner-profession-page__profile-details > p:first-child svg {
+.owner-profession-page__location svg {
   flex: 0 0 auto;
-  color: #67e8f9;
+  color: var(--profession-cyan-light);
 }
 
-.owner-profession-page__profile-details .owner-profession-page__bio {
-  margin: 0;
-  color: #d4d4d8;
-  font-size: 0.86rem;
-  line-height: 1.75;
-}
-
-.owner-profession-page__notice {
-  margin: 14px 0 0;
-  padding: 10px 13px;
-  border-left: 2px solid #67e8f9;
-  background: rgba(34, 211, 238, 0.055);
-  color: #a1a1aa;
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
-
-.owner-profession-page__content {
+.owner-profession-page__layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 290px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.85fr);
   align-items: start;
-  gap: 18px;
-  margin-top: 20px;
+  gap: 14px;
+  margin-top: 17px;
 }
 
 .owner-profession-page__main,
 .owner-profession-page__sidebar {
   display: grid;
   min-width: 0;
-  gap: 18px;
-}
-
-.owner-profession-page__card,
-.owner-profession-page__statement {
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 15px;
-  background: #18181b;
+  gap: 14px;
 }
 
 .owner-profession-page__card {
-  padding: 21px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--profession-border);
+  border-radius: 15px;
+  background: #18181b;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
 }
 
 .owner-profession-page__section-heading {
   display: flex;
+  min-width: 0;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
 }
 
 .owner-profession-page__section-icon {
@@ -192,29 +162,76 @@
   height: 40px;
   flex: 0 0 40px;
   place-items: center;
-  border: 1px solid rgba(103, 232, 249, 0.16);
-  border-radius: 11px;
-  background: rgba(34, 211, 238, 0.07);
-  color: #67e8f9;
+  border: 1px solid rgba(34, 211, 238, 0.2);
+  border-radius: 12px;
+  background: var(--profession-cyan-soft);
+  color: var(--profession-cyan-light);
+}
+
+.owner-profession-page__section-heading > div {
+  min-width: 0;
 }
 
 .owner-profession-page__section-heading h2 {
   margin: 4px 0 0;
   color: #f4f4f5;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.98rem;
+  font-weight: 720;
   letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
 }
 
-.owner-profession-page__section-label {
-  font-size: 0.63rem;
+.owner-profession-page__count {
+  display: grid;
+  min-width: 29px;
+  height: 29px;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 9px;
+  background: var(--profession-cyan-soft);
+  color: var(--profession-cyan-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.owner-profession-page__empty-state {
+  display: flex;
+  min-height: 155px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px dashed #3f3f46;
+  border-radius: 12px;
+  color: var(--profession-cyan-light);
+  text-align: center;
+}
+
+.owner-profession-page__empty-state h3 {
+  margin: 10px 0 0;
+  color: #e4e4e7;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.owner-profession-page__empty-state p {
+  max-width: 350px;
+  margin: 6px 0 0;
+  color: #a1a1aa;
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.owner-profession-page__empty-state--compact {
+  min-height: 130px;
 }
 
 .owner-profession-page__timeline {
   position: relative;
   display: grid;
   gap: 15px;
-  margin: 22px 0 0;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -233,7 +250,7 @@
   position: relative;
   display: grid;
   grid-template-columns: 15px minmax(0, 1fr);
-  gap: 14px;
+  gap: 12px;
 }
 
 .owner-profession-page__timeline-marker {
@@ -249,118 +266,148 @@
 
 .owner-profession-page__timeline-item.is-current
   .owner-profession-page__timeline-marker {
-  border-color: #67e8f9;
-  background: #67e8f9;
+  border-color: var(--profession-cyan-light);
+  background: var(--profession-cyan-light);
   box-shadow: 0 0 0 4px rgba(103, 232, 249, 0.1);
 }
 
-.owner-profession-page__role {
-  padding: 0 0 17px;
+.owner-profession-page__experience {
+  min-width: 0;
+  padding: 0 0 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .owner-profession-page__timeline-item:last-child
-  .owner-profession-page__role {
+  .owner-profession-page__experience {
   padding-bottom: 0;
   border-bottom: 0;
 }
 
-.owner-profession-page__period {
+.owner-profession-page__period,
+.owner-profession-page__organization {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   margin: 0;
-  color: #67e8f9;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
-.owner-profession-page__role h3,
-.owner-profession-page__qualification h3 {
-  margin: 6px 0 0;
+.owner-profession-page__period {
+  color: var(--profession-cyan-light);
+  font-size: 0.69rem;
+  font-weight: 650;
+}
+
+.owner-profession-page__experience h3,
+.owner-profession-page__education-item h3 {
+  margin: 7px 0 0;
   color: #f4f4f5;
-  font-size: 0.89rem;
-  font-weight: 680;
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
 .owner-profession-page__organization {
-  margin: 4px 0 0;
+  margin-top: 5px;
   color: #a1a1aa;
-  font-size: 0.77rem;
+  font-size: 0.76rem;
 }
 
 .owner-profession-page__description {
-  max-width: 660px;
-  margin: 10px 0 0;
-  color: #a1a1aa;
-  font-size: 0.79rem;
+  margin: 9px 0 0;
+  color: #c4c4cc;
+  font-size: 0.77rem;
   line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-.owner-profession-page__qualification {
+.owner-profession-page__education-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.owner-profession-page__education-item {
   display: flex;
+  min-width: 0;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 19px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  background: #202024;
 }
 
-.owner-profession-page__qualification p {
+.owner-profession-page__education-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--profession-cyan-soft);
+  color: var(--profession-cyan-light);
+}
+
+.owner-profession-page__education-item > div {
+  min-width: 0;
+}
+
+.owner-profession-page__education-item h3 {
+  margin-top: 1px;
+}
+
+.owner-profession-page__education-item p,
+.owner-profession-page__education-item > div > span {
+  display: block;
   margin: 5px 0 0;
   color: #a1a1aa;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.owner-profession-page__education-item > div > span {
+  color: #81818b;
+  font-size: 0.68rem;
+}
+
+.owner-profession-page__summary,
+.owner-profession-page__empty-note {
+  margin: 15px 0 0;
+  color: #c4c4cc;
   font-size: 0.78rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
-.owner-profession-page__qualification > span {
+.owner-profession-page__empty-note {
+  padding: 12px;
+  border: 1px dashed #3f3f46;
+  border-radius: 11px;
   color: #a1a1aa;
-  font-size: 0.73rem;
-  white-space: nowrap;
 }
 
-.owner-profession-page__expertise {
-  display: grid;
-  gap: 11px;
-  margin: 19px 0 0;
+.owner-profession-page__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.owner-profession-page__expertise li {
-  position: relative;
-  padding-left: 15px;
-  color: #d4d4d8;
-  font-size: 0.79rem;
-  line-height: 1.5;
+.owner-profession-page__skills li {
+  padding: 7px 10px;
+  border: 1px solid rgba(34, 211, 238, 0.2);
+  border-radius: 999px;
+  background: var(--profession-cyan-soft);
+  color: #cffafe;
+  font-size: 0.71rem;
+  line-height: 1.35;
 }
 
-.owner-profession-page__expertise li::before {
-  position: absolute;
-  top: 0.56em;
-  left: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #67e8f9;
-  content: "";
-}
-
-.owner-profession-page__statement {
-  padding: 21px;
-  background:
-    radial-gradient(ellipse at 100% 0, rgba(103, 232, 249, 0.08), transparent 50%),
-    #18181b;
-}
-
-.owner-profession-page__statement blockquote {
-  margin: 15px 0 0;
-  color: #e4e4e7;
-  font-size: 0.87rem;
-  line-height: 1.75;
-}
-
-@media (max-width: 850px) {
-  .owner-profession-page__content {
+@media (max-width: 800px) {
+  .owner-profession-page__layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -369,43 +416,46 @@
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 600px) {
   .owner-profession-page {
-    padding: 16px;
+    padding: 12px 12px 24px;
   }
 
-  .owner-profession-page__header {
-    align-items: flex-start;
-    padding-bottom: 18px;
-  }
-
-  .owner-profession-page__monogram {
-    width: 46px;
-    height: 46px;
-    flex-basis: 46px;
-    border-radius: 13px;
-    font-size: 0.9rem;
-  }
-
-  .owner-profession-page__profile {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+  .owner-profession-page__cover {
+    min-height: 125px;
     padding: 18px;
+    border-radius: 16px;
+  }
+
+  .owner-profession-page__identity {
+    gap: 13px;
+    padding: 0 8px 17px;
   }
 
   .owner-profession-page__avatar {
-    width: 60px;
-    height: 60px;
-    flex-basis: 60px;
+    width: 66px;
+    height: 66px;
+    flex-basis: 66px;
+    margin-top: -24px;
+    border-width: 4px;
+    font-size: 1.15rem;
+  }
+
+  .owner-profession-page__identity-copy {
+    padding-top: 10px;
+  }
+
+  .owner-profession-page__eyebrow,
+  .owner-profession-page__section-label {
+    font-size: 0.59rem;
   }
 
   .owner-profession-page__sidebar {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .owner-profession-page__card,
-  .owner-profession-page__statement {
-    padding: 17px;
+  .owner-profession-page__card {
+    padding: 16px;
   }
 }
 
