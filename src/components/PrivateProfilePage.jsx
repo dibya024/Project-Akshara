@@ -13,7 +13,7 @@ import { updateProfileFields } from "../api/auth";
 
 import "../CSS/privateProfilePage.css";
 
-const PrivateProfilePage = ({ onLogout, loginUser }) => {
+const PrivateProfilePage = ({ onDeleteAccount, onLogout, loginUser }) => {
   const [editingField, setEditingField] = useState(null);
   const [inputVal, setInputVal] = useState("");
 
@@ -207,18 +207,16 @@ const PrivateProfilePage = ({ onLogout, loginUser }) => {
                       </form>
                     ) : value ? (
                       <p className="my-profile-detail-value">{value}</p>
+                    ) : editable ? (
+                      <button
+                        type="button"
+                        className="my-profile-detail-value-btn"
+                        onClick={() => handleAddValueBtn(field)}
+                      >
+                        Click to add
+                      </button>
                     ) : (
-                      editable ? (
-                        <button
-                          type="button"
-                          className="my-profile-detail-value-btn"
-                          onClick={() => handleAddValueBtn(field)}
-                        >
-                          Click to add
-                        </button>
-                      ) : (
-                        <p className="my-profile-detail-value">{value}</p>
-                      )
+                      <p className="my-profile-detail-value">{value}</p>
                     )}
                   </div>
                 </div>
@@ -252,9 +250,22 @@ const PrivateProfilePage = ({ onLogout, loginUser }) => {
             <span>Your account is currently active</span>
           </div>
 
-          <button className="private-logout-btn" onClick={onLogout}>
-            Log Out
-          </button>
+          <div className="my-profile-actions">
+            <button
+              className="my-profile-action my-profile-action--logout"
+              type="button"
+              onClick={onLogout}
+            >
+              Log Out
+            </button>
+            <button
+              className="my-profile-action my-profile-action--delete"
+              type="button"
+              onClick={onDeleteAccount}
+            >
+              Delete My Account
+            </button>
+          </div>
         </aside>
       </div>
     </main>

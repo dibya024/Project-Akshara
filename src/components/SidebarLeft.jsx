@@ -240,7 +240,7 @@ const SidebarLeft = ({
               <span className="profile-status" aria-label="Online" />
             </span>
             <span className="profile-copy">
-              <strong>Dibyaranjan</strong>
+              <strong>Your Profile</strong>
               <small>View profile</small>
             </span>
           </button>

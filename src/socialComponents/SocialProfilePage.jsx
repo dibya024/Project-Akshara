@@ -114,7 +114,7 @@ const SocialProfilePage = ({ loginUser }) => {
   const accountDetails = [
     { label: "Full name", value: loginUser?.name },
     { label: "Email address", value: loginUser?.email },
-    { label: "Phone number", value: loginUser?.phoneNumber },
+    { label: "Date Of Birth", value: loginUser?.linkedIn },
     { label: "Location", value: location },
   ];
 

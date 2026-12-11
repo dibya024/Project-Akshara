@@ -75,3 +75,17 @@ export async function updateProfileFields({ field, value }) {
     }
     return result.user;
 }
+
+
+export async function deleteMyAccount() {
+    const response = await fetch(`${API_BASE_URL}/api/auth/account`, {
+        method: "DELETE",
+        credentials: "include",
+    });
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error || `Failed to delete Account (${response.status}).`);
+    }
+    return result;
+}

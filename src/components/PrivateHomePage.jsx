@@ -32,6 +32,7 @@ const PrivateHomePage = ({
   isLoggedin,
   onLogin,
   onLogout,
+  onDeleteAccount,
   loginUser,
   authError,
 }) => {
@@ -105,7 +106,11 @@ const PrivateHomePage = ({
       <main className="flex-1 min-w-0 p-15 overflow-y-auto hide-scrollbar">
         {authError && <p role="alert">{authError}</p>}
         {!detailedChat && myProfile && pathname === "/myPrivateProfile" && (
-          <PrivateProfilePage onLogout={onLogout} loginUser={loginUser} />
+          <PrivateProfilePage
+            onDeleteAccount={onDeleteAccount}
+            onLogout={onLogout}
+            loginUser={loginUser}
+          />
         )}
         {!myProfile && detailedChat && (
           <DetailedChat

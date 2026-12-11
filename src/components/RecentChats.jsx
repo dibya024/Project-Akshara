@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-import { UserRound, X } from "lucide-react";
+import { UserRound, UserPlus, X } from "lucide-react";
 
 import { fetchContacts, addContactByEmail } from "../api/contacts";
 
@@ -67,17 +67,32 @@ const RecentChats = ({
 
   return (
     <section className="recent-chats" aria-label="Recent chats">
-      <form onSubmit={handleAddContact}>
-        <input
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          placeholder="Add contacts by email"
-          required
-        />
-        <button type="submit" disabled={isAdding}>
-          Add
-        </button>
+      <div className="recent-chats-heading">
+        <div>
+          {/* <span>YOUR NETWORK</span> */}
+          <h2>Contacts</h2>
+        </div>
+        <span className="recent-chats-count" aria-label={`${contacts.length} contacts`}>
+          {contacts.length}
+        </span>
+      </div>
+      <form className="recent-chats-add" onSubmit={handleAddContact}>
+        <label className="recent-chats-add-label" htmlFor="add-contact-email">
+          Add someone
+        </label>
+        <div className="recent-chats-add-controls">
+          <input
+            id="add-contact-email"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="Email address"
+            required
+          />
+          <button type="submit" disabled={isAdding} aria-label="Add contact">
+            <UserPlus size={17} aria-hidden="true" />
+          </button>
+        </div>
       </form>
       <ul className="recent-chats-list">
         {contacts.map((contact) => (
@@ -104,6 +119,16 @@ const RecentChats = ({
           </li>
         ))}
       </ul>
+
+      {contacts.length === 0 && !error && (
+        <div className="recent-chats-empty">
+          <span aria-hidden="true">
+            <UserRound size={20} />
+          </span>
+          <strong>Your conversations start here</strong>
+          <p>Add a contact by email to start connecting.</p>
+        </div>
+      )}
 
       {error && <p role="alert">{error}</p>}
 

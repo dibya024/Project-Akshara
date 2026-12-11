@@ -351,15 +351,61 @@
   box-shadow: 0 0 8px rgba(242, 140, 69, 0.3);
 }
 
-.private-logout-btn{
+.my-profile-actions {
   display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.my-profile-action {
+  display: inline-flex;
+  min-height: 42px;
+  flex: 1;
   align-items: center;
   justify-content: center;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
   cursor: pointer;
-  border: 1px solid white;
-  border-radius: 10px;
-  background-color: red;
-  width: 50%;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.my-profile-action--logout {
+  border-color: #514034;
+  background: #32271f;
+  color: #e3e8ea;
+}
+
+.my-profile-action--logout:hover {
+  border-color: #f28c45;
+  background: #3b2e25;
+  color: #fff;
+}
+
+.my-profile-action--delete {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(127, 29, 29, 0.18);
+  color: #fca5a5;
+}
+
+.my-profile-action--delete:hover {
+  border-color: #ef4444;
+  background: #7f1d1d;
+  color: #fee2e2;
+}
+
+.my-profile-action:focus-visible {
+  outline: 2px solid #f28c45;
+  outline-offset: 2px;
+}
+
+@media (max-width: 550px) {
+  .my-profile-actions {
+    flex-direction: column;
+  }
 }
 
 @media (max-width: 850px) {

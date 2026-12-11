@@ -35,6 +35,7 @@ const RightSidebar = ({
       </span>
       <div className="right-sidebar-brand-copy">
         <h1>Vartaa</h1>
+        <span>MESSAGES &amp; PEOPLE</span>
       </div>
     </div>
   );

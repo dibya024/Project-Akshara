@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+
 import {
   Award,
   BriefcaseBusiness,
@@ -8,27 +10,63 @@ import {
   Sparkles,
 } from "lucide-react";
 
+import { fetchSocialPosts } from "../api/SocialPosts";
 import "../socialCSS/ownerProfessionPage.css";
 
 const getPeriodLabel = (item) => {
   const start = item.startDate || item.startYear;
-  const end = item.isCurrent
-    ? "Present"
-    : item.endDate || item.endYear;
+  const end = item.isCurrent ? "Present" : item.endDate || item.endYear;
 
   if (start && end) return `${start} - ${end}`;
   return start || end || "Dates not provided";
 };
 
-const OwnerProfessionPage = ({ loginUser }) => {
-  const displayName = loginUser?.name?.trim() || "Professional profile";
-  const location = loginUser?.location?.trim();
+const OwnerProfessionPage = ({ userId, loginUser }) => {
+  const [posts, setPosts] = useState([]);
+  const [postError, setPostError] = useState("");
+
+  const isOwnProfile = Boolean(
+    loginUser?.id && userId && String(loginUser.id) === String(userId),
+  );
+
+  useEffect(() => {
+    let active = true;
+
+    fetchSocialPosts()
+      .then((loadedPosts) => {
+        if (active) setPosts(loadedPosts);
+      })
+      .catch((error) => {
+        if (active) {
+          setPostError(
+            error instanceof Error
+              ? error.message
+              : "Unable to detect post information.",
+          );
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const postOwner = posts.find((post) => {
+    const postId = post.postOwnerId?._id ?? post.postOwnerId;
+    return userId && String(postId) === String(userId);
+  });
+
+  const postOwnerName = isOwnProfile
+    ? loginUser?.name
+    : postOwner?.postOwnerId?.name;
+
+  const displayName = postOwnerName?.trim() || "Community member";
   const initials = displayName
     .split(/\s+/)
     .map((part) => part.charAt(0))
     .join("")
     .slice(0, 2)
     .toUpperCase();
+
   const workExperience = Array.isArray(loginUser?.workExperience)
     ? loginUser.workExperience
     : [];
@@ -45,7 +83,10 @@ const OwnerProfessionPage = ({ loginUser }) => {
       aria-labelledby="owner-profession-title"
     >
       <header className="owner-profession-page__cover">
-        <div className="owner-profession-page__cover-orbit" aria-hidden="true" />
+        <div
+          className="owner-profession-page__cover-orbit"
+          aria-hidden="true"
+        />
         <p className="owner-profession-page__cover-label">
           <BriefcaseBusiness size={15} aria-hidden="true" />
           Professional profile
@@ -60,17 +101,13 @@ const OwnerProfessionPage = ({ loginUser }) => {
           {initials}
         </div>
         <div className="owner-profession-page__identity-copy">
-          <p className="owner-profession-page__eyebrow">Career &amp; education</p>
+          <p className="owner-profession-page__eyebrow">
+            Career &amp; education
+          </p>
           <h1 id="owner-profession-title">{displayName}</h1>
           <p className="owner-profession-page__headline">
             {profession || "Professional title not added"}
           </p>
-          {location && (
-            <p className="owner-profession-page__location">
-              <MapPin size={15} aria-hidden="true" />
-              {location}
-            </p>
-          )}
         </div>
       </section>
 
@@ -220,7 +257,9 @@ const OwnerProfessionPage = ({ loginUser }) => {
                 <p className="owner-profession-page__section-label">
                   Strengths
                 </p>
-                <h2 id="owner-profession-skills-title">Skills &amp; expertise</h2>
+                <h2 id="owner-profession-skills-title">
+                  Skills &amp; expertise
+                </h2>
               </div>
             </div>
 

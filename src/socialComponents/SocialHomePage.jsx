@@ -92,9 +92,7 @@ const SocialHomePage = ({
       case "/social/post-owner/akshar-community":
         mainContent = <PostOwnerPage />;
         break;
-      case "/social/owner-professional-page/akshar-community":
-        mainContent = <OwnerProfessionPage />;
-        break;
+
       default:
         mainContent = (
           <HomeSocial mediaMode={mediaMode} setMediaMode={setMediaMode} />

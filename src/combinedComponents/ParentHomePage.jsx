@@ -15,6 +15,7 @@ const ParentHomePage = ({
   isLoggedin,
   onLogin,
   onLogout,
+  onDeleteAccount,
   loginUser,
   authError,
 }) => {
@@ -34,6 +35,7 @@ const ParentHomePage = ({
             isLoggedin={isLoggedin}
             onLogin={onLogin}
             onLogout={onLogout}
+            onDeleteAccount={onDeleteAccount}
             loginUser={loginUser}
             authError={authError}
           />

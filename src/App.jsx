@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 import ParentHomePage from "./combinedComponents/ParentHomePage";
-import { fetchCurrentUser, logOutAccount } from "./api/auth";
+import { fetchCurrentUser, logOutAccount, deleteMyAccount } from "./api/auth";
 
 import "./App.css";
 
@@ -86,6 +86,33 @@ function App() {
     }
   };
 
+  const handleDeleteAccount = async () => {
+    const confirmed = window.confirm(
+      "Permanently delete your account ? All data, posts, chats, messages will be lost. This can't be undone.",
+    );
+
+    if (!confirmed) return false;
+
+    setAuthError("");
+
+    try {
+      await deleteMyAccount();
+      setAuthUser(null);
+      setMyProfile(false);
+      setDetailedChat(null);
+      setLeftBarItems(null);
+      setMediaMode(false);
+      navigate("/", { replace: true });
+    } catch (error) {
+      setAuthError(
+        error instanceof Error
+          ? error.message
+          : "Unable to delete your account!",
+      );
+      return false;
+    }
+  };
+
   return (
     <>
       <ParentHomePage
@@ -100,6 +127,7 @@ function App() {
         isLoggedin={isLoggedin}
         onLogin={handleLogin}
         onLogout={handleLogout}
+        onDeleteAccount={handleDeleteAccount}
         loginUser={authUser}
         authError={authError}
       />

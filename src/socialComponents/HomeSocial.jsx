@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { fetchSocialPosts, createSocialPosts } from "../api/SocialPosts";
+import { fetchSocialPostsPage, createSocialPosts } from "../api/SocialPosts";
 import "../socialCSS/homeSocial.css";
 
 import {
@@ -15,11 +15,16 @@ import {
 
 const HomeSocial = ({ mediaMode, setMediaMode }) => {
   const [posts, setPosts] = useState([]);
-  const [message, setMessage] = useState("");
-  const [isComposerOen, setIsComposerOen] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
+
+  const sentinelRef = useRef(null);
+  const cursorRef = useRef(null);
+  const hasMoreRef = useRef(true);
+  const reqInFlightRef = useRef(false);
+  const hasLoadedPageRef = useRef(false);
 
   const navigate = useNavigate();
 
@@ -29,29 +34,62 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
     }
   };
 
-  useEffect(() => {
-    let active = true;
+  const loadMore = useCallback(async () => {
+    if (reqInFlightRef.current || !hasMoreRef.current) return;
 
-    fetchSocialPosts()
-      .then((loadedPosts) => {
-        if (active) setPosts(loadedPosts);
-      })
-      .catch((loadError) => {
-        if (active) {
-          setError(
-            loadError instanceof Error
-              ? loadError.message
-              : "Unable to load posts.",
-          );
-        }
-      })
-      .finally(() => {
-        if (active) setLoading(false);
+    reqInFlightRef.current = true;
+    setError("");
+
+    if (hasLoadedPageRef.current) {
+      setLoadingMore(true);
+    }
+
+    try {
+      const page = await fetchSocialPostsPage(cursorRef.current);
+
+      setPosts((current) => {
+        const loadedIds = new Set(current.map((post) => post._id));
+        return [
+          ...current,
+          ...page.posts.filter((post) => !loadedIds.has(post._id)),
+        ];
       });
-    return () => {
-      active = false;
-    };
+      cursorRef.current = page.nextCursor;
+      hasMoreRef.current = Boolean(page.nextCursor);
+      setHasMore(hasMoreRef.current);
+    } catch (loadError) {
+      setError(
+        loadError instanceof Error
+          ? loadError.message
+          : "Unable to load posts!",
+      );
+    } finally {
+      hasLoadedPageRef.current = true;
+      reqInFlightRef.current = false;
+      setLoading(false);
+      setLoadingMore(false);
+    }
   }, []);
+
+  useEffect(() => {
+    loadMore();
+  }, [loadMore]);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) loadMore();
+      },
+      { rootMargin: "250px 0px" },
+    );
+
+    observer.observe(sentinel);
+
+    return () => observer.disconnect();
+  }, [loadMore]);
 
   const handlePostOwnerPage = () => {
     navigate("/social/post-owner/akshar-community");
@@ -69,22 +107,22 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
     <div className="social-home-page">
       <div className="home-social-contents">
         {loading && <p role="status">Loading posts...</p>}
-        {!loading && error && <p role="alert">{error}</p>}
         {!loading && !error && posts.length === 0 && <p>No posts yet.</p>}
 
         {!loading &&
-          !error &&
           posts.map((post) => {
             const author = post.postOwnerId?.name || "Community member";
+            const ownerId = post.postOwnerId?._id ?? post.postOwnerId;
 
             return (
               <article className="each-content" key={post._id}>
                 <div className="post-owner">
                   <button
                     className="professional-status cursor-pointer transition-transform-duration-900 ease-in-out hover:scale-101"
-                    onClick={() =>
-                      handleProfessionalStatusPage(post.postOwnerId?._id)
-                    }
+                    onClick={() => {
+                      if (ownerId)
+                        handleProfessionalStatusPage(String(ownerId));
+                    }}
                     aria-hidden="true"
                   >
                     D
@@ -98,9 +136,9 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
                   <button
                     className="profile-image"
                     aria-hidden="true"
-                    onClick={() =>
-                      handlePersonalStatusPage(post.postOwnerId?._id)
-                    }
+                    onClick={() => {
+                      if (ownerId) handlePersonalStatusPage(String(ownerId));
+                    }}
                   >
                     O
                   </button>
@@ -137,6 +175,22 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
               </article>
             );
           })}
+
+        <div ref={sentinelRef} aria-hidden="true" />
+        {loadingMore && <p role="status">Loading more posts...</p>}
+
+        {error && (
+          <div role="alert">
+            <p>{error}</p>
+            <button type="button" onClick={loadMore}>
+              Retry
+            </button>
+          </div>
+        )}
+
+        {!loading && !hasMore && posts.length > 0 && (
+          <p>You are all caught up for today.</p>
+        )}
       </div>
 
       <footer className="home-social-footer">
