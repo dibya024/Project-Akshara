@@ -1,22 +1,24 @@
 import React from "react";
 import { useLocation, useNavigate, useMatch } from "react-router-dom";
 
-import SidebarLeft from "../components/SidebarLeft";
-import RightSidebar from "../components/RightSidebar";
+import SidebarLeft from "../combinedComponents/SidebarLeft";
+import RightSidebar from "../combinedComponents/RightSidebar";
 import SocialProfilePage from "./SocialProfilePage";
-import MediaAndFiles from "../components/MediaAndFiles";
-import SettingsPage from "../components/Settings";
+import MediaAndFiles from "../combinedComponents/MediaAndFiles";
+import SettingsPage from "../combinedComponents/Settings";
 import HomeSocial from "./HomeSocial";
 import PostOwnerPage from "./PostOwnerPage";
 import OwnerProfessionPage from "./OwnerProfessionPage";
 import OwnerPersonalPage from "./OwnerPersonalPage";
+import ManageYourPosts from "./ManageYourPosts";
 
-import "../CSS/homePage.css";
+import "../CSS/commonCSS/homePage.css";
 
 const socialPaths = {
   Home: "/",
   "Media & Files": "/social/media-and-files",
   Settings: "/social/settings",
+  "Manage Your Posts": "/social/post-management"
 };
 
 const SocialHomePage = ({
@@ -86,6 +88,9 @@ const SocialHomePage = ({
       case socialPaths["Media & Files"]:
         mainContent = <MediaAndFiles />;
         break;
+      case socialPaths["Manage Your Posts"]:
+        mainContent = <ManageYourPosts />;
+        break;
       case socialPaths.Settings:
         mainContent = <SettingsPage />;
         break;
@@ -109,10 +114,11 @@ const SocialHomePage = ({
         setMyProfile={handlMyProfileChange}
         mediaMode={mediaMode}
         setMediaMode={setMediaMode}
+        setDetailedChat={setDetailedChat}
         isLoggedin={isLoggedin}
         onLogin={onLogin}
       />
-      <main className="flex-1 min-w-0 p-15 overflow-y-auto hide-scrollbar">
+      <main className="flex-1 min-w-0 p-8 overflow-y-auto hide-scrollbar">
         {mainContent}
       </main>
       <RightSidebar

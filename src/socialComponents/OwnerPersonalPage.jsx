@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 import { fetchSocialPosts } from "../api/SocialPosts";
-import "../socialCSS/ownerPersonalPage.css";
+import "../CSS/socialCSS/ownerPersonalPage.css";
 
 const OwnerPersonalPage = ({ userId, loginUser }) => {
   const [allPosts, setAllPosts] = useState([]);

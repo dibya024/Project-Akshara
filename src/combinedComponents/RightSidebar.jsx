@@ -1,9 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { MessageCircle, UserRound } from "lucide-react";
 
-import RecentChats from "./RecentChats";
+import RecentChats from "../components/RecentChats";
 
-import "../CSS/rightSidebar.css";
+import "../CSS/commonCSS/rightSidebar.css";
 
 const RightSidebar = ({
   loginUser,

@@ -1,16 +1,16 @@
 import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
-import SidebarLeft from "./SidebarLeft";
-import RightSidebar from "./RightSidebar";
+import SidebarLeft from "../combinedComponents/SidebarLeft";
+import RightSidebar from "../combinedComponents/RightSidebar";
 import DetailedChat from "./DetailedChat";
 import PrivateProfilePage from "./PrivateProfilePage";
-import MediaAndFiles from "./MediaAndFiles";
-import SettingsPage from "./Settings";
+import MediaAndFiles from "../combinedComponents/MediaAndFiles";
+import SettingsPage from "../combinedComponents/Settings";
 import AllContacts from "./AllContacts";
 import WideChatView from "./WideChatView";
 
-import "../CSS/homePage.css";
+import "../CSS/commonCSS/homePage.css";
 
 const socialPaths = {
   Home: "/",

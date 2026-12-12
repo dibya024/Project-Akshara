@@ -7,7 +7,7 @@ import {
   Users,
 } from "lucide-react";
 
-import "../socialCSS/postOwnerPage.css";
+import "../CSS/socialCSS/postOwnerPage.css";
 
 const PostOwnerPage = () => {
   const [isFollowing, setIsFollowing] = useState(false);

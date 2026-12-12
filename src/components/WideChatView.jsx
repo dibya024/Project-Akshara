@@ -4,7 +4,7 @@ import { UserRound } from "lucide-react";
 import { fetchConversations } from "../api/conversations";
 import { fetchContacts } from "../api/contacts";
 
-import "../CSS/wideChatView.css";
+import "../CSS/privateCSS/wideChatView.css";
 
 const WideChatView = ({
   isLoggedin,

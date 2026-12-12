@@ -16,7 +16,7 @@ import {
   UserRound,
 } from "lucide-react";
 
-import "../socialCSS/socialProfilePage.css";
+import "../CSS/socialCSS/socialProfilePage.css";
 import { useNavigate } from "react-router-dom";
 import { fetchSocialPosts, createSocialPosts } from "../api/SocialPosts";
 

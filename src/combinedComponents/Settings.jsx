@@ -12,7 +12,7 @@ import {
   UserRound,
 } from "lucide-react";
 
-import "../CSS/settings.css";
+import "../CSS/commonCSS/settings.css";
 
 const settingsSections = [
   { id: "account", label: "Account", Icon: UserRound },

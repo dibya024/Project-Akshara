@@ -16,7 +16,8 @@ import {
   readChatCache,
   writeChatCache,
 } from "../utils/chatCache";
-import "../CSS/detailedChat.css";
+
+import "../CSS/privateCSS/detailedChat.css";
 
 const DetailedChat = ({ currentUserId, contactId, contactName }) => {
   const conversationId = getConversationId(currentUserId, contactId);

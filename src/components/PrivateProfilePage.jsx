@@ -11,7 +11,7 @@ import { useState } from "react";
 
 import { updateProfileFields } from "../api/auth";
 
-import "../CSS/privateProfilePage.css";
+import "../CSS/privateCSS/privateProfilePage.css";
 
 const PrivateProfilePage = ({ onDeleteAccount, onLogout, loginUser }) => {
   const [editingField, setEditingField] = useState(null);

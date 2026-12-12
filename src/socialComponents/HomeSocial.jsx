@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { LockKeyhole } from "lucide-react";
+
 import { fetchSocialPostsPage, createSocialPosts } from "../api/SocialPosts";
-import "../socialCSS/homeSocial.css";
+import "../CSS/socialCSS/homeSocial.css";
 
 import {
   Heart,
@@ -25,6 +27,7 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
   const hasMoreRef = useRef(true);
   const reqInFlightRef = useRef(false);
   const hasLoadedPageRef = useRef(false);
+  const feedRef = useRef(null);
 
   const navigate = useNavigate();
 
@@ -103,9 +106,17 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
     navigate(`/social/owner-personal-page/${userId}`);
   };
 
+  const handleHomeClick = () => {
+    feedRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleAddMyPost= () => {
+    navigate("/mySocialProfile")
+  }
+
   return (
     <div className="social-home-page">
-      <div className="home-social-contents">
+      <div className="home-social-contents" ref={feedRef}>
         {loading && <p role="status">Loading posts...</p>}
         {!loading && !error && posts.length === 0 && <p>No posts yet.</p>}
 
@@ -198,6 +209,7 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
           className="social-footer-button social-footer-button--active"
           type="button"
           aria-label="Social home"
+          onClick={handleHomeClick}
         >
           <Home size={21} />
           <span>Home</span>
@@ -207,6 +219,7 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
           className="social-footer-create"
           type="button"
           aria-label="Create a post"
+          onClick={handleAddMyPost}
         >
           <Plus size={24} />
         </button>
@@ -216,6 +229,7 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
           type="button"
           onClick={changeMediaModeToPrivate}
         >
+          <LockKeyhole/>
           <span>Private</span>
         </button>
       </footer>

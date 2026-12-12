@@ -9,7 +9,7 @@ import {
   Video,
 } from "lucide-react";
 
-import "../CSS/mediaFiles.css";
+import "../CSS/commonCSS/mediaFiles.css";
 
 const categories = ["All files", "Images", "Videos", "Documents", "Others"];
 

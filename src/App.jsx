@@ -8,7 +8,7 @@ import "./App.css";
 
 function App() {
   const [detailedChat, setDetailedChat] = useState(null);
-  const [leftBarItems, setLeftBarItems] = useState(null);
+  const [leftBarItems, setLeftBarItems] = useState("Home");
   const [myProfile, setMyProfile] = useState(false);
   const [mediaMode, setMediaMode] = useState(false); //private == true
   const [authUser, setAuthUser] = useState(null);
@@ -100,7 +100,7 @@ function App() {
       setAuthUser(null);
       setMyProfile(false);
       setDetailedChat(null);
-      setLeftBarItems(null);
+      setLeftBarItems("Home");
       setMediaMode(false);
       navigate("/", { replace: true });
     } catch (error) {

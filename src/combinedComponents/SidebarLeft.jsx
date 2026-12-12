@@ -8,11 +8,14 @@ import {
   MessageCircle,
   LockKeyhole,
   Globe2,
+  Newspaper,
 } from "lucide-react";
+
+import { useNavigate } from "react-router-dom";
 
 import LoginPage from "../Authentication/LoginPage";
 import SignUpPage from "../Authentication/SignUpPage";
-import "../CSS/sidebarLeft.css";
+import "../CSS/commonCSS/sidebarLeft.css";
 
 const navItems = [
   { icon: Home, label: "Home" },
@@ -24,8 +27,9 @@ const navItems = [
 
 const socialNavItems = [
   { icon: Home, label: "Home" },
-  { icon: File, label: "Media & Files" },
   { icon: Settings, label: "Settings" },
+  { icon: File, label: "Media & Files" },
+  { icon: Newspaper, label: "Manage Your Posts" },
 ];
 
 const SidebarLeft = ({
@@ -35,8 +39,8 @@ const SidebarLeft = ({
   setLeftBarItems,
   mediaMode,
   setMediaMode,
-  isLoggedin,
   setDetailedChat,
+  isLoggedin,
   onLogin,
 }) => {
   const [width, setWidth] = useState(260);
@@ -45,6 +49,8 @@ const SidebarLeft = ({
   const [loginMessage, setLoginMessage] = useState("");
   const isResizing = useRef(false);
   const sidebarRef = useRef(null);
+
+  const navigate = useNavigate();
 
   const handlePointerDown = (event) => {
     event.preventDefault();
@@ -101,13 +107,11 @@ const SidebarLeft = ({
   };
 
   const changeMediaModeToSocial = () => {
+    setMediaMode(false);
     setDetailedChat(null);
     setMyProfile(false);
-    setLeftBarItems(null);
-
-    if (mediaMode) {
-      setMediaMode(false);
-    }
+    setLeftBarItems("Home");
+    navigate("/");
   };
 
   return (
@@ -117,7 +121,10 @@ const SidebarLeft = ({
       className="left-bar-heading"
     >
       <div className="sidebar-brand" aria-label="Akshara">
-        <span className="sidebar-brand-mark" aria-hidden="true">
+        <span
+          className={`sidebar-brand-mark ${mediaMode ? "private" : "social"}`}
+          aria-hidden="true"
+        >
           A
         </span>
         <div className="sidebar-brand-copy">
@@ -131,6 +138,7 @@ const SidebarLeft = ({
           className={`home-mode-button ${mediaMode ? "active" : ""}`}
           onClick={changeMediaModeToPrivate}
           aria-pressed={mediaMode}
+          type="button"
           title="Private"
         >
           <LockKeyhole size={16} aria-hidden="true" />
@@ -140,6 +148,7 @@ const SidebarLeft = ({
           className={`home-mode-button ${!mediaMode ? "active" : ""}`}
           onClick={changeMediaModeToSocial}
           aria-pressed={!mediaMode}
+          type="button"
           title="Social"
         >
           <Globe2 size={16} aria-hidden="true" />
@@ -166,7 +175,7 @@ const SidebarLeft = ({
                   const Icon = item.icon;
                   return (
                     <button
-                      className={`nav-items ${leftBarItems === item.label ? "active" : ""}`}
+                      className={`nav-items ${leftBarItems === (item.label ? item.label : "Home") ? "active-private" : ""}`}
                       key={item.label}
                       onClick={() => handleLeftBarItemChange(item.label)}
                       aria-current={
@@ -185,7 +194,7 @@ const SidebarLeft = ({
                   const Icon = item.icon;
                   return (
                     <button
-                      className={`nav-items ${leftBarItems === item.label ? "active" : ""}`}
+                      className={`nav-items ${leftBarItems === (item.label ? item.label : "Home") ? "active-social" : ""}`}
                       key={item.label}
                       onClick={() => handleLeftBarItemChange(item.label)}
                       aria-current={

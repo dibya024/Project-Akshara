@@ -4,7 +4,7 @@ import { UserRound, UserPlus, X } from "lucide-react";
 
 import { fetchContacts, addContactByEmail } from "../api/contacts";
 
-import "../CSS/recentChats.css";
+import "../CSS/privateCSS/recentChats.css";
 
 const RecentChats = ({
   loginUser,

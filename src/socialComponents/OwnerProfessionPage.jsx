@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import { fetchSocialPosts } from "../api/SocialPosts";
-import "../socialCSS/ownerProfessionPage.css";
+import "../CSS/socialCSS/ownerProfessionPage.css";
 
 const getPeriodLabel = (item) => {
   const start = item.startDate || item.startYear;
