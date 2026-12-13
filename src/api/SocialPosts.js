@@ -52,3 +52,31 @@ export async function createSocialPosts(postMessage) {
     }
     return result.post;
 }
+
+async function sendPostRelationRequest(postId, relation, method) {
+    const paths = {
+        like: "like", subscribe: "subscribe",
+    }
+    const path = paths[relation];
+    if (!path) throw new Error("Unsupported post action!");
+
+    const response = await fetch(
+        `${API_BASE_URL}/api/SocialPosts/${postId}/${path}`,
+        {
+            method,
+            credentials: "include",
+        }
+    );
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error || "Unable to update post action.");
+    }
+    return result;
+}
+
+export const likeSocialPost = (postId) => sendPostRelationRequest(postId, "like", "POST");
+export const unlikeSocialPost = (postId) => sendPostRelationRequest(postId, "like", "DELETE");
+
+export const subscribeAcc = (postId) => sendPostRelationRequest(postId, "subscribe", "POST");
+export const unsubscribeAcc = (postId) => sendPostRelationRequest(postId, "subscribe", "DELETE");

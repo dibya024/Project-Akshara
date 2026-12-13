@@ -11,28 +11,29 @@ import {
   Newspaper,
 } from "lucide-react";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 import LoginPage from "../Authentication/LoginPage";
 import SignUpPage from "../Authentication/SignUpPage";
 import "../CSS/commonCSS/sidebarLeft.css";
 
 const navItems = [
-  { icon: Home, label: "Home" },
-  { icon: Users, label: "All Contacts" },
-  { icon: MessageCircle, label: "Chats" },
-  { icon: File, label: "Media & Files" },
-  { icon: Settings, label: "Settings" },
+  { icon: Home, label: "Home", path: "/" },
+  { icon: Users, label: "All Contacts", path: "/private/all-contacts" },
+  { icon: MessageCircle, label: "Chats", path: "/private/chats" },
+  { icon: File, label: "Media & Files", path: "/private/media-and-files" },
+  { icon: Settings, label: "Settings", path: "/private/settings" },
 ];
 
 const socialNavItems = [
-  { icon: Home, label: "Home" },
-  { icon: Settings, label: "Settings" },
-  { icon: File, label: "Media & Files" },
-  { icon: Newspaper, label: "Manage Your Posts" },
+  { icon: Home, label: "Home", path: "/" },
+  { icon: Settings, label: "Settings", path: "/social/settings" },
+  { icon: File, label: "Media & Files", path: "/social/media-and-files" },
+  { icon: Newspaper, label: "Manage Your Posts", path: "/manage-your-posts" },
 ];
 
 const SidebarLeft = ({
+  loginUser,
   myProfile,
   setMyProfile,
   leftBarItems,
@@ -51,6 +52,7 @@ const SidebarLeft = ({
   const sidebarRef = useRef(null);
 
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const handlePointerDown = (event) => {
     event.preventDefault();
@@ -173,14 +175,13 @@ const SidebarLeft = ({
             {mediaMode
               ? navItems.map((item) => {
                   const Icon = item.icon;
+                  const isActive = pathname === item.path;
                   return (
                     <button
-                      className={`nav-items ${leftBarItems === (item.label ? item.label : "Home") ? "active-private" : ""}`}
+                      className={`nav-items ${isActive ? "active-private" : ""}`}
                       key={item.label}
                       onClick={() => handleLeftBarItemChange(item.label)}
-                      aria-current={
-                        leftBarItems === item.label ? "page" : undefined
-                      }
+                      aria-current={isActive ? "page" : undefined}
                       title={item.label}
                     >
                       <span className="nav-icon">
@@ -192,14 +193,13 @@ const SidebarLeft = ({
                 })
               : socialNavItems.map((item) => {
                   const Icon = item.icon;
+                  const isActive = pathname === item.path;
                   return (
                     <button
-                      className={`nav-items ${leftBarItems === (item.label ? item.label : "Home") ? "active-social" : ""}`}
+                      className={`nav-items ${isActive ? "active-social" : ""}`}
                       key={item.label}
                       onClick={() => handleLeftBarItemChange(item.label)}
-                      aria-current={
-                        leftBarItems === item.label ? "page" : undefined
-                      }
+                      aria-current={isActive ? "page" : undefined}
                       title={item.label}
                     >
                       <span className="nav-icon">
@@ -249,8 +249,10 @@ const SidebarLeft = ({
               <span className="profile-status" aria-label="Online" />
             </span>
             <span className="profile-copy">
-              <strong>Your Profile</strong>
-              <small>View profile</small>
+              <strong>{loginUser?.name}</strong>
+              <small className="flex flex-row gap-0.5">
+                View <p>{mediaMode ? "Private" : "Social"}</p> profile
+              </small>
             </span>
           </button>
         </>

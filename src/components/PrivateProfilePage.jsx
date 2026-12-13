@@ -65,7 +65,15 @@ const PrivateProfilePage = ({ onDeleteAccount, onLogout, loginUser }) => {
 
   const handleAddValueBtn = (field) => {
     setEditingField(field);
-    setInputVal("");
+    setInputVal(
+      field === "phoneNumber"
+        ? savedValues.phoneNumber
+        : field === "location"
+          ? savedValues.location
+          : field === "proofId"
+            ? savedValues.proofId
+            : "",
+    );
     setSaveError("");
   };
 
@@ -153,121 +161,113 @@ const PrivateProfilePage = ({ onDeleteAccount, onLogout, loginUser }) => {
         </div>
       </section>
 
-      <div className="my-profile-grid">
-        <section className="my-profile-card my-profile-details-card">
-          <div className="my-profile-section-header">
-            <div>
-              <p className="my-profile-section-eyebrow">PERSONAL INFORMATION</p>
-              <h2 className="my-profile-section-title">Profile details</h2>
-            </div>
+      <section className="my-profile-card my-profile-details-card">
+        <div className="my-profile-section-header">
+          <div>
+            <p className="my-profile-section-eyebrow">PERSONAL INFORMATION</p>
+            <h2 className="my-profile-section-title">Profile details</h2>
           </div>
+        </div>
 
-          <div className="my-profile-details">
-            {saveError && (
-              <p role="alert" className="my-profile-error">
-                {saveError}
-              </p>
-            )}
+        <div className="my-profile-details">
+          {saveError && (
+            <p role="alert" className="my-profile-error">
+              {saveError}
+            </p>
+          )}
 
-            {profileDetails.map(({ label, field, value, editable, Icon }) => (
-              <div
-                key={label}
-                className="my-profile-detail flex justify-between"
-              >
-                <div className="my-profile-detail">
-                  <div className="my-profile-detail-icon">
-                    <Icon size={19} strokeWidth={1.7} />
-                  </div>
+          {profileDetails.map(({ label, field, value, editable, Icon }) => (
+            <div key={label} className="my-profile-detail-item">
+              <div className="my-profile-detail">
+                <div className="my-profile-detail-icon">
+                  <Icon size={19} strokeWidth={1.7} />
+                </div>
 
-                  <div className="my-profile-detail-copy">
-                    <p className="my-profile-detail-label">{label}</p>
-                    {editingField === field ? (
-                      <form onSubmit={handleProfileValueSubmit}>
-                        <input
-                          value={inputVal}
-                          onChange={(event) => setInputVal(event.target.value)}
-                          type={field === "phoneNumber" ? "tel" : "text"}
-                          autoComplete="off"
-                          required
-                        />
-                        <button type="submit" disabled={isSaving}>
-                          {isSaving ? "Saving..." : "Save"}
-                        </button>
+                <div className="my-profile-detail-copy">
+                  <p className="my-profile-detail-label">{label}</p>
+                  {editingField === field ? (
+                    <form
+                      className="my-profile-edit-form"
+                      onSubmit={handleProfileValueSubmit}
+                    >
+                      <input
+                        value={inputVal}
+                        onChange={(event) => setInputVal(event.target.value)}
+                        type={field === "phoneNumber" ? "tel" : "text"}
+                        autoComplete="off"
+                        required
+                      />
+                      <button
+                        className="my-profile-edit-save"
+                        type="submit"
+                        disabled={isSaving}
+                      >
+                        {isSaving ? "Saving..." : "Save"}
+                      </button>
+                      <button
+                        className="my-profile-edit-cancel"
+                        type="button"
+                        disabled={isSaving}
+                        onClick={() => {
+                          setEditingField(null);
+                          setInputVal("");
+                          setSaveError("");
+                        }}
+                      >
+                        Cancel
+                      </button>
+                    </form>
+                  ) : (
+                    <div className="my-profile-detail-value-row">
+                      {value ? (
+                        <p className="my-profile-detail-value">{value}</p>
+                      ) : editable ? (
                         <button
                           type="button"
-                          disabled={isSaving}
-                          onClick={() => {
-                            setEditingField(null);
-                            setInputVal("");
-                            setSaveError("");
-                          }}
+                          className="my-profile-detail-value-btn"
+                          onClick={() => handleAddValueBtn(field)}
                         >
-                          Cancel
+                          Click to add
                         </button>
-                      </form>
-                    ) : value ? (
-                      <p className="my-profile-detail-value">{value}</p>
-                    ) : editable ? (
-                      <button
-                        type="button"
-                        className="my-profile-detail-value-btn"
-                        onClick={() => handleAddValueBtn(field)}
-                      >
-                        Click to add
-                      </button>
-                    ) : (
-                      <p className="my-profile-detail-value">{value}</p>
-                    )}
-                  </div>
+                      ) : (
+                        <p className="my-profile-detail-value">{value}</p>
+                      )}
+                      {editable && value && (
+                        <button
+                          type="button"
+                          className="my-profile-detail-edit-btn"
+                          onClick={() => handleAddValueBtn(field)}
+                        >
+                          Edit
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
-
-        <aside className="my-profile-card my-profile-status-card">
-          <div className="my-profile-status-top">
-            <div className="my-profile-status-icon">
-              <ShieldCheck size={21} />
             </div>
+          ))}
+        </div>
+      </section>
 
-            <span className="my-profile-status-indicator">Active</span>
-          </div>
-
-          <p className="my-profile-section-eyebrow">ACCOUNT STATUS</p>
-
-          <h2 className="my-profile-section-title">You're all set.</h2>
-
-          <p className="my-profile-status-description">
-            Your Akshara account is active. Complete your profile information to
-            help other members recognize and connect with you.
-          </p>
-
-          <div className="my-profile-status-divider" />
-
-          <div className="my-profile-status-footer">
-            <span className="my-profile-status-dot" />
-            <span>Your account is currently active</span>
-          </div>
-
-          <div className="my-profile-actions">
-            <button
-              className="my-profile-action my-profile-action--logout"
-              type="button"
-              onClick={onLogout}
-            >
-              Log Out
-            </button>
-            <button
-              className="my-profile-action my-profile-action--delete"
-              type="button"
-              onClick={onDeleteAccount}
-            >
-              Delete My Account
-            </button>
-          </div>
-        </aside>
-      </div>
+      <section className="my-profile-card my-profile-status-card">
+        <div className="my-profile-actions">
+          <button
+            className="my-profile-action my-profile-action--logout"
+            type="button"
+            onClick={onLogout}
+          >
+            Log Out
+          </button>
+          <button
+            className="my-profile-action my-profile-action--delete"
+            type="button"
+            onClick={onDeleteAccount}
+          >
+            Delete My Account
+          </button>
+        </div>
+      </section>
     </main>
   );
 };

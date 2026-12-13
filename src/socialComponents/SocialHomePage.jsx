@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useLocation, useNavigate, useMatch } from "react-router-dom";
 
 import SidebarLeft from "../combinedComponents/SidebarLeft";
@@ -18,7 +18,7 @@ const socialPaths = {
   Home: "/",
   "Media & Files": "/social/media-and-files",
   Settings: "/social/settings",
-  "Manage Your Posts": "/social/post-management"
+  "Manage Your Posts": "/manage-your-posts",
 };
 
 const SocialHomePage = ({
@@ -34,12 +34,21 @@ const SocialHomePage = ({
   onLogin,
   loginUser,
 }) => {
+  const [myPosts, setMyPosts] = useState([]);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [publishError, setPublishError] = useState("");
+  const [postMessage, setPostMessage] = useState("");
+  const [activePostTab, setActivePostTab] = useState("posts");
+  const [error, setError] = useState("");
+  const [isLoadingPosts, setIsLoadingPosts] = useState(true);
+
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const personalProfileMatch = useMatch("/social/owner-personal-page/:userId");
   const professionalProfileMatch = useMatch(
     "/social/owner-professional-page/:userId",
   );
+  const postOwnerMatch = useMatch("/social/post-owner-page/:userId");
 
   const handlMyProfileChange = (isOpen) => {
     setMyProfile(isOpen);
@@ -80,27 +89,69 @@ const SocialHomePage = ({
         loginUser={loginUser}
       />
     );
+  } else if (postOwnerMatch) {
+    mainContent = (
+      <PostOwnerPage
+        userId={postOwnerMatch.params.userId}
+        loginUser={loginUser}
+      />
+    );
   } else {
     switch (pathname) {
       case "/mySocialProfile":
-        mainContent = <SocialProfilePage loginUser={loginUser} />;
+        mainContent = (
+          <SocialProfilePage
+            loginUser={loginUser}
+            myPosts={myPosts}
+            setMyPosts={setMyPosts}
+            postMessage={postMessage}
+            setPostMessage={setPostMessage}
+            publishError={publishError}
+            setPublishError={setPublishError}
+            isPublishing={isPublishing}
+            setIsPublishing={setIsPublishing}
+            activePostTab={activePostTab}
+            setActivePostTab={setActivePostTab}
+            error={error}
+            setError={setError}
+            isLoadingPosts={isLoadingPosts}
+            setIsLoadingPosts={setIsLoadingPosts}
+            setLeftBarItems={setLeftBarItems}
+          />
+        );
         break;
       case socialPaths["Media & Files"]:
         mainContent = <MediaAndFiles />;
         break;
       case socialPaths["Manage Your Posts"]:
-        mainContent = <ManageYourPosts />;
+        mainContent = (
+          <ManageYourPosts
+            loginUser={loginUser}
+            myPosts={myPosts}
+            postMessage={postMessage}
+            setPostMessage={setPostMessage}
+            publishError={publishError}
+            setPublishError={setPublishError}
+            isPublishing={isPublishing}
+            setIsPublishing={setIsPublishing}
+            activePostTab={activePostTab}
+            setActivePostTab={setActivePostTab}
+            error={error}
+            isLoadingPosts={isLoadingPosts}
+          />
+        );
         break;
       case socialPaths.Settings:
         mainContent = <SettingsPage />;
         break;
-      case "/social/post-owner/akshar-community":
-        mainContent = <PostOwnerPage />;
-        break;
 
       default:
         mainContent = (
-          <HomeSocial mediaMode={mediaMode} setMediaMode={setMediaMode} />
+          <HomeSocial
+            loginUser={loginUser}
+            mediaMode={mediaMode}
+            setMediaMode={setMediaMode}
+          />
         );
     }
   }
@@ -108,6 +159,7 @@ const SocialHomePage = ({
   return (
     <div className="flex h-screen overflow-hidden bg-black text-white justify-between">
       <SidebarLeft
+        loginUser={loginUser}
         myProfile={myProfile}
         leftBarItems={leftBarItems}
         setLeftBarItems={handleLeftBarItems}

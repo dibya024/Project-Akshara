@@ -12,7 +12,7 @@ import WideChatView from "./WideChatView";
 
 import "../CSS/commonCSS/homePage.css";
 
-const socialPaths = {
+const privatePaths = {
   Home: "/",
   "All Contacts": "./private/all-contacts",
   Chats: "./private/chats",
@@ -55,7 +55,7 @@ const PrivateHomePage = ({
   };
 
   const handleLeftBarItems = (page) => {
-    navigate(socialPaths[page] ?? "/");
+    navigate(privatePaths[page] ?? "/");
     setLeftBarItems(page);
     setDetailedChat(null);
     setMyProfile(false);
@@ -66,16 +66,20 @@ const PrivateHomePage = ({
   switch (pathname) {
     case "/myPrivateProfile":
       mainContent = (
-        <PrivateProfilePage onLogout={onLogout} loginUser={loginUser} />
+        <PrivateProfilePage
+          onDeleteAccount={onDeleteAccount}
+          onLogout={onLogout}
+          loginUser={loginUser}
+        />
       );
       break;
-    case socialPaths["Media & Files"]:
+    case privatePaths["Media & Files"]:
       mainContent = <MediaAndFiles />;
       break;
-    case socialPaths["All Contacts"]:
+    case privatePaths["All Contacts"]:
       mainContent = <AllContacts />;
       break;
-    case socialPaths.Settings:
+    case privatePaths.Settings:
       mainContent = <SettingsPage />;
       break;
 
@@ -93,6 +97,7 @@ const PrivateHomePage = ({
   return (
     <div className="flex h-screen overflow-hidden bg-black text-white justify-between">
       <SidebarLeft
+      loginUser={loginUser}
         myProfile={myProfile}
         leftBarItems={leftBarItems}
         setLeftBarItems={handleLeftBarItems}

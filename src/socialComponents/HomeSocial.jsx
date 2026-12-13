@@ -3,10 +3,18 @@ import { useNavigate } from "react-router-dom";
 
 import { LockKeyhole } from "lucide-react";
 
-import { fetchSocialPostsPage, createSocialPosts } from "../api/SocialPosts";
+import {
+  fetchSocialPostsPage,
+  createSocialPosts,
+  unlikeSocialPost,
+  likeSocialPost,
+  subscribeAcc,
+  unsubscribeAcc,
+} from "../api/SocialPosts";
 import "../CSS/socialCSS/homeSocial.css";
 
 import {
+  Bell,
   Heart,
   Home,
   MessageCircle,
@@ -15,12 +23,13 @@ import {
   Share2,
 } from "lucide-react";
 
-const HomeSocial = ({ mediaMode, setMediaMode }) => {
+const HomeSocial = ({ loginUser, mediaMode, setMediaMode }) => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
+  const [actionErrors, setActionErrors] = useState({});
 
   const sentinelRef = useRef(null);
   const cursorRef = useRef(null);
@@ -49,12 +58,27 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
 
     try {
       const page = await fetchSocialPostsPage(cursorRef.current);
+      const postsWithLikeState = page.posts.map((post) => ({
+        ...post,
+        likeCount: post.likes?.length ?? 0,
+        isLiked:
+          post.likes?.some((id) => String(id) === String(loginUser?.id)) ??
+          false,
+        isLikePending: false,
+
+        subscribersCount: post.subscribers?.length ?? 0,
+        isSubscribed:
+          post.subscribers?.some(
+            (id) => String(id) === String(loginUser?.id),
+          ) ?? false,
+        isSubscriberPending: false,
+      }));
 
       setPosts((current) => {
         const loadedIds = new Set(current.map((post) => post._id));
         return [
           ...current,
-          ...page.posts.filter((post) => !loadedIds.has(post._id)),
+          ...postsWithLikeState.filter((post) => !loadedIds.has(post._id)),
         ];
       });
       cursorRef.current = page.nextCursor;
@@ -72,7 +96,7 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
       setLoading(false);
       setLoadingMore(false);
     }
-  }, []);
+  }, [loginUser?.id]);
 
   useEffect(() => {
     loadMore();
@@ -94,8 +118,8 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
     return () => observer.disconnect();
   }, [loadMore]);
 
-  const handlePostOwnerPage = () => {
-    navigate("/social/post-owner/akshar-community");
+  const handlePostOwnerPage = (userId, ownerName) => {
+    navigate(`/social/post-owner-page/${userId}`, { state: { ownerName } });
   };
 
   const handleProfessionalStatusPage = (userId) => {
@@ -110,9 +134,81 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
     feedRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleAddMyPost= () => {
-    navigate("/mySocialProfile")
-  }
+  const handleAddMyPost = () => {
+    navigate("/mySocialProfile");
+  };
+
+  const handlePostRelation = async (
+    post,
+    { action, stateKey, pendingKey, countKey, responseCountKey, add, remove },
+  ) => {
+    if (!loginUser?.id) {
+      setActionErrors((current) => ({
+        ...current,
+        [post._id]: `Sign in to ${action} posts.`,
+      }));
+      return;
+    }
+    if (post[pendingKey]) return;
+
+    setActionErrors((current) => ({ ...current, [post._id]: "" }));
+    setPosts((current) =>
+      current.map((item) =>
+        item._id === post._id ? { ...item, [pendingKey]: true } : item,
+      ),
+    );
+    try {
+      const result = post[stateKey]
+        ? await remove(post._id)
+        : await add(post._id);
+
+      setPosts((current) =>
+        current.map((item) =>
+          item._id === post._id
+            ? {
+                ...item,
+                [stateKey]: result[stateKey],
+                [countKey]: result[responseCountKey],
+              }
+            : item,
+        ),
+      );
+    } catch (error) {
+      setActionErrors((current) => ({
+        ...current,
+        [errorKey]:
+          error instanceof Error ? error.message : `Unable to ${action} post!`,
+      }));
+    } finally {
+      setPosts((current) =>
+        current.map((item) =>
+          item._id === post._id ? { ...item, [pendingKey]: false } : item,
+        ),
+      );
+    }
+  };
+
+  const handleLikeButton = (post) =>
+    handlePostRelation(post, {
+      action: "like",
+      stateKey: "isLiked",
+      pendingKey: "isLikePending",
+      countKey: "likeCount",
+      responseCountKey: "likeCount",
+      add: likeSocialPost,
+      remove: unlikeSocialPost,
+    });
+
+  const handleSubscribeButton = (post) =>
+    handlePostRelation(post, {
+      action: "subscribe",
+      stateKey: "isSubscribed",
+      pendingKey: "isSubscribePending",
+      countKey: "subscribersCount",
+      responseCountKey: "subscribersCount",
+      add: subscribeAcc,
+      remove: unsubscribeAcc,
+    });
 
   return (
     <div className="social-home-page">
@@ -140,7 +236,9 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
                   </button>
                   <button
                     className="post-author-details"
-                    onClick={handlePostOwnerPage}
+                    onClick={() => {
+                      if (ownerId) handlePostOwnerPage(String(ownerId), author);
+                    }}
                   >
                     <span className="post-author-name">{author}</span>
                   </button>
@@ -164,11 +262,20 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
 
                 <div className="post-actions" aria-label="Post actions">
                   <button
-                    className="post-action post-action-like"
+                    className={`post-action post-action-like${post.isLiked ? " is-liked" : ""}`}
                     type="button"
+                    disabled={post.isLikePending}
+                    aria-pressed={post.isLiked}
+                    onClick={() => handleLikeButton(post)}
                   >
-                    <Heart size={18} />
-                    <span>Like</span>
+                    <Heart
+                      size={18}
+                      fill={post.isLiked ? "currentColor" : "none"}
+                    />
+                    <span aria-label={`${post.likeCount} likes`}>
+                      {post.likeCount}
+                    </span>
+                    <span>{post.isLiked ? "Liked" : "Like"}</span>
                   </button>
                   <button className="post-action" type="button">
                     <MessageCircle size={18} />
@@ -178,11 +285,28 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
                     <Share2 size={18} />
                     <span>Share</span>
                   </button>
-                  <button className="post-action" type="button">
-                    <Repeat2 size={18} />
-                    <span>Reshare</span>
+                  <button
+                    className={`post-action post-action-subscribe${post.isSubscribed ? " is-subscribed" : ""}`}
+                    type="button"
+                    disabled={post.isSubscriberPending}
+                    aria-pressed={post.isSubscribed}
+                    onClick={() => handleSubscribeButton(post)}
+                  >
+                    <Bell
+                      size={18}
+                      fill={post.isSubscribed ? "currentColor" : "none"}
+                    />
+                    <span aria-label={`${post.subscribersCount} subscribes`}>
+                      {post.subscribersCount}
+                    </span>
+                    <span>
+                      {post.isSubscribed ? "Subscribed" : "Subscribe"}
+                    </span>
                   </button>
                 </div>
+                {actionErrors[post._id] && (
+                  <p role="alert">{actionErrors[post._id]}</p>
+                )}
               </article>
             );
           })}
@@ -229,7 +353,7 @@ const HomeSocial = ({ mediaMode, setMediaMode }) => {
           type="button"
           onClick={changeMediaModeToPrivate}
         >
-          <LockKeyhole/>
+          <LockKeyhole />
           <span>Private</span>
         </button>
       </footer>

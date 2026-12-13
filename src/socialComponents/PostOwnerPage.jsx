@@ -8,17 +8,19 @@ import {
 } from "lucide-react";
 
 import "../CSS/socialCSS/postOwnerPage.css";
+import { useLocation } from "react-router-dom";
 
-const PostOwnerPage = () => {
+const PostOwnerPage = ({ userId, loginUser }) => {
   const [isFollowing, setIsFollowing] = useState(false);
   const [activeTab, setActiveTab] = useState("posts");
+
+  const { state } = useLocation();
+  const ownerName = state?.ownerName || "Community Member";
 
   return (
     <section className="post-owner-page" aria-labelledby="post-owner-title">
       <div className="post-owner-page__cover">
-        <span className="post-owner-page__cover-label">
-          A place to connect
-        </span>
+        <span className="post-owner-page__cover-label">A place to connect</span>
       </div>
 
       <div className="post-owner-page__identity">
@@ -40,7 +42,7 @@ const PostOwnerPage = () => {
         <div className="post-owner-page__identity-copy">
           <div className="post-owner-page__name-row">
             <h1 className="post-owner-page__title" id="post-owner-title">
-              Akshara Community
+              {ownerName}
             </h1>
             <BadgeCheck
               className="post-owner-page__verified"
@@ -50,8 +52,8 @@ const PostOwnerPage = () => {
           </div>
           <p className="post-owner-page__handle">@akshara-community</p>
           <p className="post-owner-page__bio">
-            Welcome to Akshara. Explore, share your experience, and connect
-            with the community.
+            Welcome to Akshara. Explore, share your experience, and connect with
+            the community.
           </p>
           <div className="post-owner-page__details">
             <span>
@@ -72,7 +74,11 @@ const PostOwnerPage = () => {
 
       <div className="post-owner-page__body">
         <div className="post-owner-page__main">
-          <div className="post-owner-page__tabs" role="tablist" aria-label="Community content">
+          <div
+            className="post-owner-page__tabs"
+            role="tablist"
+            aria-label="Community content"
+          >
             <button
               className={`post-owner-page__tab${activeTab === "posts" ? " is-active" : ""}`}
               id="post-owner-posts-tab"
@@ -110,7 +116,10 @@ const PostOwnerPage = () => {
             {activeTab === "posts" ? (
               <article className="post-owner-page__post">
                 <header className="post-owner-page__post-header">
-                  <div className="post-owner-page__post-avatar" aria-hidden="true">
+                  <div
+                    className="post-owner-page__post-avatar"
+                    aria-hidden="true"
+                  >
                     A
                   </div>
                   <div>
