@@ -5,7 +5,6 @@ import { LockKeyhole } from "lucide-react";
 
 import {
   fetchSocialPostsPage,
-  createSocialPosts,
   unlikeSocialPost,
   likeSocialPost,
   subscribeAcc,
@@ -66,9 +65,9 @@ const HomeSocial = ({ loginUser, mediaMode, setMediaMode }) => {
           false,
         isLikePending: false,
 
-        subscribersCount: post.subscribers?.length ?? 0,
+        subscribersCount: post.postOwnerId.subscribers?.length ?? 0,
         isSubscribed:
-          post.subscribers?.some(
+          post.postOwnerId.subscribers?.some(
             (id) => String(id) === String(loginUser?.id),
           ) ?? false,
         isSubscriberPending: false,
@@ -135,7 +134,11 @@ const HomeSocial = ({ loginUser, mediaMode, setMediaMode }) => {
   };
 
   const handleAddMyPost = () => {
-    navigate("/mySocialProfile");
+    navigate("/manage-your-posts");
+  };
+
+  const handleSubscriptionBtn = () => {
+    navigate("/manage-your-social-account");
   };
 
   const handlePostRelation = async (
@@ -176,7 +179,7 @@ const HomeSocial = ({ loginUser, mediaMode, setMediaMode }) => {
     } catch (error) {
       setActionErrors((current) => ({
         ...current,
-        [errorKey]:
+        [post._id]:
           error instanceof Error ? error.message : `Unable to ${action} post!`,
       }));
     } finally {
@@ -199,16 +202,68 @@ const HomeSocial = ({ loginUser, mediaMode, setMediaMode }) => {
       remove: unlikeSocialPost,
     });
 
-  const handleSubscribeButton = (post) =>
-    handlePostRelation(post, {
-      action: "subscribe",
-      stateKey: "isSubscribed",
-      pendingKey: "isSubscribePending",
-      countKey: "subscribersCount",
-      responseCountKey: "subscribersCount",
-      add: subscribeAcc,
-      remove: unsubscribeAcc,
-    });
+  const handleSubscribeButton = async (post) => {
+    const ownerIdVal = post.postOwnerId?._id ?? post.postOwnerId;
+
+    if (!ownerIdVal) {
+      setActionErrors((current) => ({
+        ...current,
+        [post._id]: "Unable to identify account.",
+      }));
+      return;
+    }
+
+    if (!loginUser?.id) {
+      setActionErrors((current) => ({
+        ...current,
+        [post._id]: "Sign in to subscribe account.",
+      }));
+      return;
+    }
+    if (post.isSubscribePending) return;
+
+    const ownerId = String(ownerIdVal);
+    const belongsToOwner = (item) =>
+      String(item.postOwnerId?._id ?? item.postOwnerId) === ownerId;
+
+    setActionErrors((current) => ({ ...current, [post._id]: "" }));
+    setPosts((current) =>
+      current.map((item) =>
+        belongsToOwner(item) ? { ...item, isSubscribePending: true } : item,
+      ),
+    );
+    try {
+      const result = post.isSubscribed
+        ? await unsubscribeAcc(ownerId)
+        : await subscribeAcc(ownerId);
+
+      setPosts((current) =>
+        current.map((item) =>
+          belongsToOwner(item)
+            ? {
+                ...item,
+                isSubscribed: result.isSubscribed,
+                subscribersCount: result.subscribersCount,
+              }
+            : item,
+        ),
+      );
+    } catch (error) {
+      setActionErrors((current) => ({
+        ...current,
+        [post._id]:
+          error instanceof Error
+            ? error.message
+            : "Unable to update subscription to the account!",
+      }));
+    } finally {
+      setPosts((current) =>
+        current.map((item) =>
+          belongsToOwner(item) ? { ...item, isSubscribePending: false } : item,
+        ),
+      );
+    }
+  };
 
   return (
     <div className="social-home-page">
@@ -256,9 +311,39 @@ const HomeSocial = ({ loginUser, mediaMode, setMediaMode }) => {
                 <div className="post-content-area">
                   <p>{post.postMessage}</p>
                 </div>
-                <span className="post-timestamp">
-                  {new Date(post.createdAt).toLocaleString()}
-                </span>
+                <div className="post-meta">
+                  <span className="post-timestamp">
+                    {new Date(post.createdAt).toLocaleString()}
+                  </span>
+
+                  {ownerId === loginUser?.id ? (
+                    <button
+                      className="account-subscriptions"
+                      onClick={handleSubscriptionBtn}
+                    >
+                      Subscriptions
+                    </button>
+                  ) : (
+                    <button
+                      className={`post-action post-action-subscribe${post.isSubscribed ? " is-subscribed" : ""}`}
+                      type="button"
+                      disabled={post.isSubscribePending}
+                      aria-pressed={post.isSubscribed}
+                      onClick={() => handleSubscribeButton(post)}
+                    >
+                      <Bell
+                        size={18}
+                        fill={post.isSubscribed ? "currentColor" : "none"}
+                      />
+                      <span aria-label={`${post.subscribersCount} subscribes`}>
+                        {post.subscribersCount}
+                      </span>
+                      <span>
+                        {post.isSubscribed ? "Subscribed" : "Subscribe"}
+                      </span>
+                    </button>
+                  )}
+                </div>
 
                 <div className="post-actions" aria-label="Post actions">
                   <button
@@ -285,23 +370,9 @@ const HomeSocial = ({ loginUser, mediaMode, setMediaMode }) => {
                     <Share2 size={18} />
                     <span>Share</span>
                   </button>
-                  <button
-                    className={`post-action post-action-subscribe${post.isSubscribed ? " is-subscribed" : ""}`}
-                    type="button"
-                    disabled={post.isSubscriberPending}
-                    aria-pressed={post.isSubscribed}
-                    onClick={() => handleSubscribeButton(post)}
-                  >
-                    <Bell
-                      size={18}
-                      fill={post.isSubscribed ? "currentColor" : "none"}
-                    />
-                    <span aria-label={`${post.subscribersCount} subscribes`}>
-                      {post.subscribersCount}
-                    </span>
-                    <span>
-                      {post.isSubscribed ? "Subscribed" : "Subscribe"}
-                    </span>
+                  <button className="post-action" type="button">
+                    <Repeat2 size={18} />
+                    <span>Reshare</span>
                   </button>
                 </div>
                 {actionErrors[post._id] && (

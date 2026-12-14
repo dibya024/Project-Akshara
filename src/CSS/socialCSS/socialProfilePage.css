@@ -166,7 +166,7 @@
   --tile-glow: rgba(52, 211, 153, 0.3);
 }
 
-.social-profile-page__information-tab--interests {
+.social-profile-page__information-tab--accountDetails {
   --tile-background: rgba(225, 29, 72, 0.19);
   --tile-border: rgba(251, 113, 133, 0.42);
   --tile-glow: rgba(251, 113, 133, 0.3);
@@ -205,13 +205,6 @@
 .social-profile-page__information-tab:focus-visible {
   outline: 2px solid var(--profile-cyan-light);
   outline-offset: 2px;
-}
-
-.social-profile-page__post-options {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 16px;
 }
 
 .social-profile-page__details-panel {
@@ -266,15 +259,10 @@
   line-height: 1.55;
 }
 
-.social-profile-page__content-list,
-.social-profile-page__tag-list {
+.social-profile-page__content-list {
   display: grid;
   gap: 10px;
   margin-top: 18px;
-}
-
-.social-profile-page__tag-list {
-  grid-template-columns: repeat(auto-fill, minmax(100px, auto));
 }
 
 .social-profile-page__content-item {
@@ -346,169 +334,11 @@
   font-weight: 650;
 }
 
-.social-profile-page__option {
-  display: flex;
-  min-width: 0;
-  min-height: 76px;
-  align-items: center;
-  gap: 11px;
-  padding: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 13px;
-  background: #18181b;
-  color: #d4d4d8;
-  cursor: pointer;
-  font: inherit;
-  text-align: left;
-  transition:
-    border-color 150ms ease,
-    background-color 150ms ease,
-    transform 150ms ease;
-}
-
-.social-profile-page__option:hover {
-  border-color: rgba(103, 232, 249, 0.45);
-  background: #202024;
-  transform: translateY(-1px);
-}
-
-.social-profile-page__option.is-active {
-  border-color: rgba(34, 211, 238, 0.45);
-  background: rgba(6, 182, 212, 0.1);
-}
-
-.social-profile-page__option--create {
-  border-color: rgba(34, 211, 238, 0.35);
-}
-
-.social-profile-page__option-icon {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
-  place-items: center;
-  border: 1px solid rgba(34, 211, 238, 0.2);
-  border-radius: 11px;
-  background: var(--profile-cyan-soft);
-  color: var(--profile-cyan-light);
-}
-
-.social-profile-page__option-copy {
-  display: grid;
-  min-width: 0;
-  gap: 4px;
-}
-
-.social-profile-page__option-copy strong {
-  color: #f4f4f5;
-  font-size: 0.79rem;
-  font-weight: 700;
-}
-
-.social-profile-page__option-copy small {
-  color: #a1a1aa;
-  font-size: 0.68rem;
-  line-height: 1.4;
-}
-
-.social-profile-page__tab-panel {
-  padding-top: 16px;
-}
-
-.social-profile-page__post-content {
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid #303036;
-}
-
 .social-profile-page__panel {
   padding: 20px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 15px;
   background: #18181b;
-}
-
-
-.social-profile-page__activity-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.social-profile-page__activity-card {
-  display: grid;
-  min-height: 102px;
-  align-content: center;
-  justify-items: start;
-  gap: 8px;
-  padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 12px;
-  background: #202024;
-}
-
-.social-profile-page__activity-card svg {
-  color: var(--profile-cyan-light);
-}
-
-.social-profile-page__activity-card span {
-  color: #a1a1aa;
-  font-size: 0.72rem;
-}
-
-.social-profile-page__activity-card strong {
-  color: #f4f4f5;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.social-profile-page__about-card {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-top: 18px;
-  padding: 15px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 13px;
-  background: #202024;
-}
-
-.social-profile-page__about-icon {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
-  place-items: center;
-  border: 1px solid rgba(34, 211, 238, 0.2);
-  border-radius: 11px;
-  background: var(--profile-cyan-soft);
-  color: var(--profile-cyan-light);
-}
-
-.social-profile-page__about-card h3 {
-  margin: 0;
-  color: #f4f4f5;
-  font-size: 0.86rem;
-  font-weight: 680;
-}
-
-.social-profile-page__about-card p {
-  margin: 5px 0 0;
-  color: #a1a1aa;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.social-profile-page__empty-state--about {
-  min-height: 140px;
-  margin-top: 8px;
-}
-
-.social-profile-page__option:focus-visible {
-  outline: 2px solid var(--profile-cyan-light);
-  outline-offset: 3px;
 }
 
 @media (max-width: 600px) {
@@ -567,29 +397,6 @@
     font-size: 0.73rem;
   }
 
-  .social-profile-page__post-options {
-    grid-template-columns: 1fr;
-    gap: 7px;
-  }
-
-  .social-profile-page__option {
-    min-height: 84px;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 7px;
-    padding: 10px;
-  }
-
-  .social-profile-page__option-icon {
-    width: 32px;
-    height: 32px;
-    flex-basis: 32px;
-  }
-
-  .social-profile-page__option-copy small {
-    display: none;
-  }
-
   .social-profile-page__personal-grid {
     grid-template-columns: 1fr;
   }
@@ -603,18 +410,9 @@
     padding: 16px 8px;
   }
 
-  .social-profile-page__activity-cards {
-    gap: 7px;
-  }
-
-  .social-profile-page__activity-card {
-    min-height: 88px;
-    padding: 10px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .social-profile-page__option,
   .social-profile-page__information-tab {
     transition: none;
   }

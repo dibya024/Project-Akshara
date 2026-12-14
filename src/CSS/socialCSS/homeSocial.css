@@ -1,26 +1,27 @@
 .social-home-page {
   display: flex;
   height: 100%;
+  min-width: 0;
   min-height: 520px;
   flex-direction: column;
 }
 
 .home-social-contents {
   width: 100%;
-  height: fit-content;
-  /* background-color: #a1a1aa; */
+  min-width: 0;
+  height: 100%;
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 16px;
+  gap: 18px;
   box-sizing: border-box;
-  padding: 24px 16px;
+  padding: 20px 18px 28px;
   overflow-y: auto;
 }
 
-.home-social-contents::-webkit-scrollbar{
+.home-social-contents::-webkit-scrollbar {
   display: none;
 }
 
@@ -46,6 +47,7 @@
   color: #18181b;
   font-size: 1rem;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .professional-status:hover {
@@ -66,6 +68,7 @@
   height: 42px;
   flex: 0 0 42px;
   place-items: center;
+  border: 0;
   border-radius: 50%;
   background: linear-gradient(135deg, #67e8f9, #818cf8);
   color: #18181b;
@@ -84,13 +87,20 @@
 .post-author-details {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 3px;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 
 .post-author-details:hover {
   text-decoration: underline;
-  color:orange;
+  color: orange;
   transform: scale(1.01);
   transition: transform 150ms ease, color 150ms ease;
 }
@@ -98,6 +108,9 @@
 .post-author-name {
   font-size: 0.9rem;
   font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .post-timestamp {
@@ -106,26 +119,65 @@
 }
 
 .post-content-area {
-  margin: 18px 0;
+  margin: 16px 0 14px;
   color: #e4e4e7;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .post-content-area p {
   margin: 0;
 }
 
+.post-meta {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.account-subscriptions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: auto;
+  margin-left: auto;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: #a1a1aa;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.account-subscriptions:hover {
+  text-decoration: underline;
+  color: rgb(36, 246, 36);
+}
+
+.post-meta .post-action-subscribe {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 8px;
+}
+
 .post-actions {
   display: flex;
-  justify-content: space-around;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid #3f3f46;
+  width: 100%;
+  justify-content: space-between;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(63, 63, 70, 0.78);
 }
 
 .post-action {
   display: inline-flex;
+  min-width: 0;
+  flex: 1 1 0;
   min-height: 40px;
   align-items: center;
   justify-content: center;
@@ -160,7 +212,7 @@
 }
 
 .post-action-subscribe.is-subscribed {
-  color: #fb7185;
+  color: rgb(30, 245, 30);
 }
 
 .post-action:disabled {
@@ -244,4 +296,89 @@
 .social-footer-create:focus-visible {
   outline: 2px solid #67e8f9;
   outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .home-social-contents {
+    padding: 14px 10px 22px;
+  }
+
+  .each-content {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-social-contents {
+    gap: 12px;
+    padding: 10px 8px 18px;
+  }
+
+  .each-content {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .post-owner {
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    gap: 8px;
+  }
+
+  .professional-status,
+  .profile-image {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .post-meta {
+    align-items: flex-start;
+  }
+
+  .post-action {
+    gap: 5px;
+    padding: 0 6px;
+  }
+
+  .post-action span:not([aria-label]) {
+    font-size: 0.72rem;
+  }
+
+  .home-social-footer {
+    min-height: 58px;
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .post-actions {
+    gap: 2px;
+  }
+
+  .post-action {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 48px;
+    padding: 4px 2px;
+  }
+
+  .post-action span:not([aria-label]) {
+    font-size: 0.68rem;
+  }
+
+  .post-meta .post-action-subscribe {
+    max-width: 138px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .professional-status,
+  .profile-image,
+  .post-author-details,
+  .post-action,
+  .social-footer-button,
+  .social-footer-create {
+    transition: none;
+  }
 }

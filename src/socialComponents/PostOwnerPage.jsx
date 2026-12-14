@@ -1,31 +1,60 @@
 import { useState } from "react";
 import {
-  BadgeCheck,
   CalendarDays,
+  GraduationCap,
   Globe2,
-  MessageCircle,
+  ShieldCheck,
+  UserRound,
   Users,
 } from "lucide-react";
-
-import "../CSS/socialCSS/postOwnerPage.css";
 import { useLocation } from "react-router-dom";
 
-const PostOwnerPage = ({ userId, loginUser }) => {
-  const [isFollowing, setIsFollowing] = useState(false);
-  const [activeTab, setActiveTab] = useState("posts");
+import "../CSS/socialCSS/postOwnerPage.css";
 
+const personalDetails = [
+  { label: "Age", value: "Not provided", Icon: CalendarDays },
+  { label: "Gender", value: "Not provided", Icon: UserRound },
+  { label: "Location", value: "Not provided", Icon: Globe2 },
+];
+
+const PostOwnerPage = () => {
+  const [isFollowing, setIsFollowing] = useState(false);
   const { state } = useLocation();
   const ownerName = state?.ownerName || "Community Member";
+  const initials = ownerName
+    .split(/\s+/)
+    .map((part) => part.charAt(0))
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
   return (
     <section className="post-owner-page" aria-labelledby="post-owner-title">
-      <div className="post-owner-page__cover">
-        <span className="post-owner-page__cover-label">A place to connect</span>
+      <div className="post-owner-page__cover" aria-hidden="true">
+        <span className="post-owner-page__cover-label">OWNER PROFILE</span>
       </div>
 
-      <div className="post-owner-page__identity">
+      <header className="post-owner-page__identity">
         <div className="post-owner-page__avatar" aria-hidden="true">
-          A
+          {initials}
+        </div>
+
+        <div className="post-owner-page__identity-copy">
+          <p className="post-owner-page__identity-kicker">ACCOUNT PROFILE</p>
+          <h1 className="post-owner-page__title" id="post-owner-title">
+            <span>{ownerName}</span>
+            <span
+              className="post-owner-page__verification-badge"
+              role="img"
+              aria-label="Verification status unavailable"
+              title="Verification status unavailable"
+            >
+              ?
+            </span>
+          </h1>
+          <p className="post-owner-page__bio">
+            Personal information and account details.
+          </p>
         </div>
 
         <div className="post-owner-page__identity-actions">
@@ -38,135 +67,108 @@ const PostOwnerPage = ({ userId, loginUser }) => {
             {isFollowing ? "Following" : "Follow"}
           </button>
         </div>
+      </header>
 
-        <div className="post-owner-page__identity-copy">
-          <div className="post-owner-page__name-row">
-            <h1 className="post-owner-page__title" id="post-owner-title">
-              {ownerName}
-            </h1>
-            <BadgeCheck
-              className="post-owner-page__verified"
-              size={20}
-              aria-label="Verified community"
-            />
-          </div>
-          <p className="post-owner-page__handle">@akshara-community</p>
-          <p className="post-owner-page__bio">
-            Welcome to Akshara. Explore, share your experience, and connect with
-            the community.
-          </p>
-          <div className="post-owner-page__details">
-            <span>
-              <Users size={15} aria-hidden="true" />
-              Community
+      <main className="post-owner-page__body">
+        <div className="post-owner-page__about">
+          <header className="post-owner-page__about-heading">
+            <div>
+              <p className="post-owner-page__section-label">OWNER PROFILE</p>
+              <h2>Profile information</h2>
+              <p>
+                Information provided by {ownerName}. Unavailable information is
+                marked clearly.
+              </p>
+            </div>
+            <span className="post-owner-page__about-icon">
+              <UserRound size={20} aria-hidden="true" />
             </span>
-            <span>
-              <Globe2 size={15} aria-hidden="true" />
-              Public
-            </span>
-            <span>
-              <CalendarDays size={15} aria-hidden="true" />
-              Akshara on Social
-            </span>
-          </div>
-        </div>
-      </div>
+          </header>
 
-      <div className="post-owner-page__body">
-        <div className="post-owner-page__main">
-          <div
-            className="post-owner-page__tabs"
-            role="tablist"
-            aria-label="Community content"
-          >
-            <button
-              className={`post-owner-page__tab${activeTab === "posts" ? " is-active" : ""}`}
-              id="post-owner-posts-tab"
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "posts"}
-              aria-controls="post-owner-tab-panel"
-              onClick={() => setActiveTab("posts")}
-            >
-              Posts
-            </button>
-            <button
-              className={`post-owner-page__tab${activeTab === "about" ? " is-active" : ""}`}
-              id="post-owner-about-tab"
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "about"}
-              aria-controls="post-owner-tab-panel"
-              onClick={() => setActiveTab("about")}
-            >
-              About
-            </button>
-          </div>
+          <div className="post-owner-page__about-grid">
+            <section className="post-owner-page__info-section post-owner-page__verification-section">
+              <header className="post-owner-page__info-heading">
+                <span className="post-owner-page__info-icon">
+                  <ShieldCheck size={19} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3>Verification</h3>
+                  <p>Account identity status</p>
+                </div>
+              </header>
+              <div className="post-owner-page__verification-status">
+                <span className="post-owner-page__status-indicator" />
+                <strong>Information unavailable</strong>
+              </div>
+              <div className="post-owner-page__verification-basis">
+                <span>Verification basis</span>
+                <strong>Not provided</strong>
+              </div>
+            </section>
 
-          <div
-            className="post-owner-page__tab-panel"
-            id="post-owner-tab-panel"
-            role="tabpanel"
-            aria-labelledby={
-              activeTab === "posts"
-                ? "post-owner-posts-tab"
-                : "post-owner-about-tab"
-            }
-          >
-            {activeTab === "posts" ? (
-              <article className="post-owner-page__post">
-                <header className="post-owner-page__post-header">
-                  <div
-                    className="post-owner-page__post-avatar"
-                    aria-hidden="true"
+            <section className="post-owner-page__info-section post-owner-page__account-section">
+              <header className="post-owner-page__info-heading">
+                <span className="post-owner-page__info-icon">
+                  <Users size={19} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3>Account type</h3>
+                  <p>How this account represents its owner</p>
+                </div>
+              </header>
+              <strong className="post-owner-page__section-value">
+                Not specified
+              </strong>
+              <p className="post-owner-page__section-note">
+                Personal, business, or organisational
+              </p>
+            </section>
+
+            <section className="post-owner-page__info-section post-owner-page__personal-section">
+              <header className="post-owner-page__info-heading">
+                <span className="post-owner-page__info-icon">
+                  <UserRound size={19} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3>Personal details</h3>
+                  <p>Personal information shared by the owner</p>
+                </div>
+              </header>
+              <div className="post-owner-page__personal-grid">
+                {personalDetails.map(({ label, value, Icon }) => (
+                  <article
+                    className="post-owner-page__personal-detail"
+                    key={label}
                   >
-                    A
-                  </div>
-                  <div>
-                    <p className="post-owner-page__post-author">
-                      Akshara Community
-                      <BadgeCheck size={15} aria-label="Verified community" />
-                    </p>
-                    <p className="post-owner-page__post-time">2 hours ago</p>
-                  </div>
-                </header>
-                <div className="post-owner-page__post-content">
-                  <p className="post-owner-page__greeting">Namaskar!</p>
-                  <p>
-                    Akshara welcomes you. Explore the features, share your
-                    experience, and let us know what you think.
-                  </p>
+                    <span className="post-owner-page__personal-detail-icon">
+                      <Icon size={17} aria-hidden="true" />
+                    </span>
+                    <span className="post-owner-page__personal-detail-copy">
+                      <span>{label}</span>
+                      <strong>{value}</strong>
+                    </span>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="post-owner-page__info-section post-owner-page__education-section">
+              <header className="post-owner-page__info-heading">
+                <span className="post-owner-page__info-icon">
+                  <GraduationCap size={19} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3>Education</h3>
+                  <p>Academic background</p>
                 </div>
-                <div className="post-owner-page__post-footer">
-                  <MessageCircle size={16} aria-hidden="true" />
-                  <span>Community update</span>
-                </div>
-              </article>
-            ) : (
-              <section className="post-owner-page__about">
-                <h2>About this community</h2>
-                <p>
-                  Akshara is a place to share ideas, discover features, and
-                  connect with other members. Follow the community to keep up
-                  with its latest updates.
-                </p>
-              </section>
-            )}
+              </header>
+              <strong className="post-owner-page__section-value">
+                Not provided
+              </strong>
+            </section>
           </div>
         </div>
-
-        <aside className="post-owner-page__sidebar">
-          <h2>Community details</h2>
-          <p>
-            Updates and conversations from the Akshara Community, all in one
-            place.
-          </p>
-          <div className="post-owner-page__sidebar-detail">
-            <Globe2 size={17} aria-hidden="true" />
-            <span>Public community</span>
-          </div>
-        </aside>
-      </div>
+      </main>
     </section>
   );
 };

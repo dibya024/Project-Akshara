@@ -30,6 +30,7 @@ const socialNavItems = [
   { icon: Settings, label: "Settings", path: "/social/settings" },
   { icon: File, label: "Media & Files", path: "/social/media-and-files" },
   { icon: Newspaper, label: "Manage Your Posts", path: "/manage-your-posts" },
+  { icon: UserRound, label: "Manage Your Account", path: "/manage-your-social-account" },
 ];
 
 const SidebarLeft = ({

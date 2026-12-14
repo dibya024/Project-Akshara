@@ -11,6 +11,7 @@ import PostOwnerPage from "./PostOwnerPage";
 import OwnerProfessionPage from "./OwnerProfessionPage";
 import OwnerPersonalPage from "./OwnerPersonalPage";
 import ManageYourPosts from "./ManageYourPosts";
+import ManageYourAccount from "./ManageYourAccount";
 
 import "../CSS/commonCSS/homePage.css";
 
@@ -19,6 +20,7 @@ const socialPaths = {
   "Media & Files": "/social/media-and-files",
   Settings: "/social/settings",
   "Manage Your Posts": "/manage-your-posts",
+  "Manage Your Account": "/manage-your-social-account",
 };
 
 const SocialHomePage = ({
@@ -120,9 +122,11 @@ const SocialHomePage = ({
           />
         );
         break;
+
       case socialPaths["Media & Files"]:
         mainContent = <MediaAndFiles />;
         break;
+
       case socialPaths["Manage Your Posts"]:
         mainContent = (
           <ManageYourPosts
@@ -141,6 +145,11 @@ const SocialHomePage = ({
           />
         );
         break;
+
+      case socialPaths["Manage Your Account"]:
+        mainContent = <ManageYourAccount loginUser={loginUser} />;
+        break;
+
       case socialPaths.Settings:
         mainContent = <SettingsPage />;
         break;

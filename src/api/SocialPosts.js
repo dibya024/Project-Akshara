@@ -78,5 +78,5 @@ async function sendPostRelationRequest(postId, relation, method) {
 export const likeSocialPost = (postId) => sendPostRelationRequest(postId, "like", "POST");
 export const unlikeSocialPost = (postId) => sendPostRelationRequest(postId, "like", "DELETE");
 
-export const subscribeAcc = (postId) => sendPostRelationRequest(postId, "subscribe", "POST");
-export const unsubscribeAcc = (postId) => sendPostRelationRequest(postId, "subscribe", "DELETE");
+export const subscribeAcc = (ownerId) => sendPostRelationRequest(ownerId, "subscribe", "POST");
+export const unsubscribeAcc = (ownerId) => sendPostRelationRequest(ownerId, "subscribe", "DELETE");

@@ -15,6 +15,7 @@ import { fetchSocialPosts } from "../api/SocialPosts";
 
 const informationTabs = [
   { id: "personal", label: "Personal info", Icon: UserRound },
+  { id: "accountDetails", label: "Account Details", Icon: BookOpen },
   { id: "posts", label: "Post details", Icon: FileText },
   {
     id: "professional",
@@ -22,7 +23,6 @@ const informationTabs = [
     Icon: BriefcaseBusiness,
   },
   { id: "education", label: "Education", Icon: GraduationCap },
-  { id: "interests", label: "Interests", Icon: BookOpen },
 ];
 
 const SocialProfilePage = ({
@@ -54,6 +54,13 @@ const SocialProfilePage = ({
     if (activeInfoTab === "posts") {
       setLeftBarItems("Manage Your Posts");
       navigate("/manage-your-posts");
+    }
+  }, [activeInfoTab, navigate, setLeftBarItems]);
+
+  useEffect(() => {
+    if (activeInfoTab === "accountDetails") {
+      setLeftBarItems("Manage Your Account");
+      navigate("/manage-your-social-account");
     }
   }, [activeInfoTab, navigate, setLeftBarItems]);
 
@@ -100,7 +107,7 @@ const SocialProfilePage = ({
     .slice(0, 2)
     .toUpperCase();
 
-  const accountDetails = [
+  const personalDetails = [
     { label: "Full name", value: loginUser?.name },
     { label: "Email address", value: loginUser?.email },
     { label: "Date Of Birth", value: loginUser?.linkedIn },
@@ -113,8 +120,8 @@ const SocialProfilePage = ({
   const education = Array.isArray(loginUser?.education)
     ? loginUser.education
     : [];
-  const interests = Array.isArray(loginUser?.interests)
-    ? loginUser.interests
+  const accountDetails = Array.isArray(loginUser?.accountDetails)
+    ? loginUser.accountDetails
     : [];
   const skills = Array.isArray(loginUser?.skills) ? loginUser.skills : [];
   const profession = loginUser?.profession?.trim();
@@ -199,7 +206,7 @@ const SocialProfilePage = ({
               <h2>Personal info</h2>
             </div>
             <div className="social-profile-page__personal-grid">
-              {accountDetails.map(({ label, value }) => (
+              {personalDetails.map(({ label, value }) => (
                 <article
                   className="social-profile-page__personal-item"
                   key={label}
@@ -221,7 +228,9 @@ const SocialProfilePage = ({
               </h2>
             </div>
             {activeInfoTab === "professional" &&
-              (profession || professionalSummary || workExperience.length ||
+              (profession ||
+              professionalSummary ||
+              workExperience.length ||
               skills.length ? (
                 <div className="social-profile-page__content-list">
                   {profession && (
@@ -284,26 +293,6 @@ const SocialProfilePage = ({
                   GraduationCap,
                   "No education details yet",
                   "Add your qualifications and institutions.",
-                )
-              ))}
-
-            {activeInfoTab === "interests" &&
-              (interests.length ? (
-                <div className="social-profile-page__tag-list">
-                  {interests.map((interest) => (
-                    <span
-                      className="social-profile-page__tag"
-                      key={String(interest)}
-                    >
-                      {String(interest)}
-                    </span>
-                  ))}
-                </div>
-              ) : (
-                renderEmptyState(
-                  BookOpen,
-                  "No interests added yet",
-                  "Add topics and activities you enjoy.",
                 )
               ))}
           </>

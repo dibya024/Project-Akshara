@@ -10,6 +10,9 @@ import {
   FileText,
   Plus,
   BarChart3,
+  Repeat2,
+  Share2,
+  Users,
 } from "lucide-react";
 
 import { createSocialPosts } from "../api/SocialPosts";
@@ -222,39 +225,85 @@ const ManageYourPosts = ({
                 </div>
               ) : (
                 <div className="manage-posts__posts-list">
-                  {myPosts.map((post) => (
-                    <article
-                      className="manage-posts__post-card"
-                      key={post._id}
-                    >
-                      <header className="manage-posts__post-header">
-                        <span
-                          className="manage-posts__post-avatar"
-                          aria-hidden="true"
+                  {myPosts.map((post) => {
+                    const postMetrics = [
+                      {
+                        label: "Likes",
+                        value: post.likes?.length ?? 0,
+                        Icon: Heart,
+                      },
+                      {
+                        label: "Subscribers",
+                        value: post.postOwnerId?.subscribers?.length ?? "—",
+                        Icon: Users,
+                      },
+                      {
+                        label: "Comments",
+                        value: post.comments?.length ?? "—",
+                        Icon: MessageCircle,
+                      },
+                      {
+                        label: "Reshares",
+                        value: post.reshares?.length ?? "—",
+                        Icon: Repeat2,
+                      },
+                      {
+                        label: "Shares",
+                        value: post.shares?.length ?? "—",
+                        Icon: Share2,
+                      },
+                    ];
+
+                    return (
+                      <article
+                        className="manage-posts__post-card"
+                        key={post._id}
+                      >
+                        <header className="manage-posts__post-header">
+                          <span
+                            className="manage-posts__post-avatar"
+                            aria-hidden="true"
+                          >
+                            {initials}
+                          </span>
+                          <div className="manage-posts__post-author">
+                            <strong>{displayName}</strong>
+                            <time dateTime={post.createdAt}>
+                              <Clock3 size={13} aria-hidden="true" />
+                              {new Date(post.createdAt).toLocaleString()}
+                            </time>
+                          </div>
+                          <span className="manage-posts__post-visibility">
+                            <Globe2 size={14} aria-hidden="true" />
+                            Public
+                          </span>
+                        </header>
+                        <p className="manage-posts__post-message">
+                          {post.postMessage}
+                        </p>
+                        <div
+                          className="manage-posts__post-metrics"
+                          role="group"
+                          aria-label="Post engagement"
                         >
-                          {initials}
-                        </span>
-                        <div className="manage-posts__post-author">
-                          <strong>{displayName}</strong>
-                          <time dateTime={post.createdAt}>
-                            <Clock3 size={13} aria-hidden="true" />
-                            {new Date(post.createdAt).toLocaleString()}
-                          </time>
+                          {postMetrics.map(({ label, value, Icon }) => (
+                            <div
+                              className="manage-posts__post-metric"
+                              key={label}
+                            >
+                              <Icon size={15} aria-hidden="true" />
+                              <span>{label}</span>
+                              <strong>{value}</strong>
+                            </div>
+                          ))}
                         </div>
-                        <span className="manage-posts__post-visibility">
-                          <Globe2 size={14} aria-hidden="true" />
-                          Public
-                        </span>
-                      </header>
-                      <p className="manage-posts__post-message">
-                        {post.postMessage}
-                      </p>
-                      <footer className="manage-posts__post-footer">
-                        <FileText size={15} aria-hidden="true" />
-                        <span>Shared with the community</span>
-                      </footer>
-                    </article>
-                  ))}
+                        <footer className="manage-posts__post-footer">
+                          <FileText size={15} aria-hidden="true" />
+                          <span>Shared with the community</span>
+                        </footer>
+                      </article>
+                    );
+                  })}
                 </div>
               )}
             </section>
