@@ -7,15 +7,39 @@ import {
   Phone,
   UserRound,
   Users,
+  Bell,
 } from "lucide-react";
 
-import { fetchSocialPosts } from "../api/SocialPosts";
+import { useNavigate } from "react-router-dom";
+import {
+  fetchSocialPosts,
+  subscribeAcc,
+  unsubscribeAcc,
+} from "../api/SocialPosts";
 import "../CSS/socialCSS/ownerPersonalPage.css";
 
 const OwnerPersonalPage = ({ userId, loginUser }) => {
   const [allPosts, setAllPosts] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
   const [postsError, setPostsError] = useState("");
+
+  const recentPosts = useMemo(
+    () =>
+      allPosts.filter((post) => {
+        const ownerId = post.postOwnerId?._id ?? post.postOwnerId;
+        return Boolean(userId) && String(ownerId) === String(userId);
+      }),
+    [allPosts, userId],
+  );
+
+  const owner = recentPosts[0]?.postOwnerId;
+
+  const [actionError, setActionError] = useState("");
+  const [isSubscribePending, setIsSubscribePending] = useState(false);
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [subscribersCount, setSubscribersCount] = useState(0);
+
+  const navigate = useNavigate();
 
   const isOwnProfile = Boolean(
     loginUser?.id && userId && String(loginUser.id) === String(userId),
@@ -26,7 +50,21 @@ const OwnerPersonalPage = ({ userId, loginUser }) => {
 
     fetchSocialPosts()
       .then((loadedPosts) => {
-        if (active) setAllPosts(loadedPosts);
+        if (!active) return;
+
+        setAllPosts(loadedPosts);
+
+        const ownerPost = loadedPosts.find(
+          (post) =>
+            String(post.postOwnerId?._id ?? post.postOwnerId) ===
+            String(userId),
+        );
+        const subscribers = ownerPost?.postOwnerId?.subscribers ?? [];
+
+        setIsSubscribed(
+          subscribers.some((id) => String(id) === String(loginUser?.id)),
+        );
+        setSubscribersCount(subscribers.length);
       })
       .catch((error) => {
         if (active) {
@@ -42,16 +80,11 @@ const OwnerPersonalPage = ({ userId, loginUser }) => {
     return () => {
       active = false;
     };
-  }, []);
+  }, [userId, loginUser?.id]);
 
-  const recentPosts = useMemo(
-    () =>
-      allPosts.filter((post) => {
-        const ownerId = post.postOwnerId?._id ?? post.postOwnerId;
-        return Boolean(userId) && String(ownerId) === String(userId);
-      }),
-    [allPosts, userId],
-  );
+  const handleSubscriptionBtn = () => {
+    navigate("/manage-your-social-account");
+  };
 
   const ownerName =
     (isOwnProfile ? loginUser?.name : undefined) ??
@@ -92,6 +125,34 @@ const OwnerPersonalPage = ({ userId, loginUser }) => {
     },
   ];
 
+  const handleSubscribeButton = async () => {
+    if (!loginUser?.id) {
+      setActionError("Sign in to subscribe to this account.");
+      return;
+    }
+    if (!userId || isSubscribePending) return;
+
+    setActionError("");
+    setIsSubscribePending(true);
+
+    try {
+      const result = isSubscribed
+        ? await unsubscribeAcc(userId)
+        : await subscribeAcc(userId);
+
+      setIsSubscribed(result.isSubscribed);
+      setSubscribersCount(result.subscribersCount);
+    } catch (error) {
+      setActionError(
+        error instanceof Error
+          ? error.message
+          : "Unable to update subscription to the account!",
+      );
+    } finally {
+      setIsSubscribePending(false);
+    }
+  };
+
   return (
     <div className="owner-personal-page">
       <header className="owner-personal-page__cover">
@@ -118,6 +179,40 @@ const OwnerPersonalPage = ({ userId, loginUser }) => {
           <UserRound size={15} aria-hidden="true" />
           <span>{isOwnProfile ? "Your profile" : "Member"}</span>
         </div>
+        <div className="owner-personal-page__actions">
+          {isOwnProfile ? (
+            <button
+              className="account-subscriptions"
+              type="button"
+              onClick={handleSubscriptionBtn}
+            >
+              See Stats
+            </button>
+          ) : (
+            <button
+              className={`post-action post-action-subscribe${isSubscribed ? " is-subscribed" : ""}`}
+              type="button"
+              disabled={isSubscribePending || isLoadingPosts}
+              aria-pressed={isSubscribed}
+              aria-busy={isSubscribePending}
+              onClick={handleSubscribeButton}
+            >
+              <Bell size={18} fill={isSubscribed ? "currentColor" : "none"} />
+              <span>
+                {isSubscribePending
+                  ? "Updating…"
+                  : isSubscribed
+                    ? "Subscribed"
+                    : "Subscribe"}
+              </span>
+            </button>
+          )}
+          {actionError && (
+            <p className="owner-personal-page__action-error" role="alert">
+              {actionError}
+            </p>
+          )}
+        </div>
       </section>
 
       <section
@@ -131,13 +226,13 @@ const OwnerPersonalPage = ({ userId, loginUser }) => {
         </article>
         <article className="owner-personal-page__stat">
           <Users size={18} aria-hidden="true" />
-          <strong>—</strong>
-          <span>Followers</span>
+          <strong>{subscribersCount}</strong>
+          <span>Subscribers</span>
         </article>
         <article className="owner-personal-page__stat">
           <Users size={18} aria-hidden="true" />
           <strong>—</strong>
-          <span>Following</span>
+          <span>Subscriptions</span>
         </article>
       </section>
 
@@ -202,7 +297,9 @@ const OwnerPersonalPage = ({ userId, loginUser }) => {
               <FileText size={18} aria-hidden="true" />
             </span>
             <div>
-              <p className="owner-personal-page__section-label">Latest updates</p>
+              <p className="owner-personal-page__section-label">
+                Latest updates
+              </p>
               <h2 id="owner-personal-posts-title">Recent posts</h2>
             </div>
             <span className="owner-personal-page__post-count">

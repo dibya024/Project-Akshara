@@ -108,6 +108,38 @@
   white-space: nowrap;
 }
 
+.owner-personal-page__actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 17px 0 0;
+}
+
+.owner-personal-page__actions .post-action-subscribe,
+.owner-personal-page__actions .account-subscriptions {
+  flex: 0 0 auto;
+  min-height: 40px;
+}
+
+.owner-personal-page__actions .post-action-subscribe {
+  padding: 0 12px;
+}
+
+.owner-personal-page__actions .post-action-subscribe:disabled {
+  cursor: wait;
+}
+
+.owner-personal-page__action-error {
+  max-width: 220px;
+  margin: 0;
+  color: #fca5a5;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-align: right;
+}
+
 .owner-personal-page__stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -343,6 +375,7 @@
   }
 
   .owner-personal-page__identity {
+    flex-wrap: wrap;
     gap: 12px;
     padding: 0 8px 17px;
   }
@@ -364,6 +397,14 @@
     margin-top: 10px;
     padding: 7px;
     font-size: 0;
+  }
+
+  .owner-personal-page__actions {
+    margin: 10px 0 0 auto;
+  }
+
+  .owner-personal-page__action-error {
+    max-width: 180px;
   }
 
   .owner-personal-page__profile-badge svg {

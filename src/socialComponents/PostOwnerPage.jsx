@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   UserRound,
   Users,
+  FileText,
 } from "lucide-react";
 import { useLocation } from "react-router-dom";
 
@@ -15,6 +16,12 @@ const personalDetails = [
   { label: "Age", value: "Not provided", Icon: CalendarDays },
   { label: "Gender", value: "Not provided", Icon: UserRound },
   { label: "Location", value: "Not provided", Icon: Globe2 },
+];
+
+const contactDetails = [
+  { label: "Chat", value: "Not provided", Icon: CalendarDays },
+  { label: "Email", value: "Not provided", Icon: UserRound },
+  { label: "Messenger", value: "Not provided", Icon: Globe2 },
 ];
 
 const PostOwnerPage = () => {
@@ -124,6 +131,27 @@ const PostOwnerPage = () => {
               </p>
             </section>
 
+            <section
+              className="owner-personal-page__stats"
+              aria-label="Profile statistics"
+            >
+              <article className="owner-personal-page__stat">
+                <FileText size={18} aria-hidden="true" />
+                <strong>—</strong>
+                <span>Account Activity</span>
+              </article>
+              <article className="owner-personal-page__stat">
+                <Users size={18} aria-hidden="true" />
+                <strong>—</strong>
+                <span>Followers</span>
+              </article>
+              <article className="owner-personal-page__stat">
+                <Users size={18} aria-hidden="true" />
+                <strong>—</strong>
+                <span>Followings</span>
+              </article>
+            </section>
+
             <section className="post-owner-page__info-section post-owner-page__personal-section">
               <header className="post-owner-page__info-heading">
                 <span className="post-owner-page__info-icon">
@@ -136,6 +164,34 @@ const PostOwnerPage = () => {
               </header>
               <div className="post-owner-page__personal-grid">
                 {personalDetails.map(({ label, value, Icon }) => (
+                  <article
+                    className="post-owner-page__personal-detail"
+                    key={label}
+                  >
+                    <span className="post-owner-page__personal-detail-icon">
+                      <Icon size={17} aria-hidden="true" />
+                    </span>
+                    <span className="post-owner-page__personal-detail-copy">
+                      <span>{label}</span>
+                      <strong>{value}</strong>
+                    </span>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="post-owner-page__info-section post-owner-page__personal-section">
+              <header className="post-owner-page__info-heading">
+                <span className="post-owner-page__info-icon">
+                  <UserRound size={19} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3>Contact details</h3>
+                  <p>Contact information shared by the owner</p>
+                </div>
+              </header>
+              <div className="post-owner-page__personal-grid">
+                {contactDetails.map(({ label, value, Icon }) => (
                   <article
                     className="post-owner-page__personal-detail"
                     key={label}
