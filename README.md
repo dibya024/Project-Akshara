@@ -1,56 +1,78 @@
 # Akshara
 
-Akshara is a responsive social and messaging interface built with React and Vite. It combines a private chat workspace with a community-style social feed and switches between both modes from the left sidebar.
+Akshara is a responsive React interface for private messaging and social networking. It combines cookie-authenticated accounts, private chats, contact management, and a paginated social feed in a single Vite application.
 
 ## Features
 
-- Private and social workspace modes
-- Login, signup, logout, and account deletion
-- Current-session restoration through cookies
+- Switchable private-chat and social workspaces
+- Signup, login, logout, session restoration, profile updates, and account deletion
 - Contact search and contact creation
-- Conversation and chat history views
-- Real-time messaging with Socket.IO
-- Social feed with pagination
-- Post creation, likes, and subscriptions
-- Personal and professional profile pages
-- Post ownership and profile views
-- Media and files browser
-- Settings and account-management sections
-- Cached recent chat messages
-- Resizable left and right sidebars
-- Responsive layouts with Tailwind CSS, custom CSS, Bootstrap, and Lucide icons
+- Conversation previews and Socket.IO real-time chat
+- Browser caching for recent chat messages
+- Paginated social posts
+- Post creation, likes, subscriptions, and account/post profile views
+- Personal, professional, and post-owner profile sections
+- Media, files, and settings interface
+- Responsive sidebars and Lucide icons
 
-## Tech Stack
+## Technology
 
 - React 19
 - React Router DOM 7
 - Vite 8
-- Tailwind CSS 4
+- Tailwind CSS 4 and custom CSS
 - Bootstrap 5
 - Lucide React
-- Socket.IO client
-- Native Fetch API
+- Socket.IO Client
+- Fetch API
 
-The frontend also declares server-side packages such as Express, Mongoose, JWT, bcrypt, Cloudinary, Multer, and Helmet. This repository contains the Vite frontend and API client modules; it does not include the running backend server implementation.
+This repository contains the frontend and its API client modules. It does not include the backend implementation.
 
-## Backend Requirement
+## Backend
 
-The API client modules expect a backend at:
+The frontend expects a compatible API and Socket.IO server at:
 
 ```text
 http://localhost:5000
 ```
 
-The frontend sends cookie-based credentials and connects to Socket.IO on the same origin. Start the compatible backend separately before testing authentication, contacts, conversations, posts, or real-time chat.
+Authentication and API requests use cookies, so the backend must allow credentials for both HTTP and Socket.IO requests.
 
-The API client areas are:
+| Module | Responsibility |
+| --- | --- |
+| `src/api/auth.js` | Signup, login, current user, logout, profile updates, account deletion |
+| `src/api/contacts.js` | Contact listing, contact creation, presence |
+| `src/api/conversations.js` | Conversation and latest-message loading |
+| `src/api/SocialPosts.js` | Feed pagination, post creation, likes, subscriptions |
 
-- `src/api/auth.js` - signup, login, session, profile, logout, and account deletion
-- `src/api/contacts.js` - contact listing and creation
-- `src/api/conversations.js` - conversation loading
-- `src/api/SocialPosts.js` - feed, post creation, likes, and subscriptions
+The API base URL is currently a local constant in each module:
 
-To use a different backend URL, update `API_BASE_URL` in these modules or replace the local constants with environment-based configuration.
+```text
+http://localhost:5000
+```
+
+Update those constants or replace them with environment variables such as `VITE_API_BASE_URL` to use another server.
+
+### Required API areas
+
+- `POST /api/auth/signup`
+- `POST /api/auth/login`
+- `GET /api/auth/me`
+- `POST /api/auth/logout`
+- `PATCH /api/auth/profileUpdates`
+- `DELETE /api/auth/account`
+- `GET|POST /api/contacts`
+- `GET /api/contacts/:contactId/presence`
+- `GET /api/conversations?user=:name`
+- `GET|POST /api/SocialPosts`
+- `POST|DELETE /api/SocialPosts/:postId/like`
+- `POST|DELETE /api/SocialPosts/:postId/subscribe`
+
+The chat client also requires these Socket.IO events:
+
+- `joinChat` sent by the client
+- `chatHistory` sent by the server
+- `newMessage` sent by the server
 
 ## Getting Started
 
@@ -58,10 +80,9 @@ To use a different backend URL, update `API_BASE_URL` in these modules or replac
 
 - Node.js 20.19+ or 22.12+
 - npm
-- Git
-- A compatible backend running on port `5000` for connected features
+- A compatible backend on port `5000` for connected features
 
-### Clone and install
+### Install
 
 ```bash
 git clone https://github.com/dibya024/Project-Akshara.git
@@ -69,13 +90,15 @@ cd Project-Akshara
 npm install
 ```
 
-### Start development
+### Run locally
+
+Start the backend on port `5000`, then run:
 
 ```bash
 npm run dev
 ```
 
-Open the address printed by Vite, usually `http://localhost:5173`.
+Vite normally serves the application at `http://localhost:5173`.
 
 ### Build and preview
 
@@ -84,33 +107,31 @@ npm run build
 npm run preview
 ```
 
-### Run lint
+### Lint
 
 ```bash
 npm run lint
 ```
 
-## Application Routes
-
-Routes are handled in the React components rather than by a central route configuration.
+## Application Views
 
 | Route | View |
 | --- | --- |
-| `/` | Social home or private home |
+| `/` | Private chat or social home |
 | `/myPrivateProfile` | Private account profile |
-| `/mySocialProfile` | Social profile and posts |
+| `/mySocialProfile` | Social profile |
 | `/manage-your-posts` | Social post management |
-| `/private/all-contacts` | All private contacts |
-| `/private/chats` | Private chats |
+| `/manage-your-social-account` | Social account management |
+| `/private/all-contacts` | Contact list |
 | `/private/media-and-files` | Private media and files |
 | `/private/settings` | Private settings |
 | `/social/media-and-files` | Social media and files |
 | `/social/settings` | Social settings |
-| `/social/post-owner-page/:userId` | A post owner's profile |
-| `/social/owner-personal-page/:userId` | An owner's personal profile |
-| `/social/owner-professional-page/:userId` | An owner's professional profile |
+| `/social/post-owner-page/:userId` | Post-owner profile |
+| `/social/owner-personal-page/:userId` | Owner personal profile |
+| `/social/owner-professional-page/:userId` | Owner professional profile |
 
-The app reload behavior returns users to `/` unless they are already on the default route.
+Reloads outside `/` are redirected to the application home.
 
 ## Project Structure
 
@@ -158,7 +179,7 @@ src/
 
 ## Development Status
 
-Authentication, contacts, conversations, social posts, profile updates, and account actions use backend API calls. Media and files and some settings content are currently representative frontend views. Real-time chat requires a Socket.IO backend that implements the `joinChat`, `chatHistory`, and `newMessage` events.
+Authentication, contacts, conversations, social posts, profile updates, and account actions are API-backed. The media/files and settings screens are currently frontend views with representative content or local-only interactions. Real-time messaging requires a compatible Socket.IO backend.
 
 ## Author
 
