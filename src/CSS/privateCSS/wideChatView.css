@@ -37,6 +37,33 @@
   white-space: nowrap;
 }
 
+.wide-chat-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 24px auto;
+  color: #a1a1aa;
+  font-size: 0.85rem;
+}
+
+.wide-chat-loading__spinner {
+  color: #fff;
+  animation: wide-chat-spin 1s linear infinite;
+}
+
+@keyframes wide-chat-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wide-chat-loading__spinner {
+    animation: none;
+  }
+}
+
 .wide-chat-view__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));

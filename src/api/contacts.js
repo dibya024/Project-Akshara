@@ -29,3 +29,16 @@ export async function addContactByEmail(email) {
 
     return result.contact;
 }
+
+export async function fetchContactPresence(contactId) {
+    const response = await fetch(`${API_BASE_URL}/api/contacts/${encodeURIComponent(contactId)}/presence`, {
+        credentials: "include",
+    });
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error || "Could not load contact presence info.");
+    }
+
+    return result;
+}

@@ -123,6 +123,7 @@ const PrivateHomePage = ({
             currentUserId={loginUser?.id}
             contactId={detailedChat?.id}
             contactName={detailedChat?.name ?? detailedChat}
+            contactEmail= {detailedChat?.email ?? detailedChat}
           />
         )}
 

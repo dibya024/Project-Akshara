@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { io } from "socket.io-client";
 
 import ParentHomePage from "./combinedComponents/ParentHomePage";
 import { fetchCurrentUser, logOutAccount, deleteMyAccount } from "./api/auth";
@@ -10,7 +11,7 @@ function App() {
   const [detailedChat, setDetailedChat] = useState(null);
   const [leftBarItems, setLeftBarItems] = useState("Home");
   const [myProfile, setMyProfile] = useState(false);
-  const [mediaMode, setMediaMode] = useState(false); //private == true
+  const [mediaMode, setMediaMode] = useState(true); //private == true
   const [authUser, setAuthUser] = useState(null);
 
   const navigate = useNavigate();
@@ -29,7 +30,7 @@ function App() {
     }
   }, [navigate]);
 
-  /*Restore the login using cookies*/
+  //Restore the login using cookies
   const [isAuthLoading, setIsAuthLoading] = useState(true);
   const [authError, setAuthError] = useState("");
 
@@ -61,8 +62,18 @@ function App() {
     setAuthError("");
   };
 
+  useEffect(() => {
+    if (!authUser?.id) return;
+
+    const socket = io("http://localhost:5000", { withCredentials: true });
+
+    return () => {
+      socket.disconnect();
+    };
+  }, [authUser?.id]);
+
   if (isAuthLoading) {
-    return <p role="status">Checking your session...</p>;
+    return <p role="status">Getting things ready for you...</p>;
   }
 
   const handleLogout = async () => {

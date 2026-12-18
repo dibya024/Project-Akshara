@@ -106,7 +106,7 @@ const PostOwnerPage = () => {
               <div className="post-owner-page__verification-status">
                 <span className="post-owner-page__status-indicator" />
                 <strong>Information unavailable</strong>
-              </div>
+              </div>``
               <div className="post-owner-page__verification-basis">
                 <span>Verification basis</span>
                 <strong>Not provided</strong>

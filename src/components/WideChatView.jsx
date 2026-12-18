@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { UserRound } from "lucide-react";
+import { UserRound, LoaderCircle } from "lucide-react";
 
 import { fetchConversations } from "../api/conversations";
 import { fetchContacts } from "../api/contacts";
@@ -15,6 +15,7 @@ const WideChatView = ({
   const [conversations, setConversations] = useState([]);
   const [contacts, setContacts] = useState([]);
   const [loadError, setLoadError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -40,6 +41,7 @@ const WideChatView = ({
 
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
 
     fetchContacts()
       .then((items) => {
@@ -53,8 +55,12 @@ const WideChatView = ({
               : "Could node load contacts.",
           );
         }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
     return () => {
+      setLoading(false);
       cancelled = true;
     };
   }, []);
@@ -68,12 +74,24 @@ const WideChatView = ({
             Chats
           </h1>
         </div>
-        <span className="wide-chat-view__count">
-          {contacts.length} conversations
-        </span>
+        {!loading && (
+          <span className="wide-chat-view__count">
+            {contacts.length} conversations
+          </span>
+        )}
       </header>
 
       {loadError && <p role="alert">{loadError}</p>}
+      {loading && (
+        <div className="wide-chat-loading" role="status">
+          <LoaderCircle
+            className="wide-chat-loading__spiner"
+            size={20}
+            aria-hidden="true"
+          />
+          <span>Loading chats...</span>
+        </div>
+      )}
 
       <div className="wide-chat-view__grid">
         {contacts.map((contact) => {

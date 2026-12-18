@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from "react";
-import { X } from "lucide-react";
 import { io } from "socket.io-client";
 
 import {
@@ -9,6 +8,9 @@ import {
   Paperclip,
   EllipsisVertical,
   ChevronDown,
+  CheckSquare,
+  Pencil,
+  Trash2,
 } from "lucide-react";
 
 import {
@@ -17,9 +19,39 @@ import {
   writeChatCache,
 } from "../utils/chatCache";
 
+import { fetchContactPresence } from "../api/contacts";
+import ContactProfile from "./ContactProfile";
 import "../CSS/privateCSS/detailedChat.css";
 
-const DetailedChat = ({ currentUserId, contactId, contactName }) => {
+function formatLastSeen(date) {
+  const today = new Date();
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+
+  const time = date.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  if (date.toDateString() === today.toDateString()) {
+    return `lastseen at today ${time}`;
+  }
+  if (date.toDateString() === today.toDateString()) {
+    return `lastseen at yesterday ${time}`;
+  }
+
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const year = date.getFullYear();
+
+  return `lastseen at ${day}-${month}-${year}`;
+}
+
+const DetailedChat = ({
+  currentUserId,
+  contactId,
+  contactName,
+  contactEmail,
+}) => {
   const conversationId = getConversationId(currentUserId, contactId);
   const initialMessages = readChatCache(currentUserId)[conversationId] ?? [];
 
@@ -29,12 +61,73 @@ const DetailedChat = ({ currentUserId, contactId, contactName }) => {
   const chatContentRef = useRef(null);
 
   const [status, setStatus] = useState("Connecting...");
+  const [contactPresence, setContactPresence] = useState(null);
   const [error, setError] = useState("");
 
   const [profileInfo, setProfileInfo] = useState(null);
   const [openMessageMenu, setopenMessageMenuId] = useState(null);
+  const [isChatMenuOpen, setIsChatMenuOpen] = useState(false);
+
+  const [isSelectedMode, setIsSelectedMode] = useState(false);
+  const [selectedMsgIds, setSelectedMsgIds] = useState(() => new Set());
 
   const socketRef = useRef(null);
+  const chatOptionsRef = useRef(null);
+  const chatOptionsButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (!isChatMenuOpen) return;
+
+    const handleOutsidePointer = (event) => {
+      if (!chatOptionsRef.current?.contains(event.target)) {
+        setIsChatMenuOpen(false);
+      }
+    };
+
+    const handleMenuKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsChatMenuOpen(false);
+        chatOptionsButtonRef.current?.focus();
+        return;
+      }
+
+      const menuItems =
+        chatOptionsRef.current?.querySelectorAll('[role="menuitem"]');
+      if (!menuItems?.length) return;
+
+      const currentIndex = Array.from(menuItems).indexOf(
+        document.activeElement,
+      );
+      let nextIndex;
+
+      if (event.key === "ArrowDown") {
+        nextIndex =
+          currentIndex < 0 ? 0 : (currentIndex + 1) % menuItems.length;
+      } else if (event.key === "ArrowUp") {
+        nextIndex =
+          currentIndex < 0
+            ? menuItems.length - 1
+            : (currentIndex - 1 + menuItems.length) % menuItems.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = menuItems.length - 1;
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      menuItems[nextIndex].focus();
+    };
+
+    document.addEventListener("pointerdown", handleOutsidePointer);
+    document.addEventListener("keydown", handleMenuKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsidePointer);
+      document.removeEventListener("keydown", handleMenuKeyDown);
+    };
+  }, [isChatMenuOpen]);
 
   useEffect(() => {
     const chatContent = chatContentRef.current;
@@ -48,6 +141,43 @@ const DetailedChat = ({ currentUserId, contactId, contactName }) => {
       [conversationId]: updatedMessages,
     });
   };
+
+  useEffect(() => {
+    if (!contactId) return;
+
+    let cancelled = false;
+    let requestInProgress = false;
+
+    setContactPresence(null);
+
+    const loadPresence = async () => {
+      if (requestInProgress) return;
+      requestInProgress = true;
+
+      try {
+        const presence = await fetchContactPresence(contactId);
+        if (!cancelled) setContactPresence(presence);
+      } catch (error) {
+        if (!cancelled) {
+          setError(
+            error instanceof Error
+              ? error.message
+              : "Unable to load lastseen update!",
+          );
+        }
+      } finally {
+        requestInProgress = false;
+      }
+    };
+
+    loadPresence();
+    const intervalId = window.setInterval(loadPresence, 10_000);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(intervalId);
+    };
+  }, [contactId]);
 
   useEffect(() => {
     const socket = io("http://localhost:5000", { withCredentials: true });
@@ -120,7 +250,26 @@ const DetailedChat = ({ currentUserId, contactId, contactName }) => {
     setProfileInfo(name);
   };
 
-  const handleMoreSettings = () => {};
+  const toggleMsgSelection = (messageId) => {
+    setSelectedMsgIds((current) => {
+      const next = new Set(current);
+
+      if (next.has(messageId)) next.delete(messageId);
+      else next.add(messageId);
+
+      return next;
+    });
+  };
+
+  const handleToggleSelectionMode = () => {
+    setSelectedMsgIds(new Set());
+    setIsSelectedMode((current) => !current);
+    setIsChatMenuOpen(false);
+  };
+
+  const handleMoreSettings = () => {
+    setIsChatMenuOpen((isOpen) => !isOpen);
+  };
 
   const handleEditChatMessage = () => {};
 
@@ -148,17 +297,75 @@ const DetailedChat = ({ currentUserId, contactId, contactName }) => {
 
   const handleSelectChatMessage = () => {};
 
+  const handleProfileImage = () => {};
+
+  const lastSeenDate = contactPresence?.lastSeenAt
+    ? new Date(contactPresence.lastSeenAt)
+    : null;
+
+  const presenceText = !contactPresence
+    ? status === "Connected"
+      ? "Checking status..."
+      : status
+    : contactPresence.isOnline
+      ? "Online"
+      : lastSeenDate && !Number.isNaN(lastSeenDate.getTime())
+        ? formatLastSeen(lastSeenDate)
+        : "Last seen unavailable";
+
   return (
     <section className="detailed-main" aria-label="Chat conversation">
       <header className="detailed-chat-header">
-        <button
-          className="more-settings"
-          type="button"
-          aria-label="More chat options"
-          onClick={handleMoreSettings}
-        >
-          <EllipsisVertical size={20} />
-        </button>
+        <div className="chat-options-wrap" ref={chatOptionsRef}>
+          <button
+            ref={chatOptionsButtonRef}
+            className="more-settings"
+            type="button"
+            aria-label="More chat options"
+            aria-haspopup="menu"
+            aria-expanded={isChatMenuOpen}
+            aria-controls="chat-options-menu"
+            onClick={handleMoreSettings}
+          >
+            <EllipsisVertical size={20} />
+          </button>
+          {isChatMenuOpen && (
+            <div
+              className="chat-options-menu"
+              id="chat-options-menu"
+              role="menu"
+              aria-label="Chat options"
+            >
+              <button
+                className="chat-options-menu-item"
+                type="button"
+                role="menuitem"
+                onClick={handleToggleSelectionMode}
+              >
+                <CheckSquare size={17} aria-hidden="true" />
+                <span>{isSelectedMode ? "UnSelect" : "Select"}</span>
+              </button>
+              <button
+                className="chat-options-menu-item"
+                type="button"
+                role="menuitem"
+                onClick={() => setIsChatMenuOpen(false)}
+              >
+                <Pencil size={17} aria-hidden="true" />
+                <span>Edit</span>
+              </button>
+              <button
+                className="chat-options-menu-item is-destructive"
+                type="button"
+                role="menuitem"
+                onClick={() => setIsChatMenuOpen(false)}
+              >
+                <Trash2 size={17} aria-hidden="true" />
+                <span>Delete</span>
+              </button>
+            </div>
+          )}
+        </div>
         <div className="detailed-chat-contact-copy">
           <button
             className="chatName"
@@ -168,17 +375,17 @@ const DetailedChat = ({ currentUserId, contactId, contactName }) => {
             {contactName}
           </button>
           <span
-            className={`detailed-chat-status${status === "Connected" ? " is-connected" : ""}`}
+            className={`detailed-chat-status${contactPresence?.isOnline ? " is-connected" : ""}`}
             role="status"
           >
-            {status}
+            {presenceText}
           </span>
         </div>
         <button
-          className="detailed-chat-avatar"
+          className="detailed-chat-avatar hover:border-green-500"
           type="button"
           aria-label={`View ${contactName}'s profile`}
-          onClick={() => handleAvatarInfo(contactName)}
+          onClick={() => handleProfileImage(contactName)}
         >
           <UserRound size={21} />
         </button>
@@ -199,14 +406,34 @@ const DetailedChat = ({ currentUserId, contactId, contactName }) => {
         ) : (
           messages.map((item) => (
             <div
-              className={`chat-msg-row ${item.senderId === currentUserId ? "chat-msg-row--sent" : "chat-msg-row--received"}`}
+              className={`chat-msg-row ${item.senderId === currentUserId ? "chat-msg-row--sent" : "chat-msg-row--received"}${isSelectedMode ? " chat-msg-row--selecting" : ""}`}
               key={item._id}
             >
+              {isSelectedMode && item.senderId !== currentUserId && (
+                <input
+                  type="checkbox"
+                  className="chat-msg-select-checkbox"
+                  aria-label="Select Message"
+                  checked={selectedMsgIds.has(item._id)}
+                  onChange={() => toggleMsgSelection(item._id)}
+                />
+              )}
+
               <p
                 className={`chat-msg ${item.senderId === currentUserId ? "chat-msg--sent" : "chat-msg--received"}`}
               >
                 {item.text}
               </p>
+
+              {isSelectedMode && item.senderId === currentUserId && (
+                <input
+                  type="checkbox"
+                  className="chat-msg-select-checkbox"
+                  aria-label="Select Message"
+                  checked={selectedMsgIds.has(item._id)}
+                  onChange={() => toggleMsgSelection(item._id)}
+                />
+              )}
               <button
                 className="chat-msg-menu-trigger"
                 type="button"
@@ -281,41 +508,12 @@ const DetailedChat = ({ currentUserId, contactId, contactName }) => {
       </form>
 
       {profileInfo && (
-        <div
-          className="detailed-profile-popup-backdrop"
-          onClick={() => setProfileInfo(null)}
-        >
-          <section
-            className="detailed-profile-popup"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="profile-popup-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="detailed-profile-popup-header">
-              <h2 className="detailed-profile-popup-title">Profile Details</h2>
-              <button
-                className="profile-popup-close"
-                type="button"
-                aria-label="Close Profile"
-                onClick={() => setProfileInfo(null)}
-              >
-                <X size={20}></X>
-              </button>
-            </div>
-            <div className="profile-picture">
-              <UserRound size={65} aria-hidden="true" />
-            </div>
-            <div className="detailed-profile-contact-details">
-              <span className="detailed-phone-number cursor-pointer hover:underline hover:text-cyan-500">
-                1234567890
-              </span>
-              <span className="detailed-email_id cursor-pointer hover:underline hover:text-purple-400">
-                abc@email.xyz
-              </span>
-            </div>
-          </section>
-        </div>
+        <ContactProfile
+          profileInfo={profileInfo}
+          setProfileInfo={setProfileInfo}
+          contactName={contactName}
+          contactEmail={contactEmail}
+        />
       )}
     </section>
   );
