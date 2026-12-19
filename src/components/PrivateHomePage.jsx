@@ -14,8 +14,8 @@ import "../CSS/commonCSS/homePage.css";
 
 const privatePaths = {
   Home: "/",
-  "All Contacts": "./private/all-contacts",
-  Chats: "./private/chats",
+  "All Contacts": "/private/all-contacts",
+  Chats: "/private/chats",
   "Media & Files": "/private/media-and-files",
   Settings: "/private/settings",
 };
@@ -77,7 +77,7 @@ const PrivateHomePage = ({
       mainContent = <MediaAndFiles />;
       break;
     case privatePaths["All Contacts"]:
-      mainContent = <AllContacts />;
+      mainContent = <AllContacts currentUserId={loginUser?.id} />;
       break;
     case privatePaths.Settings:
       mainContent = <SettingsPage />;
@@ -97,7 +97,7 @@ const PrivateHomePage = ({
   return (
     <div className="flex h-screen overflow-hidden bg-black text-white justify-between">
       <SidebarLeft
-      loginUser={loginUser}
+        loginUser={loginUser}
         myProfile={myProfile}
         leftBarItems={leftBarItems}
         setLeftBarItems={handleLeftBarItems}
@@ -123,7 +123,7 @@ const PrivateHomePage = ({
             currentUserId={loginUser?.id}
             contactId={detailedChat?.id}
             contactName={detailedChat?.name ?? detailedChat}
-            contactEmail= {detailedChat?.email ?? detailedChat}
+            contactEmail={detailedChat?.email ?? detailedChat}
           />
         )}
 

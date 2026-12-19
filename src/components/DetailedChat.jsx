@@ -1,26 +1,21 @@
 import { useState, useRef, useEffect } from "react";
-import { io } from "socket.io-client";
 
 import {
-  MessageCircle,
   UserRound,
   Send,
   Paperclip,
   EllipsisVertical,
-  ChevronDown,
   CheckSquare,
   Pencil,
   Trash2,
 } from "lucide-react";
 
-import {
-  getConversationId,
-  readChatCache,
-  writeChatCache,
-} from "../utils/chatCache";
+import { getConversationId, readChatCache } from "../utils/chatCache";
 
 import { fetchContactPresence } from "../api/contacts";
 import ContactProfile from "./ContactProfile";
+import DetailedChatSubSection from "./DetailedChatSubSection";
+
 import "../CSS/privateCSS/detailedChat.css";
 
 function formatLastSeen(date) {
@@ -57,7 +52,6 @@ const DetailedChat = ({
 
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState(initialMessages);
-  const messageRef = useRef(initialMessages);
   const chatContentRef = useRef(null);
 
   const [status, setStatus] = useState("Connecting...");
@@ -65,7 +59,6 @@ const DetailedChat = ({
   const [error, setError] = useState("");
 
   const [profileInfo, setProfileInfo] = useState(null);
-  const [openMessageMenu, setopenMessageMenuId] = useState(null);
   const [isChatMenuOpen, setIsChatMenuOpen] = useState(false);
 
   const [isSelectedMode, setIsSelectedMode] = useState(false);
@@ -134,14 +127,6 @@ const DetailedChat = ({
     if (chatContent) chatContent.scrollTop = chatContent.scrollHeight;
   }, [messages]);
 
-  const saveCachedMessages = (updatedMessages) => {
-    const cache = readChatCache(currentUserId);
-    writeChatCache(currentUserId, {
-      ...cache,
-      [conversationId]: updatedMessages,
-    });
-  };
-
   useEffect(() => {
     if (!contactId) return;
 
@@ -179,58 +164,6 @@ const DetailedChat = ({
     };
   }, [contactId]);
 
-  useEffect(() => {
-    const socket = io("http://localhost:5000", { withCredentials: true });
-
-    socketRef.current = socket;
-
-    socket.on("connect", () => {
-      setStatus("Connected");
-      setError("");
-      socket.emit("joinChat", { contactId });
-    });
-
-    socket.on("chatHistory", (history) => {
-      messageRef.current = history;
-      setMessages(history);
-      saveCachedMessages(history);
-    });
-
-    socket.on("newMessage", (newMessage) => {
-      const updatedMessages = [...messageRef.current, newMessage];
-      messageRef.current = updatedMessages;
-      setMessages(updatedMessages);
-      saveCachedMessages(updatedMessages);
-    });
-
-    socket.on("messageDeleted", ({ messageId }) => {
-      const updatedMessages = messageRef.current.filter(
-        (item) => item._id !== messageId,
-      );
-      messageRef.current = updatedMessages;
-      setMessages(updatedMessages);
-      saveCachedMessages(updatedMessages);
-      setopenMessageMenuId((openId) => (openId === messageId ? null : openId));
-    });
-
-    socket.on("chatError", (message) => {
-      setError(message);
-    });
-
-    socket.on("disconnect", () => {
-      setStatus("Disconnected");
-    });
-
-    socket.on("connect_error", () => {
-      setStatus("Connection failed!");
-    });
-
-    return () => {
-      socket.disconnect();
-      socketRef.current = null;
-    };
-  }, [contactId, currentUserId]);
-
   const handleSubmit = (event) => {
     event.preventDefault();
     const text = message.trim();
@@ -250,17 +183,6 @@ const DetailedChat = ({
     setProfileInfo(name);
   };
 
-  const toggleMsgSelection = (messageId) => {
-    setSelectedMsgIds((current) => {
-      const next = new Set(current);
-
-      if (next.has(messageId)) next.delete(messageId);
-      else next.add(messageId);
-
-      return next;
-    });
-  };
-
   const handleToggleSelectionMode = () => {
     setSelectedMsgIds(new Set());
     setIsSelectedMode((current) => !current);
@@ -270,32 +192,6 @@ const DetailedChat = ({
   const handleMoreSettings = () => {
     setIsChatMenuOpen((isOpen) => !isOpen);
   };
-
-  const handleEditChatMessage = () => {};
-
-  const handleDeleteChatMessage = (item) => {
-    setopenMessageMenuId(null);
-
-    if (item.senderId !== currentUserId) {
-      setError("You can only delete your own messages");
-      return;
-    }
-    if (!socketRef.current?.connected) {
-      setError("Connection failed!");
-      return;
-    }
-    if (
-      !window.confirm(
-        "Delete this message for everyone ? This can't be undone.",
-      )
-    ) {
-      return;
-    }
-    setError("");
-    socketRef.current.emit("deleteMessage", { messageId: item._id });
-  };
-
-  const handleSelectChatMessage = () => {};
 
   const handleProfileImage = () => {};
 
@@ -378,7 +274,7 @@ const DetailedChat = ({
             className={`detailed-chat-status${contactPresence?.isOnline ? " is-connected" : ""}`}
             role="status"
           >
-            {presenceText}
+            <span className="detailed-chat-status-text">{presenceText}</span>
           </span>
         </div>
         <button
@@ -391,95 +287,22 @@ const DetailedChat = ({
         </button>
       </header>
 
-      <div
-        ref={chatContentRef}
-        className={`detailed-chat-content${messages.length === 0 ? " detailed-chat-content--empty" : ""}`}
-      >
-        {messages.length === 0 ? (
-          <div className="detailed-chat-empty">
-            <span className="detailed-chat-empty-icon" aria-hidden="true">
-              <MessageCircle size={24} />
-            </span>
-            <p>Start a conversation</p>
-            <span>Send a message to get things going.</span>
-          </div>
-        ) : (
-          messages.map((item) => (
-            <div
-              className={`chat-msg-row ${item.senderId === currentUserId ? "chat-msg-row--sent" : "chat-msg-row--received"}${isSelectedMode ? " chat-msg-row--selecting" : ""}`}
-              key={item._id}
-            >
-              {isSelectedMode && item.senderId !== currentUserId && (
-                <input
-                  type="checkbox"
-                  className="chat-msg-select-checkbox"
-                  aria-label="Select Message"
-                  checked={selectedMsgIds.has(item._id)}
-                  onChange={() => toggleMsgSelection(item._id)}
-                />
-              )}
-
-              <p
-                className={`chat-msg ${item.senderId === currentUserId ? "chat-msg--sent" : "chat-msg--received"}`}
-              >
-                {item.text}
-              </p>
-
-              {isSelectedMode && item.senderId === currentUserId && (
-                <input
-                  type="checkbox"
-                  className="chat-msg-select-checkbox"
-                  aria-label="Select Message"
-                  checked={selectedMsgIds.has(item._id)}
-                  onChange={() => toggleMsgSelection(item._id)}
-                />
-              )}
-              <button
-                className="chat-msg-menu-trigger"
-                type="button"
-                aria-label="Message options"
-                onClick={() =>
-                  setopenMessageMenuId((openId) =>
-                    openId === item._id ? null : item._id,
-                  )
-                }
-              >
-                <ChevronDown size={18} aria-hidden="true" />
-              </button>
-              {openMessageMenu === item._id && (
-                <div className="chat-msg-menu">
-                  {item.senderId === currentUserId && (
-                    <button type="button" onClick={handleEditChatMessage}>
-                      Edit
-                    </button>
-                  )}
-                  <button type="button" onClick={handleSelectChatMessage}>
-                    Select
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteChatMessage(item)}
-                  >
-                    Delete
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setopenMessageMenuId(null)}
-                  >
-                    Cancel
-                  </button>
-                </div>
-              )}
-            </div>
-          ))
-        )}
-      </div>
-
-      {error && (
-        <p className="detailed-chat-error" role="alert">
-          {error}
-        </p>
-      )}
+      <DetailedChatSubSection
+        currentUserId={currentUserId}
+        messages={messages}
+        setMessages={setMessages}
+        socketRef={socketRef}
+        contactId={contactId}
+        chatContentRef={chatContentRef}
+        error={error}
+        setError={setError}
+        setStatus={setStatus}
+        isSelectedMode={isSelectedMode}
+        setIsSelectedMode={setIsSelectedMode}
+        selectedMsgIds={selectedMsgIds}
+        setSelectedMsgIds={setSelectedMsgIds}
+        handleToggleSelectionMode={handleToggleSelectionMode}
+      />
 
       <form className="chat-msg-composer" onSubmit={handleSubmit}>
         <button

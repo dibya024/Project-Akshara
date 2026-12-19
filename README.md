@@ -4,85 +4,41 @@ Akshara is a responsive React interface for private messaging and social network
 
 ## Features
 
-- Switchable private-chat and social workspaces
-- Signup, login, logout, session restoration, profile updates, and account deletion
-- Contact search and contact creation
-- Conversation previews and Socket.IO real-time chat
+- Cookie-based signup, login, session restoration, logout, profile updates, and account deletion
+- Private chat workspace with contacts and conversation history
+- Socket.IO real-time messages, connection status, chat history, and message deletion events
 - Browser caching for recent chat messages
-- Paginated social posts
-- Post creation, likes, subscriptions, and account/post profile views
+- Social feed with cursor-based pagination
+- Social post creation, likes, subscriptions, and owner profile views
 - Personal, professional, and post-owner profile sections
-- Media, files, and settings interface
-- Responsive sidebars and Lucide icons
+- Responsive private and social sidebars
+- Media, files, and settings views
+- Lucide icons and custom responsive CSS
 
-## Technology
+## Tech Stack
 
-- React 19
-- React Router DOM 7
-- Vite 8
-- Tailwind CSS 4 and custom CSS
-- Bootstrap 5
-- Lucide React
-- Socket.IO Client
-- Fetch API
-
-This repository contains the frontend and its API client modules. It does not include the backend implementation.
-
-## Backend
-
-The frontend expects a compatible API and Socket.IO server at:
-
-```text
-http://localhost:5000
-```
-
-Authentication and API requests use cookies, so the backend must allow credentials for both HTTP and Socket.IO requests.
-
-| Module | Responsibility |
+| Area | Technology |
 | --- | --- |
-| `src/api/auth.js` | Signup, login, current user, logout, profile updates, account deletion |
-| `src/api/contacts.js` | Contact listing, contact creation, presence |
-| `src/api/conversations.js` | Conversation and latest-message loading |
-| `src/api/SocialPosts.js` | Feed pagination, post creation, likes, subscriptions |
+| UI | React 19 |
+| Routing | React Router DOM 7 |
+| Build tooling | Vite 8 |
+| Styling | Tailwind CSS 4, Bootstrap 5, and custom CSS |
+| Real-time chat | Socket.IO Client |
+| HTTP | Fetch API |
+| Icons | Lucide React |
 
-The API base URL is currently a local constant in each module:
+This repository contains the frontend and API client modules. It does not contain the backend implementation or database setup.
 
-```text
-http://localhost:5000
-```
-
-Update those constants or replace them with environment variables such as `VITE_API_BASE_URL` to use another server.
-
-### Required API areas
-
-- `POST /api/auth/signup`
-- `POST /api/auth/login`
-- `GET /api/auth/me`
-- `POST /api/auth/logout`
-- `PATCH /api/auth/profileUpdates`
-- `DELETE /api/auth/account`
-- `GET|POST /api/contacts`
-- `GET /api/contacts/:contactId/presence`
-- `GET /api/conversations?user=:name`
-- `GET|POST /api/SocialPosts`
-- `POST|DELETE /api/SocialPosts/:postId/like`
-- `POST|DELETE /api/SocialPosts/:postId/subscribe`
-
-The chat client also requires these Socket.IO events:
-
-- `joinChat` sent by the client
-- `chatHistory` sent by the server
-- `newMessage` sent by the server
-
-## Getting Started
-
-### Prerequisites
+## Prerequisites
 
 - Node.js 20.19+ or 22.12+
 - npm
-- A compatible backend on port `5000` for connected features
+- A compatible backend at `http://localhost:5000`
+- MongoDB or another database implementation supported by the backend
 
-### Install
+## Getting Started
+
+### 1. Clone and install
 
 ```bash
 git clone https://github.com/dibya024/Project-Akshara.git
@@ -90,48 +46,102 @@ cd Project-Akshara
 npm install
 ```
 
-### Run locally
-
-Start the backend on port `5000`, then run:
+### 2. Start the frontend
 
 ```bash
 npm run dev
 ```
 
-Vite normally serves the application at `http://localhost:5173`.
+Vite serves the application at `http://localhost:5173` by default.
 
-### Build and preview
+Before using authenticated, chat, contact, or social features, start a compatible backend on `http://localhost:5000`.
+
+### 3. Build and preview
 
 ```bash
 npm run build
 npm run preview
 ```
 
-### Lint
+## Available Scripts
 
-```bash
-npm run lint
-```
-
-## Application Views
-
-| Route | View |
+| Command | Description |
 | --- | --- |
-| `/` | Private chat or social home |
-| `/myPrivateProfile` | Private account profile |
-| `/mySocialProfile` | Social profile |
-| `/manage-your-posts` | Social post management |
-| `/manage-your-social-account` | Social account management |
-| `/private/all-contacts` | Contact list |
-| `/private/media-and-files` | Private media and files |
-| `/private/settings` | Private settings |
-| `/social/media-and-files` | Social media and files |
-| `/social/settings` | Social settings |
-| `/social/post-owner-page/:userId` | Post-owner profile |
-| `/social/owner-personal-page/:userId` | Owner personal profile |
-| `/social/owner-professional-page/:userId` | Owner professional profile |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
 
-Reloads outside `/` are redirected to the application home.
+## Backend Connection
+
+The frontend currently uses `http://localhost:5000` as a hardcoded API and Socket.IO address in:
+
+- `src/App.jsx`
+- `src/api/auth.js`
+- `src/api/contacts.js`
+- `src/api/conversations.js`
+- `src/api/SocialPosts.js`
+- `src/components/DetailedChatSubSection.jsx`
+
+To use another backend, replace these values consistently or introduce a shared environment-based API configuration.
+
+The backend must:
+
+- Allow credentials in CORS configuration
+- Return and manage authentication cookies
+- Allow the frontend origin, for example `http://localhost:5173`
+- Support both HTTP and Socket.IO connections from the frontend
+
+## Expected API Routes
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/auth/signup` | Create an account |
+| `POST` | `/api/auth/login` | Authenticate and set the session cookie |
+| `GET` | `/api/auth/me` | Restore the current session |
+| `POST` | `/api/auth/logout` | End the session |
+| `PATCH` | `/api/auth/profileUpdates` | Update a profile field |
+| `DELETE` | `/api/auth/account` | Delete the authenticated account |
+| `GET` | `/api/contacts` | List contacts |
+| `POST` | `/api/contacts` | Add a contact by email |
+| `GET` | `/api/contacts/:contactId/presence` | Get contact presence |
+| `GET` | `/api/conversations?user=:name` | Load conversations for a user |
+| `GET` | `/api/SocialPosts` | Load social posts |
+| `GET` | `/api/SocialPosts?limit=4&cursorCreatedAt=...&cursorId=...` | Load the next page of posts |
+| `POST` | `/api/SocialPosts` | Create a post |
+| `POST` | `/api/SocialPosts/:postId/like` | Like a post |
+| `DELETE` | `/api/SocialPosts/:postId/like` | Unlike a post |
+| `POST` | `/api/SocialPosts/:postId/subscribe` | Subscribe to an account |
+| `DELETE` | `/api/SocialPosts/:postId/subscribe` | Unsubscribe from an account |
+
+## Socket.IO Contract
+
+The chat client connects with credentials and sends these events:
+
+| Event | Direction | Purpose |
+| --- | --- | --- |
+| `joinChat` | Client -> server | Join a conversation |
+| `chatHistory` | Server -> client | Send existing messages |
+| `newMessage` | Server -> client | Deliver a newly received message |
+| `messageDeleted` | Server -> client | Remove one deleted message |
+| `messagesDeleted` | Server -> client | Remove selected messages |
+| `messagesHiddenForMe` | Server -> client | Remove locally hidden messages |
+| `chatError` | Server -> client | Report a chat error |
+
+## Application Areas
+
+The application switches between private and social workspaces through shared UI state rather than separate top-level React routes.
+
+- Private home and direct conversations
+- Private contact list and contact profiles
+- Private media and files
+- Private settings
+- Private account profile
+- Social home and paginated posts
+- Social account and post management
+- Social personal, professional, and post-owner profiles
+
+The app redirects direct reloads to `/` when the page is outside the application home.
 
 ## Project Structure
 
@@ -146,6 +156,7 @@ src/
 │   ├── contacts.js
 │   ├── conversations.js
 │   └── SocialPosts.js
+|
 ├── combinedComponents/
 │   ├── MediaAndFiles.jsx
 │   ├── ParentHomePage.jsx
@@ -154,19 +165,23 @@ src/
 │   └── SidebarLeft.jsx
 ├── components/
 │   ├── AllContacts.jsx
+│   ├── ContactPopupProfile.jsx
+│   ├── ContactProfile.jsx
 │   ├── DetailedChat.jsx
+│   ├── DetailedChatSubSection.jsx
 │   ├── PrivateHomePage.jsx
 │   ├── PrivateProfilePage.jsx
 │   ├── RecentChats.jsx
-│   ├── WideChatView.jsx
-│   └── chatContacts.js
+│   └── WideChatView.jsx
 ├── socialComponents/
 │   ├── HomeSocial.jsx
+│   ├── ManageYourAccount.jsx
 │   ├── ManageYourPosts.jsx
 │   ├── OwnerPersonalPage.jsx
 │   ├── OwnerProfessionPage.jsx
 │   ├── PostOwnerPage.jsx
 │   ├── SocialHomePage.jsx
+│   ├── SocialPostFrame.jsx
 │   └── SocialProfilePage.jsx
 ├── utils/
 │   └── chatCache.js
@@ -187,4 +202,4 @@ Dibyaranjan Sahoo
 
 ## License
 
-For educational and demonstration use unless the repository owner specifies otherwise.
+No license has been specified for this repository. Copyright remains with the repository owner unless a license is added.
