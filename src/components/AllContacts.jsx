@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Check,
   Mail,
@@ -8,70 +8,53 @@ import {
   UserRound,
 } from "lucide-react";
 
+import { fetchContacts } from "../api/contacts";
+
 import ContactPopupProfile from "./ContactPopupProfile";
 import "../CSS/privateCSS/allContacts.css";
 
-const previewContacts = [
-  {
-    id: "olivia-chen",
-    name: "Olivia Chen",
-    verified: true,
-    channels: [
-      { type: "email", value: "olivia.chen@example.com" },
-      { type: "phone", value: "+91 90000 00001" },
-    ],
-  },
-  {
-    id: "arjun-patel",
-    name: "Arjun Patel",
-    verified: false,
-    channels: [{ type: "email", value: "arjun.patel@example.com" }],
-  },
-  {
-    id: "maya-singh",
-    name: "Maya Singh",
-    verified: true,
-    channels: [{ type: "phone", value: "+91 90000 00002" }],
-  },
-  {
-    id: "noah-williams",
-    name: "Noah Williams",
-    verified: false,
-    channels: [
-      { type: "email", value: "noah.williams@example.com" },
-      { type: "phone", value: "+91 90000 00003" },
-    ],
-  },
-  {
-    id: "priya-nair",
-    name: "Priya Nair",
-    verified: true,
-    channels: [{ type: "email", value: "priya.nair@example.com" }],
-  },
-  {
-    id: "ethan-brooks",
-    name: "Ethan Brooks",
-    verified: true,
-    channels: [{ type: "phone", value: "+91 90000 00004" }],
-  },
-];
-
-const contactChannelTypes = ["email", "phone"];
-
 const AllContacts = ({ currentUserId }) => {
+  const [contacts, setContacts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    fetchContacts()
+      .then((data) => {
+        if (!Array.isArray(data)) throw new Error("Invalid contact response!");
+        if (active) setContacts(data);
+      })
+      .catch((error) => {
+        if (active) {
+          setLoadError(
+            error instanceof Error
+              ? error.message
+              : "Unable to load contact details",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const [search, setSearch] = useState("");
   const [selectedContact, setSelectedContact] = useState(null);
   const query = search.trim().toLowerCase();
 
-  const filteredContacts = previewContacts.filter(({ name, channels }) => {
-    const matchesName = name.toLowerCase().includes(query);
-    const matchesChannel = contactChannelTypes.some((type) => {
-      const channel = channels.find((item) => item.type === type);
-      return (channel?.value ?? "Not available").toLowerCase().includes(query);
-    });
-
-    return matchesName || matchesChannel;
-  });
+  const filteredContacts = contacts.filter((contact) =>
+    [contact.name, contact.email, contact.phoneNumber].some((value) =>
+      String(value ?? "")
+        .toLowerCase()
+        .includes(query),
+    ),
+  );
 
   const handleContactProfile = (contact) => {
     setSelectedContact(contact);
@@ -105,7 +88,15 @@ const AllContacts = ({ currentUserId }) => {
         />
       </label>
 
-      {filteredContacts.length > 0 ? (
+      {loading ? (
+        <div className="all-contacts-empty" role="status">
+          Loading contacts...
+        </div>
+      ) : loadError ? (
+        <div className="all-contacts-empty" role="alert">
+          {loadError}
+        </div>
+      ) : filteredContacts.length > 0 ? (
         <div className="all-contacts-grid">
           {filteredContacts.map((contact) => {
             const VerificationIcon = contact.verified ? Check : TriangleAlert;
@@ -143,24 +134,22 @@ const AllContacts = ({ currentUserId }) => {
                   <p>{verificationLabel}</p>
                 </div>
 
-                <div className="all-contact-channels">
-                  {contactChannelTypes.map((type) => {
-                    const channel = contact.channels.find(
-                      (item) => item.type === type,
-                    );
-                    const ChannelIcon = type === "email" ? Mail : Phone;
-
-                    return (
-                      <div
-                        className={`all-contact-channel${channel ? "" : " is-unavailable"}`}
-                        key={type}
-                      >
-                        <ChannelIcon size={16} aria-hidden="true" />
-                        <span>{channel?.value ?? "Not available"}</span>
+                {(contact.email || contact.phoneNumber) && (
+                  <div className="all-contact-channels">
+                    {contact.email && (
+                      <div className="all-contact-channel">
+                        <Mail size={16} aria-hidden="true" />
+                        <span>{contact.email}</span>
                       </div>
-                    );
-                  })}
-                </div>
+                    )}
+                    {contact.phoneNumber && (
+                      <div className="all-contact-channel">
+                        <Phone size={16} aria-hidden="true" />
+                        <span>{contact.phoneNumber}</span>
+                      </div>
+                    )}
+                  </div>
+                )}
               </button>
             );
           })}

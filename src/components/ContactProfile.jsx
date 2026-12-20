@@ -8,8 +8,12 @@ import {
   Phone,
   UserRound,
   X,
+  Expand,
 } from "lucide-react";
 
+import { fetchContacts } from "../api/contacts";
+
+import ContactPopupProfile from "./ContactPopupProfile";
 import "../CSS/privateCSS/contactProfile.css";
 
 const getItemUrl = (item) =>
@@ -46,7 +50,38 @@ const ContactProfile = ({
     ? contactSocialUrl
     : "";
 
+  const [selectedContact, setSelectedContact] = useState(null);
+  const [contacts, setContacts] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+
+    fetchContacts()
+      .then((data) => {
+        if (!Array.isArray(data)) throw new Error("Invalid contact response!");
+        if (active) setContacts(data);
+      })
+      .catch((error) => {
+        if (active) {
+          setLoadError(
+            error instanceof Error
+              ? error.message
+              : "Unable to load contact details",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const closeProfile = () => setProfileInfo(null);
+
+  const handleExpandButton = () => {};
 
   return (
     <div
@@ -66,25 +101,46 @@ const ContactProfile = ({
             <p className="contact-profile-eyebrow">CONTACT</p>
             <h2 id="contact-profile-title">Profile details</h2>
           </div>
-          <button
-            className="contact-profile-close"
-            type="button"
-            aria-label="Close profile"
-            onClick={closeProfile}
-          >
-            <X size={19} aria-hidden="true" />
-          </button>
+          <div className="flex gap-3">
+            <button
+              className="contact-profile-close"
+              type="button"
+              aria-label="Open contact profile page"
+              onClick={handleExpandButton}
+            >
+              <Expand size={19} aria-hidden="true" />
+            </button>
+            <button
+              className="contact-profile-close"
+              type="button"
+              aria-label="Close profile"
+              onClick={closeProfile}
+            >
+              <X size={19} aria-hidden="true" />
+            </button>
+          </div>
         </header>
 
         <div className="contact-profile-content">
-          <section className="contact-profile-identity" aria-label="Contact identity">
+          <section
+            className="contact-profile-identity"
+            aria-label="Contact identity"
+          >
             <div className="contact-profile-avatar">
               {contactProfileImage ? (
-                <img src={contactProfileImage} alt={`${displayName}'s profile`} />
+                <img
+                  src={contactProfileImage}
+                  alt={`${displayName}'s profile`}
+                />
               ) : (
                 <>
-                  <span aria-hidden="true">{initials || <UserRound size={36} />}</span>
-                  <span className="contact-profile-avatar-mark" aria-hidden="true">
+                  <span aria-hidden="true">
+                    {initials || <UserRound size={36} />}
+                  </span>
+                  <span
+                    className="contact-profile-avatar-mark"
+                    aria-hidden="true"
+                  >
                     <UserRound size={15} />
                   </span>
                 </>
@@ -103,7 +159,10 @@ const ContactProfile = ({
             </p>
           </section>
 
-          <section className="contact-profile-section" aria-labelledby="contact-info-title">
+          <section
+            className="contact-profile-section"
+            aria-labelledby="contact-info-title"
+          >
             <div className="contact-profile-section-heading">
               <h3 id="contact-info-title">Contact information</h3>
               <span>Personal details</span>
@@ -114,11 +173,17 @@ const ContactProfile = ({
                   <Phone size={17} aria-hidden="true" />
                 </span>
                 <div className="contact-profile-detail-copy">
-                  <span className="contact-profile-detail-label">Mobile number</span>
+                  <span className="contact-profile-detail-label">
+                    Mobile number
+                  </span>
                   {contactPhoneNumber ? (
-                    <a href={`tel:${contactPhoneNumber}`}>{contactPhoneNumber}</a>
+                    <a href={`tel:${contactPhoneNumber}`}>
+                      {contactPhoneNumber}
+                    </a>
                   ) : (
-                    <span className="contact-profile-unavailable">Not shared</span>
+                    <span className="contact-profile-unavailable">
+                      Not shared
+                    </span>
                   )}
                 </div>
               </div>
@@ -128,11 +193,15 @@ const ContactProfile = ({
                   <Mail size={17} aria-hidden="true" />
                 </span>
                 <div className="contact-profile-detail-copy">
-                  <span className="contact-profile-detail-label">Email address</span>
+                  <span className="contact-profile-detail-label">
+                    Email address
+                  </span>
                   {contactEmail ? (
                     <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
                   ) : (
-                    <span className="contact-profile-unavailable">Not provided</span>
+                    <span className="contact-profile-unavailable">
+                      Not provided
+                    </span>
                   )}
                 </div>
               </div>
@@ -142,7 +211,9 @@ const ContactProfile = ({
                   <Link2 size={17} aria-hidden="true" />
                 </span>
                 <div className="contact-profile-detail-copy">
-                  <span className="contact-profile-detail-label">Social profile</span>
+                  <span className="contact-profile-detail-label">
+                    Social profile
+                  </span>
                   {socialUrl ? (
                     <a
                       className="contact-profile-social-link"
@@ -154,14 +225,19 @@ const ContactProfile = ({
                       <ExternalLink size={13} aria-hidden="true" />
                     </a>
                   ) : (
-                    <span className="contact-profile-unavailable">No account linked</span>
+                    <span className="contact-profile-unavailable">
+                      No account linked
+                    </span>
                   )}
                 </div>
               </div>
             </div>
           </section>
 
-          <section className="contact-profile-section" aria-labelledby="contact-media-title">
+          <section
+            className="contact-profile-section"
+            aria-labelledby="contact-media-title"
+          >
             <div className="contact-profile-section-heading">
               <h3 id="contact-media-title">Media &amp; files</h3>
               <span>
@@ -222,12 +298,21 @@ const ContactProfile = ({
                 </span>
                 <div>
                   <strong>Nothing shared yet</strong>
-                  <p>Photos and files from your conversation will appear here.</p>
+                  <p>
+                    Photos and files from your conversation will appear here.
+                  </p>
                 </div>
               </div>
             )}
           </section>
         </div>
+        {/* {selectedContact && (
+          <ContactPopupProfile
+            contact={selectedContact}
+            currentUserId={currentUserId}
+            onClose={handleCloseContactProfile}
+          />
+        )} */}
       </section>
     </div>
   );
