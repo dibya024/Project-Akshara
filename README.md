@@ -6,12 +6,16 @@ Akshara is a responsive React interface for private messaging and social network
 
 - Cookie-based signup, login, session restoration, logout, profile updates, and account deletion
 - Private chat workspace with contacts and conversation history
+- Detailed contact profiles with verification, shared media, social links, and deleted-chat history
+- Editable per-contact relationship labels saved in the browser
+- Alphabetically sorted contacts and shortcuts to start a conversation
 - Socket.IO real-time messages, connection status, chat history, and message deletion events
 - Browser caching for recent chat messages
 - Social feed with cursor-based pagination
 - Social post creation, likes, subscriptions, and owner profile views
 - Personal, professional, and post-owner profile sections
 - Responsive private and social sidebars
+- Collapsible, resizable chat sidebar with keyboard-accessible controls
 - Media, files, and settings views
 - Lucide icons and custom responsive CSS
 
@@ -133,7 +137,7 @@ The chat client connects with credentials and sends these events:
 The application switches between private and social workspaces through shared UI state rather than separate top-level React routes.
 
 - Private home and direct conversations
-- Private contact list and contact profiles
+- Private contact list, detailed contact profiles, and direct chat actions
 - Private media and files
 - Private settings
 - Private account profile
@@ -165,9 +169,9 @@ src/
 │   └── SidebarLeft.jsx
 ├── components/
 │   ├── AllContacts.jsx
-│   ├── ContactPopupProfile.jsx
 │   ├── ContactProfile.jsx
 │   ├── DetailedChat.jsx
+│   ├── DetailedContactProfile.jsx
 │   ├── DetailedChatSubSection.jsx
 │   ├── PrivateHomePage.jsx
 │   ├── PrivateProfilePage.jsx
@@ -186,6 +190,10 @@ src/
 ├── utils/
 │   └── chatCache.js
 ├── CSS/
+│   ├── commonCSS/
+│   ├── privateCSS/
+│   │   └── detailedContactProfile.css
+│   └── socialCSS/
 ├── App.jsx
 ├── App.css
 ├── index.css
@@ -194,7 +202,7 @@ src/
 
 ## Development Status
 
-Authentication, contacts, conversations, social posts, profile updates, and account actions are API-backed. The media/files and settings screens are currently frontend views with representative content or local-only interactions. Real-time messaging requires a compatible Socket.IO backend.
+Authentication, contacts, conversations, social posts, profile updates, and account actions are API-backed. Contact relationship labels are stored locally in the browser; media/files and settings screens use representative content or local-only interactions. Real-time messaging requires a compatible Socket.IO backend.
 
 ## Author
 

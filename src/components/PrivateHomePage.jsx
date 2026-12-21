@@ -77,7 +77,12 @@ const PrivateHomePage = ({
       mainContent = <MediaAndFiles />;
       break;
     case privatePaths["All Contacts"]:
-      mainContent = <AllContacts currentUserId={loginUser?.id} />;
+      mainContent = (
+        <AllContacts
+          currentUserId={loginUser?.id}
+          onOpenChat={handleDetailedChatChange}
+        />
+      );
       break;
     case privatePaths.Settings:
       mainContent = <SettingsPage />;

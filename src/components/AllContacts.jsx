@@ -10,10 +10,10 @@ import {
 
 import { fetchContacts } from "../api/contacts";
 
-import ContactPopupProfile from "./ContactPopupProfile";
+import DetailedContactProfile from "./DetailedContactProfile";
 import "../CSS/privateCSS/allContacts.css";
 
-const AllContacts = ({ currentUserId }) => {
+const AllContacts = ({ currentUserId, onOpenChat }) => {
   const [contacts, setContacts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -53,6 +53,15 @@ const AllContacts = ({ currentUserId }) => {
       String(value ?? "")
         .toLowerCase()
         .includes(query),
+    ),
+  );
+  const sortedContacts = [...filteredContacts].sort((first, second) =>
+    String(first.name ?? "").localeCompare(
+      String(second.name ?? ""),
+      undefined,
+      {
+        sensitivity: "base",
+      },
     ),
   );
 
@@ -98,7 +107,7 @@ const AllContacts = ({ currentUserId }) => {
         </div>
       ) : filteredContacts.length > 0 ? (
         <div className="all-contacts-grid">
-          {filteredContacts.map((contact) => {
+          {sortedContacts.map((contact) => {
             const VerificationIcon = contact.verified ? Check : TriangleAlert;
             const verificationLabel = contact.verified
               ? "Verified account"
@@ -163,9 +172,10 @@ const AllContacts = ({ currentUserId }) => {
       )}
 
       {selectedContact && (
-        <ContactPopupProfile
+        <DetailedContactProfile
           contact={selectedContact}
           currentUserId={currentUserId}
+          onOpenChat={onOpenChat}
           onClose={handleCloseContactProfile}
         />
       )}

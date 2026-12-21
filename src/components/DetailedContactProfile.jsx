@@ -14,9 +14,10 @@ import {
   TriangleAlert,
   UserRound,
   X,
+  MessageCircle,
 } from "lucide-react";
 
-import "../CSS/privateCSS/contactPopupProfile.css";
+import "../CSS/privateCSS/detailedContactProfile.css";
 
 const getContactInitials = (name) =>
   name
@@ -29,7 +30,6 @@ const getContactInitials = (name) =>
 
 const getSavedProfile = (contact) => {
   const defaults = {
-    referenceName: contact?.referenceName ?? contact?.name ?? "",
     relationshipType: contact?.relationshipType ?? "",
     error: "",
   };
@@ -44,10 +44,6 @@ const getSavedProfile = (contact) => {
 
     const preferences = JSON.parse(saved);
     return {
-      referenceName:
-        typeof preferences.referenceName === "string"
-          ? preferences.referenceName
-          : defaults.referenceName,
       relationshipType:
         typeof preferences.relationshipType === "string"
           ? preferences.relationshipType
@@ -93,23 +89,18 @@ const navigationItems = [
   { id: "social", label: "Social media links", Icon: Link2 },
 ];
 
-const ContactPopupProfile = ({
+const DetailedContactProfile = ({
   contact,
   messages = [],
   deletedChats: providedDeletedChats = [],
   onClose,
+  onOpenChat,
   onEditContact,
 }) => {
   const closeButtonRef = useRef(null);
   const [savedProfile] = useState(() => getSavedProfile(contact));
-  const [referenceName, setReferenceName] = useState(
-    savedProfile.referenceName,
-  );
   const [relationshipType, setRelationshipType] = useState(
     savedProfile.relationshipType,
-  );
-  const [draftReferenceName, setDraftReferenceName] = useState(
-    savedProfile.referenceName,
   );
   const [draftRelationshipType, setDraftRelationshipType] = useState(
     savedProfile.relationshipType,
@@ -130,8 +121,11 @@ const ContactPopupProfile = ({
 
   if (!contact) return null;
 
-  const accountName = contact.name || "Contact";
-  const displayName = referenceName.trim() || accountName;
+  const accountName =
+    typeof contact.name === "string" && contact.name.trim()
+      ? contact.name.trim()
+      : "Contact";
+  const displayName = accountName;
   const isVerified = typeof contact.verified === "boolean";
   const verificationLabel = isVerified
     ? contact.verified
@@ -164,16 +158,10 @@ const ContactPopupProfile = ({
 
   const handleSaveContact = (event) => {
     event.preventDefault();
-    const nextReferenceName = draftReferenceName.trim();
-
-    if (!nextReferenceName) {
-      setProfileError("Enter a reference name to continue.");
-      return;
-    }
 
     const updatedContact = {
       ...contact,
-      referenceName: nextReferenceName,
+      name: accountName,
       relationshipType: draftRelationshipType,
     };
 
@@ -182,7 +170,6 @@ const ContactPopupProfile = ({
         window.localStorage.setItem(
           `akshara:contact-profile:${contact.id}`,
           JSON.stringify({
-            referenceName: nextReferenceName,
             relationshipType: draftRelationshipType,
           }),
         );
@@ -199,15 +186,12 @@ const ContactPopupProfile = ({
       return;
     }
 
-    setReferenceName(nextReferenceName);
     setRelationshipType(draftRelationshipType);
-    setDraftReferenceName(nextReferenceName);
     setActiveSection("home");
     setProfileError("");
   };
 
   const handleCancelEdit = () => {
-    setDraftReferenceName(referenceName);
     setDraftRelationshipType(relationshipType);
     setProfileError("");
     setActiveSection("home");
@@ -250,25 +234,13 @@ const ContactPopupProfile = ({
         <div>
           <p className="contact-popup-profile-kicker">PERSONALIZE</p>
           <h3>Edit contact</h3>
-          <p>Set a private reference name and relationship for this contact.</p>
+          <p>Set a private relationship for this contact.</p>
         </div>
       </div>
       <form
         className="contact-popup-profile-edit-form"
         onSubmit={handleSaveContact}
       >
-        <label>
-          <span>Reference name</span>
-          <input
-            value={draftReferenceName}
-            onChange={(event) => setDraftReferenceName(event.target.value)}
-            maxLength={80}
-            required
-          />
-          <small>
-            This changes your label for them, not their account name.
-          </small>
-        </label>
         <label>
           <span>Relationship</span>
           <select
@@ -518,6 +490,11 @@ const ContactPopupProfile = ({
 
   const activeItem = navigationItems.find((item) => item.id === activeSection);
 
+  const handleChatOpen= () => {
+    onOpenChat?.(contact);
+    onClose();
+  };
+
   return (
     <div
       className="contact-popup-profile-backdrop"
@@ -535,15 +512,23 @@ const ContactPopupProfile = ({
           <div className="contact-popup-profile-heading">
             <p>CONTACT PROFILE</p>
           </div>
-          <button
-            ref={closeButtonRef}
-            className="contact-popup-profile-close"
-            type="button"
-            aria-label="Close contact details"
-            onClick={onClose}
-          >
-            <X size={19} aria-hidden="true" />
-          </button>
+          <div className="flex gap-4">
+            <button
+              className="contact-popup-profile-btn contact-popup-profile-chat-btn"
+              onClick={handleChatOpen}
+            >
+              <MessageCircle size={20} aria-hidden="true" />
+            </button>
+            <button
+              ref={closeButtonRef}
+              className="contact-popup-profile-btn contact-popup-profile-close-btn"
+              type="button"
+              aria-label="Close contact details"
+              onClick={onClose}
+            >
+              <X size={19} aria-hidden="true" />
+            </button>
+          </div>
         </header>
 
         <div className="contact-popup-profile-layout">
@@ -572,10 +557,8 @@ const ContactPopupProfile = ({
                   type="button"
                   aria-current={activeSection === id ? "page" : undefined}
                   onClick={() => {
-                    if (id === "edit") {
-                      setDraftReferenceName(referenceName);
+                    if (id === "edit")
                       setDraftRelationshipType(relationshipType);
-                    }
                     setProfileError("");
                     setActiveSection(id);
                   }}
@@ -605,4 +588,4 @@ const ContactPopupProfile = ({
   );
 };
 
-export default ContactPopupProfile;
+export default DetailedContactProfile;

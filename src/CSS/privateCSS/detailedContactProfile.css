@@ -51,7 +51,7 @@
   letter-spacing: 0.15em;
 }
 
-.contact-popup-profile-close {
+.contact-popup-profile-btn {
   display: inline-flex;
   width: 38px;
   min-height: 38px;
@@ -66,13 +66,19 @@
   transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 
-.contact-popup-profile-close:hover {
-  border-color: rgba(251, 146, 60, 0.4);
+.contact-popup-profile-close-btn:hover {
+  border-color: rgba(251, 60, 60, 0.4);
   background: rgba(249, 115, 22, 0.12);
-  color: #fdba74;
+  color: #ef4633;
 }
 
-.contact-popup-profile-close:focus-visible,
+.contact-popup-profile-chat-btn:hover {
+  border-color: rgba(82, 251, 60, 0.4);
+  background: rgba(11, 176, 41, 0.12);
+  color: #24e70e;
+}
+
+.contact-popup-profile-btn:focus-visible,
 .contact-popup-profile-nav-item:focus-visible,
 .contact-popup-profile-save:focus-visible,
 .contact-popup-profile-secondary-button:focus-visible,
@@ -777,7 +783,7 @@
     animation: none;
   }
 
-  .contact-popup-profile-close,
+  .contact-popup-profile-btn,
   .contact-popup-profile-nav-item,
   .contact-popup-profile-save,
   .contact-popup-profile-secondary-button {

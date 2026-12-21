@@ -1,8 +1,8 @@
+import { useState, useEffect } from "react";
+
 import {
   AtSign,
   ExternalLink,
-  FileText,
-  Image,
   Link2,
   Mail,
   Phone,
@@ -13,27 +13,22 @@ import {
 
 import { fetchContacts } from "../api/contacts";
 
-import ContactPopupProfile from "./ContactPopupProfile";
+import DetailedContactProfile from "./DetailedContactProfile";
 import "../CSS/privateCSS/contactProfile.css";
 
-const getItemUrl = (item) =>
-  typeof item === "string" ? item : item?.url || item?.src || "";
-
-const getItemName = (item, fallback) =>
-  typeof item === "string"
-    ? item.split(/[\\/]/).pop() || fallback
-    : item?.name || item?.fileName || fallback;
-
 const ContactProfile = ({
+  currentUserId,
   setProfileInfo,
+  contactId,
   contactName,
   contactEmail,
   contactPhoneNumber = "",
   contactUsername = "",
   contactProfileImage = "",
   contactSocialUrl = "",
-  sharedMedia = [],
-  sharedFiles = [],
+  // sharedMedia = [],
+  // sharedFiles = [],
+  onExpandContact,
 }) => {
   const displayName = contactName?.trim() || "Contact";
   const username = (contactUsername || "").trim().replace(/^@/, "");
@@ -44,13 +39,10 @@ const ContactProfile = ({
     .map((part) => part[0])
     .join("")
     .toUpperCase();
-  const mediaItems = Array.isArray(sharedMedia) ? sharedMedia : [];
-  const fileItems = Array.isArray(sharedFiles) ? sharedFiles : [];
   const socialUrl = /^https?:\/\//i.test(contactSocialUrl)
     ? contactSocialUrl
     : "";
 
-  const [selectedContact, setSelectedContact] = useState(null);
   const [contacts, setContacts] = useState([]);
 
   useEffect(() => {
@@ -69,9 +61,6 @@ const ContactProfile = ({
               : "Unable to load contact details",
           );
         }
-      })
-      .finally(() => {
-        if (active) setLoading(false);
       });
 
     return () => {
@@ -79,9 +68,17 @@ const ContactProfile = ({
     };
   }, []);
 
-  const closeProfile = () => setProfileInfo(null);
+  const closeProfile = () => {
+    setProfileInfo(null);
+  };
 
-  const handleExpandButton = () => {};
+  const handleExpandButton = () => {
+    const fullContact = contacts.find(
+      (item) => String(item.id) === String(contactId),
+    );
+    onExpandContact(fullContact);
+    closeProfile();
+  };
 
   return (
     <div
@@ -233,86 +230,7 @@ const ContactProfile = ({
               </div>
             </div>
           </section>
-
-          <section
-            className="contact-profile-section"
-            aria-labelledby="contact-media-title"
-          >
-            <div className="contact-profile-section-heading">
-              <h3 id="contact-media-title">Media &amp; files</h3>
-              <span>
-                {mediaItems.length + fileItems.length} shared{" "}
-                {mediaItems.length + fileItems.length === 1 ? "item" : "items"}
-              </span>
-            </div>
-
-            {mediaItems.length + fileItems.length > 0 ? (
-              <div className="contact-profile-shared-items">
-                {mediaItems.map((item, index) => {
-                  const url = getItemUrl(item);
-                  const name = getItemName(item, `Image ${index + 1}`);
-
-                  return (
-                    <a
-                      className="contact-profile-media-item"
-                      href={url || undefined}
-                      key={`${url || name}-${index}`}
-                      target={url ? "_blank" : undefined}
-                      rel={url ? "noreferrer" : undefined}
-                      aria-label={url ? `Open ${name}` : name}
-                    >
-                      {url ? (
-                        <img src={url} alt="" loading="lazy" />
-                      ) : (
-                        <Image size={20} aria-hidden="true" />
-                      )}
-                      <span>{name}</span>
-                    </a>
-                  );
-                })}
-                {fileItems.map((item, index) => {
-                  const url = getItemUrl(item);
-                  const name = getItemName(item, `File ${index + 1}`);
-
-                  return (
-                    <a
-                      className="contact-profile-file-item"
-                      href={url || undefined}
-                      key={`${url || name}-${index}`}
-                      target={url ? "_blank" : undefined}
-                      rel={url ? "noreferrer" : undefined}
-                    >
-                      <span className="contact-profile-file-icon">
-                        <FileText size={18} aria-hidden="true" />
-                      </span>
-                      <span className="contact-profile-file-name">{name}</span>
-                      {url && <ExternalLink size={14} aria-hidden="true" />}
-                    </a>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="contact-profile-empty">
-                <span className="contact-profile-empty-icon">
-                  <Image size={19} aria-hidden="true" />
-                </span>
-                <div>
-                  <strong>Nothing shared yet</strong>
-                  <p>
-                    Photos and files from your conversation will appear here.
-                  </p>
-                </div>
-              </div>
-            )}
-          </section>
         </div>
-        {/* {selectedContact && (
-          <ContactPopupProfile
-            contact={selectedContact}
-            currentUserId={currentUserId}
-            onClose={handleCloseContactProfile}
-          />
-        )} */}
       </section>
     </div>
   );

@@ -15,6 +15,7 @@ import { getConversationId, readChatCache } from "../utils/chatCache";
 import { fetchContactPresence } from "../api/contacts";
 import ContactProfile from "./ContactProfile";
 import DetailedChatSubSection from "./DetailedChatSubSection";
+import DetailedContactProfile from "./DetailedContactProfile";
 
 import "../CSS/privateCSS/detailedChat.css";
 
@@ -63,6 +64,8 @@ const DetailedChat = ({
 
   const [isSelectedMode, setIsSelectedMode] = useState(false);
   const [selectedMsgIds, setSelectedMsgIds] = useState(() => new Set());
+
+  const [expandContact, setExpandContact] = useState(null);
 
   const socketRef = useRef(null);
   const chatOptionsRef = useRef(null);
@@ -332,10 +335,20 @@ const DetailedChat = ({
 
       {profileInfo && (
         <ContactProfile
+          currentUserId={currentUserId}
           profileInfo={profileInfo}
           setProfileInfo={setProfileInfo}
+          contactId={contactId}
           contactName={contactName}
           contactEmail={contactEmail}
+          onExpandContact={setExpandContact}
+        />
+      )}
+
+      {expandContact && (
+        <DetailedContactProfile
+          contact={expandContact}
+          onClose={() => setExpandContact(null)}
         />
       )}
     </section>
