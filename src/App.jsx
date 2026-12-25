@@ -6,6 +6,7 @@ import ParentHomePage from "./combinedComponents/ParentHomePage";
 import { fetchCurrentUser, logOutAccount, deleteMyAccount } from "./api/auth";
 
 import "./App.css";
+import LogoutPage from "./combinedComponents/LogoutPage";
 
 function App() {
   const [detailedChat, setDetailedChat] = useState(null);
@@ -126,22 +127,26 @@ function App() {
 
   return (
     <>
-      <ParentHomePage
-        detailedChat={detailedChat}
-        setDetailedChat={setDetailedChat}
-        myProfile={myProfile}
-        setMyProfile={setMyProfile}
-        leftBarItems={leftBarItems}
-        setLeftBarItems={setLeftBarItems}
-        mediaMode={mediaMode}
-        setMediaMode={setMediaMode}
-        isLoggedin={isLoggedin}
-        onLogin={handleLogin}
-        onLogout={handleLogout}
-        onDeleteAccount={handleDeleteAccount}
-        loginUser={authUser}
-        authError={authError}
-      />
+      {isLoggedin ? (
+        <ParentHomePage
+          detailedChat={detailedChat}
+          setDetailedChat={setDetailedChat}
+          myProfile={myProfile}
+          setMyProfile={setMyProfile}
+          leftBarItems={leftBarItems}
+          setLeftBarItems={setLeftBarItems}
+          mediaMode={mediaMode}
+          setMediaMode={setMediaMode}
+          isLoggedin={isLoggedin}
+          onLogin={handleLogin}
+          onLogout={handleLogout}
+          onDeleteAccount={handleDeleteAccount}
+          loginUser={authUser}
+          authError={authError}
+        />
+      ) : (
+        <LogoutPage setMediaMode={setMediaMode} onLogin={handleLogin} />
+      )}
     </>
   );
 }
