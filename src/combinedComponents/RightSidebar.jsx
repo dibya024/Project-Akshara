@@ -34,6 +34,18 @@ const RightSidebar = ({
     );
   };
 
+  const renderToggle = () => (
+    <button
+      className="right-sidebar-toggle"
+      type="button"
+      onClick={() => setIsOpen((open) => !open)}
+      aria-expanded={isOpen}
+      aria-label={isOpen ? "Hide right sidebar" : "Show right sidebar"}
+    >
+      {isOpen ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
+    </button>
+  );
+
   const renderBrand = () => (
     <div className="right-sidebar-brand">
       <span className="right-sidebar-brand-mark" aria-hidden="true">
@@ -43,6 +55,7 @@ const RightSidebar = ({
         <h1>Vartaa</h1>
         <span>MESSAGES &amp; PEOPLE</span>
       </div>
+      {renderToggle()}
     </div>
   );
 
@@ -75,15 +88,7 @@ const RightSidebar = ({
       className={`right-bar-heading${isOpen ? "" : " is-collapsed"}`}
       aria-label="Right sidebar"
     >
-      <button
-        className="right-sidebar-toggle"
-        type="button"
-        onClick={() => setIsOpen((open) => !open)}
-        aria-expanded={isOpen}
-        aria-label={isOpen ? "Hide right sidebar" : "Show right sidebar"}
-      >
-        {isOpen ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
-      </button>
+      {!isOpen && renderToggle()}
 
       {isOpen &&
         (!isLoggedin ? (

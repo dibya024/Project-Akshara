@@ -9,13 +9,14 @@ import MediaAndFiles from "../combinedComponents/MediaAndFiles";
 import SettingsPage from "../combinedComponents/Settings";
 import AllContacts from "./AllContacts";
 import WideChatView from "./WideChatView";
+import PrivateChatStatistics from "./PrivateChatStatistics";
 
 import "../CSS/commonCSS/homePage.css";
 
 const privatePaths = {
   Home: "/",
   "All Contacts": "/private/all-contacts",
-  Chats: "/private/chats",
+  "Chats Statistics": "/private/chats-statistics",
   "Media & Files": "/private/media-and-files",
   Settings: "/private/settings",
 };
@@ -73,9 +74,11 @@ const PrivateHomePage = ({
         />
       );
       break;
+
     case privatePaths["Media & Files"]:
       mainContent = <MediaAndFiles />;
       break;
+
     case privatePaths["All Contacts"]:
       mainContent = (
         <AllContacts
@@ -84,8 +87,13 @@ const PrivateHomePage = ({
         />
       );
       break;
+
     case privatePaths.Settings:
       mainContent = <SettingsPage />;
+      break;
+
+    case privatePaths["Chats Statistics"]:
+      mainContent = <PrivateChatStatistics />;
       break;
 
     default:

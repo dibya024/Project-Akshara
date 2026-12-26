@@ -32,6 +32,8 @@ const DetailedChatSubSection = ({
   const conversationId = getConversationId(currentUserId, contactId);
   const messageRef = useRef(messages);
 
+  const openMenuMessage = messages.find((item) => item._id === openMessageMenu);
+
   useEffect(() => {
     const socket = io("http://localhost:5000", { withCredentials: true });
 
@@ -54,6 +56,23 @@ const DetailedChatSubSection = ({
       messageRef.current = updatedMessages;
       setMessages(updatedMessages);
       saveCachedMessages(updatedMessages);
+    });
+
+    socket.on("messageConsiderUpdated", ({ messageId, considered }) => {
+      const updatedMessages = messageRef.current.map((item) => {
+        if (item._id !== messageId) return item;
+
+        const ids = new Set((item.considerBy ?? []).map(String));
+        if (considered) ids.add(String(currentUserId));
+        else ids.delete(String(currentUserId));
+
+        return { ...item, considerBy: [...ids] };
+      });
+
+      messageRef.current = updatedMessages;
+      setMessages(updatedMessages);
+      saveCachedMessages(updatedMessages);
+      setopenMessageMenuId(null);
     });
 
     socket.on("messageDeleted", ({ messageId }) => {
@@ -150,6 +169,25 @@ const DetailedChatSubSection = ({
 
   const handleEditChatMessage = () => {};
 
+  const isConsidered =
+    openMenuMessage?.considerBy?.some(
+      (id) => String(id) === String(currentUserId),
+    ) ?? false;
+
+  const handleMarkConsiderMessage = () => {
+    if (!openMenuMessage) return;
+
+    if (!socketRef.current?.connected) {
+      setError("Connection failed!");
+      return;
+    }
+    setError("");
+    socketRef.current.emit("setMessageConsidered", {
+      messageId: openMenuMessage._id,
+      considered: !isConsidered,
+    });
+  };
+
   const handleDeleteChatMessage = (item) => {
     setopenMessageMenuId(null);
 
@@ -179,9 +217,6 @@ const DetailedChatSubSection = ({
   const canDeleteForEveryone =
     selectedMessages.length > 0 &&
     selectedMessages.every((item) => item.senderId === currentUserId);
-  const openMenuMessage = messages.find(
-    (item) => item._id === openMessageMenu,
-  );
 
   return (
     <div className="detailed-chat-subsection">
@@ -272,6 +307,13 @@ const DetailedChatSubSection = ({
               onClick={handleSelectChatMessage}
             >
               Select
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={handleMarkConsiderMessage}
+            >
+              {!isConsidered ? "Mark for Review" : "Unmark from Review"}
             </button>
             <button
               type="button"

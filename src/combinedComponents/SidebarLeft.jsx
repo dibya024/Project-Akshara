@@ -20,7 +20,7 @@ import "../CSS/commonCSS/sidebarLeft.css";
 const navItems = [
   { icon: Home, label: "Home", path: "/" },
   { icon: Users, label: "All Contacts", path: "/private/all-contacts" },
-  { icon: MessageCircle, label: "Chats", path: "/private/chats" },
+  { icon: MessageCircle, label: "Chats Statistics", path: "/private/chats-statistics" },
   { icon: File, label: "Media & Files", path: "/private/media-and-files" },
   { icon: Settings, label: "Settings", path: "/private/settings" },
 ];

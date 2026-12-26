@@ -185,6 +185,7 @@ src/
 │   ├── auth.js
 │   ├── contacts.js
 │   ├── conversations.js
+│   ├── PrivateMessages.js
 │   └── SocialPosts.js
 ├── combinedComponents/
 │   ├── LogoutPage.jsx

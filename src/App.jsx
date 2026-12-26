@@ -78,6 +78,9 @@ function App() {
   }
 
   const handleLogout = async () => {
+    const confirmed = window.confirm("Logout of this account?");
+    if (!confirmed) return false;
+
     setAuthError("");
 
     try {
