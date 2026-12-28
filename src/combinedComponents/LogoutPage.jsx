@@ -13,10 +13,11 @@ import SignUpPage from "../Authentication/SignUpPage";
 import "../CSS/commonCSS/logoutPage.css";
 
 const LogoutPage = ({
+  mediaMode,
   setMediaMode,
+  setShowLogoutPage,
   onLogin,
   onSignUp,
-  onSelectMode,
   onHelp,
   onContact,
 }) => {
@@ -43,11 +44,22 @@ const LogoutPage = ({
     event.currentTarget.classList.remove("logout-page--cursor-active");
   };
 
+  const handleCreateNewAccount = () => {
+    setOpenLogInPage(false);
+    setLoginMessage("");
+    setOpenSignUpPage(true);
+  };
+
   const handleLoginToAccount = () => {
     setLoginMessage("");
     setOpenSignUpPage(false);
     setMediaMode(true);
     setOpenLogInPage(true);
+  };
+
+  const handleSocialBtnClicked = () => {
+    setMediaMode(false);
+    setShowLogoutPage(false);
   };
 
   return (
@@ -88,7 +100,7 @@ const LogoutPage = ({
           <button
             className="logout-nav-signup"
             type="button"
-            onClick={onSignUp}
+            onClick={handleCreateNewAccount}
           >
             Sign up <ArrowRight size={14} />
           </button>
@@ -118,7 +130,7 @@ const LogoutPage = ({
           <button
             className="logout-mode logout-mode-social"
             type="button"
-            onClick={() => onSelectMode?.("social")}
+            onClick={handleSocialBtnClicked}
           >
             <span className="logout-mode-icon">
               <UsersRound size={20} strokeWidth={1.8} aria-hidden="true" />
@@ -133,7 +145,7 @@ const LogoutPage = ({
           <button
             className="logout-mode logout-mode-private"
             type="button"
-            onClick={() => onSelectMode?.("private")}
+            onClick={handleLoginToAccount}
           >
             <span className="logout-mode-icon">
               <LockKeyhole size={19} strokeWidth={1.8} aria-hidden="true" />
@@ -159,6 +171,13 @@ const LogoutPage = ({
           setLoginMessage={setLoginMessage}
           setOpenSignUpPage={setOpenSignUpPage}
           onLogin={onLogin}
+        />
+      )}
+
+      {openSignUpPage && (
+        <SignUpPage
+          setOpenLogInPage={setOpenLogInPage}
+          setOpenSignUpPage={setOpenSignUpPage}
         />
       )}
     </main>

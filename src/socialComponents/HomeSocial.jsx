@@ -10,7 +10,13 @@ import "../CSS/socialCSS/homeSocial.css";
 
 import { Home, Plus } from "lucide-react";
 
-const HomeSocial = ({ loginUser, mediaMode, setMediaMode }) => {
+const HomeSocial = ({
+  loginUser,
+  mediaMode,
+  setMediaMode,
+  isLoggedin,
+  setShowLogoutPage,
+}) => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -30,6 +36,7 @@ const HomeSocial = ({ loginUser, mediaMode, setMediaMode }) => {
     if (!mediaMode) {
       setMediaMode(true);
     }
+    setShowLogoutPage(true);
   };
 
   const loadMore = useCallback(async () => {
@@ -109,7 +116,11 @@ const HomeSocial = ({ loginUser, mediaMode, setMediaMode }) => {
   };
 
   const handleAddMyPost = () => {
-    navigate("/manage-your-posts");
+    if (isLoggedin) {
+      navigate("/manage-your-posts");
+    } else {
+      window.alert("Please log in to create a post.");
+    }
   };
 
   return (
@@ -118,7 +129,13 @@ const HomeSocial = ({ loginUser, mediaMode, setMediaMode }) => {
         {loading && <p role="status">Loading posts...</p>}
         {!loading && !error && posts.length === 0 && <p>No posts yet.</p>}
 
-        <SocialPostFrame loginUser={loginUser} posts={posts} setPosts={setPosts} loading={loading} />
+        <SocialPostFrame
+          isLoggedin={isLoggedin}
+          loginUser={loginUser}
+          posts={posts}
+          setPosts={setPosts}
+          loading={loading}
+        />
 
         <div ref={sentinelRef} aria-hidden="true" />
         {loadingMore && <p role="status">Loading more posts...</p>}

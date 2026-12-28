@@ -15,12 +15,77 @@
   font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+.left-sidebar-toggle {
+  box-sizing: border-box;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  align-self: flex-end;
+  place-items: center;
+  margin-bottom: 8px;
+  padding: 0;
+  border: 1px solid #3f3f46;
+  border-radius: 9px;
+  background: #18181b;
+  color: #d4d4d8;
+  cursor: pointer;
+}
+
+.left-sidebar-toggle:hover {
+  background: #27272a;
+  color: #fff;
+}
+
+.left-sidebar-toggle:focus-visible {
+  outline: 2px solid #fb923c;
+  outline-offset: 2px;
+}
+
+.left-bar-heading.is-collapsed {
+  align-items: center;
+  padding: 14px 4px 12px;
+}
+
+.left-bar-heading.is-collapsed .left-sidebar-toggle {
+  align-self: center;
+  margin-bottom: 0;
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+  border: 0;
+  background: transparent;
+}
+
+.left-bar-heading.is-collapsed .left-sidebar-toggle:hover {
+  background: transparent;
+}
+
+.left-bar-heading.is-collapsed .left-sidebar-toggle .sidebar-brand-mark {
+  box-sizing: border-box;
+}
+
+.left-bar-heading.is-collapsed .sidebar-brand--collapsed {
+  justify-content: center;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.left-bar-heading.is-collapsed .sidebar-brand .left-sidebar-toggle {
+  margin: 0;
+}
+
 .sidebar-brand {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 65px;
   padding: 4px 8px 14px;
+}
+
+.sidebar-brand .left-sidebar-toggle {
+  align-self: center;
+  margin: 0 0 0 auto;
 }
 
 .sidebar-brand-mark {
@@ -147,6 +212,31 @@
   flex-direction: column;
   gap: 4px;
   margin-top: 4px;
+}
+
+.sidebar-navigation--collapsed {
+  align-items: center;
+}
+
+.sidebar-navigation--collapsed .nav-items {
+  width: 40px;
+  justify-content: center;
+  gap: 0;
+  padding: 6px 4px;
+}
+
+.sidebar-navigation--collapsed .nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.sidebar-navigation--collapsed .nav-items.active-private::before,
+.sidebar-navigation--collapsed .nav-items.active-social::before {
+  display: none;
 }
 
 .nav-items {

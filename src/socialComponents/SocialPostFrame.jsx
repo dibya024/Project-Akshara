@@ -12,7 +12,13 @@ import { useNavigate } from "react-router-dom";
 
 import "../CSS/socialCSS/socialPostFrame.css";
 
-const SocialPostFrame = ({ loginUser, posts, setPosts, loading }) => {
+const SocialPostFrame = ({
+  isLoggedin,
+  loginUser,
+  posts,
+  setPosts,
+  loading,
+}) => {
   const [actionErrors, setActionErrors] = useState({});
 
   const navigate = useNavigate();
@@ -67,7 +73,11 @@ const SocialPostFrame = ({ loginUser, posts, setPosts, loading }) => {
     }
   };
 
-  const handleLikeButton = (post) =>
+  const handleLikeButton = (post) => {
+    if (!isLoggedin) {
+      window.alert("Login to continue!");
+      return;
+    }
     handlePostRelation(post, {
       action: "like",
       stateKey: "isLiked",
@@ -77,8 +87,13 @@ const SocialPostFrame = ({ loginUser, posts, setPosts, loading }) => {
       add: likeSocialPost,
       remove: unlikeSocialPost,
     });
+  };
 
   const handleSubscribeButton = async (post) => {
+    if (!isLoggedin) {
+      window.alert("Login to continue!");
+      return;
+    }
     const ownerIdVal = post.postOwnerId?._id ?? post.postOwnerId;
 
     if (!ownerIdVal) {
@@ -142,18 +157,34 @@ const SocialPostFrame = ({ loginUser, posts, setPosts, loading }) => {
   };
 
   const handlePostOwnerPage = (userId, ownerName) => {
+    if (!isLoggedin) {
+      window.alert("Login to continue!");
+      return;
+    }
     navigate(`/social/post-owner-page/${userId}`, { state: { ownerName } });
   };
 
   const handleProfessionalStatusPage = (userId) => {
+    if (!isLoggedin) {
+      window.alert("Login to continue!");
+      return;
+    }
     navigate(`/social/owner-professional-page/${userId}`);
   };
 
   const handlePersonalStatusPage = (userId) => {
+    if (!isLoggedin) {
+      window.alert("Login to continue!");
+      return;
+    }
     navigate(`/social/owner-personal-page/${userId}`);
   };
 
   const handleSubscriptionBtn = () => {
+    if (!isLoggedin) {
+      window.alert("Login to continue!");
+      return;
+    }
     navigate("/manage-your-social-account");
   };
 

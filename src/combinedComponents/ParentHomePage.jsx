@@ -18,6 +18,7 @@ const ParentHomePage = ({
   onDeleteAccount,
   loginUser,
   authError,
+  setShowLogoutPage,
 }) => {
   return (
     <>
@@ -38,6 +39,7 @@ const ParentHomePage = ({
             onDeleteAccount={onDeleteAccount}
             loginUser={loginUser}
             authError={authError}
+            setShowLogoutPage={setShowLogoutPage}
           />
         </>
       ) : (
@@ -54,6 +56,7 @@ const ParentHomePage = ({
             isLoggedin={isLoggedin}
             onLogin={onLogin}
             loginUser={loginUser}
+            setShowLogoutPage={setShowLogoutPage}
           />
         </>
       )}

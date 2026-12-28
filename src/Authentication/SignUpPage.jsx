@@ -37,6 +37,8 @@ const SignUpPage = ({ setOpenSignUpPage, setOpenLogInPage }) => {
       );
     } finally {
       setIsSubmitting(false);
+      setOpenSignUpPage(false);
+      setOpenLogInPage(true);
     }
   };
 

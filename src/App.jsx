@@ -15,6 +15,8 @@ function App() {
   const [mediaMode, setMediaMode] = useState(true); //private == true
   const [authUser, setAuthUser] = useState(null);
 
+  const [showLogoutPage, setShowLogoutPage] = useState(true);
+
   const navigate = useNavigate();
   const hasCheckedReload = useRef(false);
 
@@ -130,7 +132,15 @@ function App() {
 
   return (
     <>
-      {isLoggedin ? (
+      {!isLoggedin && showLogoutPage && (
+        <LogoutPage
+          mediaMode={mediaMode}
+          setMediaMode={setMediaMode}
+          setShowLogoutPage={setShowLogoutPage}
+          onLogin={handleLogin}
+        />
+      )}
+      {(isLoggedin || !mediaMode) && (
         <ParentHomePage
           detailedChat={detailedChat}
           setDetailedChat={setDetailedChat}
@@ -146,9 +156,8 @@ function App() {
           onDeleteAccount={handleDeleteAccount}
           loginUser={authUser}
           authError={authError}
+          setShowLogoutPage={setShowLogoutPage}
         />
-      ) : (
-        <LogoutPage setMediaMode={setMediaMode} onLogin={handleLogin} />
       )}
     </>
   );

@@ -36,6 +36,7 @@ const PrivateHomePage = ({
   onDeleteAccount,
   loginUser,
   authError,
+  setShowLogoutPage,
 }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -120,6 +121,7 @@ const PrivateHomePage = ({
         isLoggedin={isLoggedin}
         setDetailedChat={setDetailedChat}
         onLogin={onLogin}
+        setShowLogoutPage={setShowLogoutPage}
       />
       <main className="flex-1 min-w-0 p-15 overflow-y-auto hide-scrollbar">
         {authError && <p role="alert">{authError}</p>}
@@ -142,14 +144,16 @@ const PrivateHomePage = ({
 
         {!detailedChat && !myProfile && isLoggedin && mainContent}
       </main>
-      <RightSidebar
-        loginUser={loginUser}
-        detailedChat={detailedChat}
-        setDetailedChat={handleDetailedChatChange}
-        mediaMode={mediaMode}
-        setMediaMode={setMediaMode}
-        isLoggedin={isLoggedin}
-      />
+      {isLoggedin && (
+        <RightSidebar
+          loginUser={loginUser}
+          detailedChat={detailedChat}
+          setDetailedChat={handleDetailedChatChange}
+          mediaMode={mediaMode}
+          setMediaMode={setMediaMode}
+          isLoggedin={isLoggedin}
+        />
+      )}
     </div>
   );
 };

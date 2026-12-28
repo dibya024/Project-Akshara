@@ -35,6 +35,7 @@ const SocialHomePage = ({
   isLoggedin,
   onLogin,
   loginUser,
+  setShowLogoutPage,
 }) => {
   const [myPosts, setMyPosts] = useState([]);
   const [isPublishing, setIsPublishing] = useState(false);
@@ -160,6 +161,8 @@ const SocialHomePage = ({
             loginUser={loginUser}
             mediaMode={mediaMode}
             setMediaMode={setMediaMode}
+            isLoggedin={isLoggedin}
+            setShowLogoutPage={setShowLogoutPage}
           />
         );
     }
@@ -178,18 +181,21 @@ const SocialHomePage = ({
         setDetailedChat={setDetailedChat}
         isLoggedin={isLoggedin}
         onLogin={onLogin}
+        setShowLogoutPage={setShowLogoutPage}
       />
       <main className="flex-1 min-w-0 p-8 overflow-y-auto hide-scrollbar">
         {mainContent}
       </main>
-      <RightSidebar
-        loginUser={loginUser}
-        detailedChat={detailedChat}
-        setDetailedChat={handleDetailedChatChange}
-        mediaMode={mediaMode}
-        setMediaMode={setMediaMode}
-        isLoggedin={isLoggedin}
-      />
+      {isLoggedin && (
+        <RightSidebar
+          loginUser={loginUser}
+          detailedChat={detailedChat}
+          setDetailedChat={handleDetailedChatChange}
+          mediaMode={mediaMode}
+          setMediaMode={setMediaMode}
+          isLoggedin={isLoggedin}
+        />
+      )}
     </div>
   );
 };
