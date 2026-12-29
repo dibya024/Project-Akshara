@@ -216,7 +216,7 @@
   text-align: center;
 }
 
-.recent-chats-empty > span {
+.recent-chats-empty>span {
   display: grid;
   width: 40px;
   height: 40px;
@@ -238,7 +238,7 @@
   line-height: 1.5;
 }
 
-.recent-chats > [role="alert"] {
+.recent-chats>[role="alert"] {
   margin: 8px 6px;
   color: #fca5a5;
   font-size: 12px;
@@ -246,11 +246,30 @@
 }
 
 .recent-chat-name {
+  min-width: 0;
+  flex: 1;
   overflow: hidden;
   font-size: 0.95rem;
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.recent-chat-unread-badge {
+  display: inline-flex;
+  min-width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #47f916;
+  color: black;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .profile-popup-backdrop {
@@ -293,7 +312,7 @@
   cursor: pointer;
 }
 
-.profile-popup-title:hover{
+.profile-popup-title:hover {
   color: #fb923c;
   font-weight: 700;
 }
@@ -317,6 +336,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .recent-chat,
   .recent-chat-avatar,
   .recent-chats-add-controls input,

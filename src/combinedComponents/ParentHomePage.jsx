@@ -17,6 +17,9 @@ const ParentHomePage = ({
   onLogout,
   onDeleteAccount,
   loginUser,
+  sessionSeconds,
+  showSessionPopup,
+  onToggleSessionPopup,
   authError,
   setShowLogoutPage,
 }) => {
@@ -38,6 +41,9 @@ const ParentHomePage = ({
             onLogout={onLogout}
             onDeleteAccount={onDeleteAccount}
             loginUser={loginUser}
+            sessionSeconds={sessionSeconds}
+            showSessionPopup={showSessionPopup}
+            onToggleSessionPopup={onToggleSessionPopup}
             authError={authError}
             setShowLogoutPage={setShowLogoutPage}
           />

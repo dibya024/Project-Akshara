@@ -1,9 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { io } from "socket.io-client";
+import { Clock } from "lucide-react";
 
 import ParentHomePage from "./combinedComponents/ParentHomePage";
 import { fetchCurrentUser, logOutAccount, deleteMyAccount } from "./api/auth";
+import { sessionClock } from "./utils/sessionClock";
 
 import "./App.css";
 import LogoutPage from "./combinedComponents/LogoutPage";
@@ -14,6 +16,7 @@ function App() {
   const [myProfile, setMyProfile] = useState(false);
   const [mediaMode, setMediaMode] = useState(true); //private == true
   const [authUser, setAuthUser] = useState(null);
+  const [showSessionPopup, setShowSessionPopup] = useState(false);
 
   const [showLogoutPage, setShowLogoutPage] = useState(true);
 
@@ -21,6 +24,8 @@ function App() {
   const hasCheckedReload = useRef(false);
 
   const isLoggedin = Boolean(authUser);
+
+  const sessionSeconds = sessionClock(authUser?.id);
 
   useEffect(() => {
     if (hasCheckedReload.current) return;
@@ -88,6 +93,7 @@ function App() {
     try {
       await logOutAccount();
       setAuthUser(null);
+      setShowSessionPopup(false);
       setMyProfile(false);
       setDetailedChat(null);
       setLeftBarItems(null);
@@ -115,6 +121,7 @@ function App() {
     try {
       await deleteMyAccount();
       setAuthUser(null);
+      setShowSessionPopup(false);
       setMyProfile(false);
       setDetailedChat(null);
       setLeftBarItems("Home");
@@ -132,6 +139,21 @@ function App() {
 
   return (
     <>
+      {isLoggedin && showSessionPopup && (
+        <div className="app-session-popup" aria-label="Live session timer">
+          <Clock size={18} aria-hidden="true" />
+          <span>Live session</span>
+          <strong>
+            {sessionSeconds >= 3600
+              ? `${Math.floor(sessionSeconds / 3600)}h ${Math.floor(
+                  (sessionSeconds % 3600) / 60,
+                )}m`
+              : `${Math.floor(sessionSeconds / 60)}m ${String(
+                  sessionSeconds % 60,
+                ).padStart(2, "0")}s`}
+          </strong>
+        </div>
+      )}
       {!isLoggedin && showLogoutPage && (
         <LogoutPage
           mediaMode={mediaMode}
@@ -155,6 +177,11 @@ function App() {
           onLogout={handleLogout}
           onDeleteAccount={handleDeleteAccount}
           loginUser={authUser}
+          sessionSeconds={sessionSeconds}
+          showSessionPopup={showSessionPopup}
+          onToggleSessionPopup={() =>
+            setShowSessionPopup((shown) => !shown)
+          }
           authError={authError}
           setShowLogoutPage={setShowLogoutPage}
         />

@@ -10,3 +10,16 @@ export async function fetchConversations(currentUser) {
     }
     return response.json();
 }
+
+export async function fetchUnreadCounts() {
+    const response = await fetch(
+        `${API_BASE_URL}/api/conversations/unread-counts`,
+        { credentials: "include", }
+    );
+    const result= await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error || `Could not load unread counts : (${response.status}).`);
+    }
+    return result;
+}

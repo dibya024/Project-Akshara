@@ -1,40 +1,43 @@
 # Akshara
 
-Akshara is a responsive React application for private messaging and social networking. It combines cookie-based authentication, direct conversations, contact management, and a paginated social feed in a single Vite interface.
+Akshara is a responsive React 19 social and private-messaging application built with Vite. It provides authentication, direct conversations, contact management, a paginated social feed, profiles, and live session tracking in one interface.
+
+> This repository contains the frontend and API client modules. A compatible backend must be running separately.
 
 ## Features
 
 ### Authentication
 
-- Create an account and sign in
-- Restore a session with an authentication cookie
+- Create an account and log in
+- Restore cookie-based sessions
 - Update profile fields
-- Log out and permanently delete an account
+- Log out or permanently delete an account
 
 ### Private messaging
 
-- View and search recent conversations
+- Search and browse recent conversations
 - Add contacts by email
 - View contact presence
-- Join chat rooms with Socket.IO
-- Receive chat history and real-time messages
+- Join chat rooms over Socket.IO
+- Load chat history and receive real-time messages
 - Delete messages for everyone or hide them for the current user
 - Cache recent messages in browser storage
 
 ### Social
 
-- Create and view posts
-- Load additional posts with cursor-based pagination
+- Create and browse posts
+- Load posts with cursor-based pagination
 - Like or unlike posts
-- Subscribe to or unsubscribe from account owners
-- Browse personal, professional, and post-owner profiles
+- Subscribe to or unsubscribe from post owners
+- Explore personal, professional, and post-owner profiles
 
 ### Interface
 
 - Separate private and social workspaces
-- Responsive sidebars and chat layout
+- Responsive sidebars and chat layouts
 - Resizable chat sidebar
-- Media and files, settings, profile, and logout views
+- Live session timer
+- Media, files, settings, profile, and logout views
 - Lucide icons and custom responsive CSS
 
 ## Tech Stack
@@ -43,19 +46,17 @@ Akshara is a responsive React application for private messaging and social netwo
 | --- | --- |
 | UI | React 19 |
 | Routing | React Router DOM 7 |
-| Build tooling | Vite 8 |
+| Build | Vite 8 |
 | Styling | Tailwind CSS 4, Bootstrap 5, and custom CSS |
 | Real-time messaging | Socket.IO Client 4 |
-| HTTP requests | Browser Fetch API |
+| HTTP | Browser Fetch API |
 | Icons | Lucide React |
-
-This repository contains the frontend and its API client modules. It does not include the backend server or database implementation.
 
 ## Prerequisites
 
 - Node.js 20.19+ or 22.12+
 - npm
-- A compatible backend running on `http://localhost:5000`
+- A compatible backend at `http://localhost:5000`
 
 ## Getting Started
 
@@ -72,17 +73,27 @@ cd Project-Akshara
 npm install
 ```
 
-### 3. Start the frontend
+### 3. Start the backend
+
+Run the compatible Akshara backend on `http://localhost:5000` before using authenticated features.
+
+The backend must:
+
+- Allow credentials in CORS configuration
+- Allow the frontend origin, normally `http://localhost:5173`
+- Set, validate, and clear authentication cookies
+- Provide the HTTP API documented below
+- Provide the Socket.IO chat events documented below
+
+### 4. Start the frontend
 
 ```bash
 npm run dev
 ```
 
-Vite serves the application at `http://localhost:5173` by default.
+Open `http://localhost:5173`.
 
-Start the compatible backend before using authentication, contacts, conversations, or social features.
-
-### 4. Create a production build
+### 5. Create a production build
 
 ```bash
 npm run build
@@ -94,37 +105,34 @@ npm run preview
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the Vite development server |
-| `npm run build` | Create a production build |
+| `npm run build` | Create a production build in `dist/` |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint across the project |
 
 ## Backend Connection
 
-The frontend currently uses `http://localhost:5000` as a hardcoded HTTP API and Socket.IO address. The address is repeated in:
+The frontend currently uses `http://localhost:5000` as a hardcoded HTTP and Socket.IO address. It appears in:
 
 - `src/App.jsx`
+- `src/api/AppUsage.js`
 - `src/api/auth.js`
 - `src/api/contacts.js`
 - `src/api/conversations.js`
+- `src/api/PrivateMessages.js`
 - `src/api/SocialPosts.js`
 - `src/components/DetailedChatSubSection.jsx`
 
-To use a different backend, replace these values consistently or add a shared environment-based API configuration.
+To use another backend URL, replace these values consistently or add a shared environment-based API configuration.
 
-The backend must:
-
-- Accept credentials in CORS configuration
-- Allow the frontend origin, such as `http://localhost:5173`
-- Set and validate authentication cookies
-- Support HTTP API requests and Socket.IO connections
+API requests that require authentication use `credentials: "include"` so the session cookie is included.
 
 ## Expected HTTP API
 
 | Method | Route | Purpose |
 | --- | --- | --- |
 | `POST` | `/api/auth/signup` | Create an account |
-| `POST` | `/api/auth/login` | Authenticate and set the session cookie |
-| `GET` | `/api/auth/me` | Restore the current authenticated user |
+| `POST` | `/api/auth/login` | Authenticate and set a session cookie |
+| `GET` | `/api/auth/me` | Restore the current user |
 | `POST` | `/api/auth/logout` | End the session |
 | `PATCH` | `/api/auth/profileUpdates` | Update a profile field |
 | `DELETE` | `/api/auth/account` | Delete the authenticated account |
@@ -132,15 +140,17 @@ The backend must:
 | `POST` | `/api/contacts` | Add a contact by email |
 | `GET` | `/api/contacts/:contactId/presence` | Get contact presence |
 | `GET` | `/api/conversations?user=:name` | Load conversations |
-| `GET` | `/api/SocialPosts` | Load the first page of posts |
-| `GET` | `/api/SocialPosts?limit=4&cursorCreatedAt=...&cursorId=...` | Load the next page |
+| `GET` | `/api/conversations/unread-counts` | Load unread conversation counts |
+| `GET` | `/api/PrivateMessages/under-review` | Load private-message statistics |
+| `GET` | `/api/PrivateMessages/most-frequent-contact` | Load the most frequent contact |
+| `POST` | `/api/AppUsage/saveSeconds` | Save active-session usage in seconds |
+| `GET` | `/api/SocialPosts` | Load the first post page |
+| `GET` | `/api/SocialPosts?limit=4&cursorCreatedAt=...&cursorId=...` | Load the next post page |
 | `POST` | `/api/SocialPosts` | Create a post |
 | `POST` | `/api/SocialPosts/:postId/like` | Like a post |
 | `DELETE` | `/api/SocialPosts/:postId/like` | Unlike a post |
 | `POST` | `/api/SocialPosts/:postId/subscribe` | Subscribe to an owner |
 | `DELETE` | `/api/SocialPosts/:postId/subscribe` | Unsubscribe from an owner |
-
-API requests that require authentication use `credentials: "include"` so the session cookie is sent with the request.
 
 ## Socket.IO Contract
 
@@ -151,12 +161,14 @@ The chat client connects with credentials and joins a conversation using `contac
 | `joinChat` | Client to server | Join a conversation |
 | `chatHistory` | Server to client | Send existing messages |
 | `newMessage` | Server to client | Deliver a new message |
-| `messageDeleted` | Server to client | Remove a deleted message |
-| `messagesDeleted` | Server to client | Remove multiple messages |
-| `messagesHiddenForMe` | Server to client | Remove messages hidden for the current user |
+| `messageConsiderUpdated` | Server to client | Update a message consideration state |
+| `messageDeleted` | Server to client | Remove one deleted message |
+| `messagesDeleted` | Server to client | Remove multiple deleted messages |
+| `messagesHiddenForMe` | Server to client | Remove messages hidden by the current user |
+| `deleteSelectedMessages` | Client to server | Delete selected messages |
 | `chatError` | Server to client | Report a chat error |
 
-The client also emits `deleteSelectedMessages` with `{ messageIds, mode }`. The delete mode is `forEveryone` or `forMe`.
+`deleteSelectedMessages` sends `{ messageIds, mode }`. Its delete mode is `forEveryone` or `forMe`.
 
 ## Application Areas
 
@@ -169,42 +181,19 @@ The client also emits `deleteSelectedMessages` with `{ messageIds, mode }`. The 
 - Social account and post management
 - Personal, professional, and post-owner profiles
 
-The application switches workspaces in React state rather than exposing separate top-level routes for every screen.
-
-On a reload outside `/`, the app redirects to `/` before restoring the active session.
+The application switches workspaces in React state rather than maintaining a route for every screen.
 
 ## Project Structure
 
 ```text
 src/
 ├── Authentication/
-│   ├── LoginPage.jsx
-│   ├── SignUpPage.jsx
-│   └── authentication.css
 ├── api/
-│   ├── auth.js
-│   ├── contacts.js
-│   ├── conversations.js
-│   ├── PrivateMessages.js
-│   └── SocialPosts.js
+├── assets/
 ├── combinedComponents/
-│   ├── LogoutPage.jsx
-│   ├── MediaAndFiles.jsx
-│   ├── ParentHomePage.jsx
-│   ├── RightSidebar.jsx
-│   ├── Settings.jsx
-│   └── SidebarLeft.jsx
 ├── components/
-│   ├── AllContacts.jsx
-│   ├── DetailedChat.jsx
-│   ├── DetailedChatSubSection.jsx
-│   ├── RecentChats.jsx
-│   ├── WideChatView.jsx
-│   └── ...
 ├── socialComponents/
-│   └── Social and profile screens
 ├── utils/
-│   └── chatCache.js
 ├── CSS/
 ├── App.jsx
 ├── App.css
@@ -214,9 +203,9 @@ src/
 
 ## Development Status
 
-Authentication, contacts, conversations, social posts, profile updates, and account actions are API-backed. Contact relationship labels are stored in the browser.
+Authentication, contacts, conversations, social posts, profile updates, app usage, and account actions are API-backed. Contact relationship labels are stored in the browser.
 
-Media, files, and settings currently contain representative or local-only interactions unless a compatible backend implements the additional functionality.
+Media, files, and some settings interactions may depend on a compatible backend or remain local-only until their server integrations are added.
 
 ## Troubleshooting
 
@@ -224,18 +213,18 @@ Media, files, and settings currently contain representative or local-only intera
 
 - Confirm the backend is running on `http://localhost:5000`
 - Confirm CORS allows credentials
-- Confirm the frontend origin is allowed
-- Check that the backend is setting and clearing the session cookie correctly
+- Confirm `http://localhost:5173` is allowed
+- Check that the backend sets and clears the session cookie correctly
 
 ### Messages cannot connect
 
-- Confirm the Socket.IO backend is running at `http://localhost:5000`
+- Confirm the Socket.IO backend is running on `http://localhost:5000`
 - Check browser network and console errors
-- Confirm Socket.IO CORS allows the frontend origin and credentials
+- Confirm Socket.IO CORS allows credentials and the frontend origin
 
 ### Reloading a nested route goes to the home page
 
-This is intentional in the current `App.jsx` reload handling. The application uses shared React state and does not maintain separate routes for every private or social view.
+This is intentional in the current reload handling. The app uses shared React state and does not maintain separate routes for every private or social view.
 
 ## Author
 
@@ -243,4 +232,4 @@ Dibyaranjan Sahoo
 
 ## License
 
-No license has been specified for this repository. Copyright remains with the repository owner unless a license is added.
+No license has been specified. Copyright remains with the repository owner unless a license is added.

@@ -25,12 +25,12 @@
   box-sizing: border-box;
 }
 
-.logout-page > *:not(.auth-overlay) {
+.logout-page > *:not(.auth-overlay, .logout-about-overlay) {
   position: relative;
   z-index: 1;
 }
 
-.logout-page > .logout-background-wordmark {
+.logout-page>.logout-background-wordmark {
   position: absolute;
   z-index: 0;
   inset: 0;
@@ -55,11 +55,9 @@
   width: 180px;
   height: 180px;
   border-radius: 20px;
-  background: linear-gradient(
-    140deg,
-    rgba(34, 211, 238, 0.035),
-    rgba(249, 115, 22, 0.025)
-  );
+  background: linear-gradient(140deg,
+      rgba(34, 211, 238, 0.035),
+      rgba(249, 115, 22, 0.025));
   box-shadow:
     0 0 24px rgba(34, 211, 238, 0.065),
     0 0 48px rgba(249, 115, 22, 0.035);
@@ -77,20 +75,13 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: linear-gradient(
-    100deg,
-    rgba(34, 211, 238, 0.24),
-    rgba(244, 244, 245, 0.14) 48%,
-    rgba(249, 115, 22, 0.23)
-  );
+  background: linear-gradient(100deg,
+      rgba(34, 211, 238, 0.24),
+      rgba(244, 244, 245, 0.14) 48%,
+      rgba(249, 115, 22, 0.23));
   background-clip: text;
   content: attr(data-wordmark);
-  clip-path: inset(
-    calc(var(--logout-cursor-y) - 90px)
-      calc(100% - var(--logout-cursor-x) - 90px)
-      calc(100% - var(--logout-cursor-y) - 90px)
-      calc(var(--logout-cursor-x) - 90px) round 18px
-  );
+  clip-path: inset(calc(var(--logout-cursor-y) - 90px) calc(100% - var(--logout-cursor-x) - 90px) calc(100% - var(--logout-cursor-y) - 90px) calc(var(--logout-cursor-x) - 90px) round 18px);
   filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.08));
   opacity: 0;
   pointer-events: none;
@@ -102,20 +93,16 @@
     mask-position 100ms ease-out,
     opacity 180ms ease;
   -webkit-mask-image:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       transparent,
       #000 16px,
       #000 calc(100% - 16px),
-      transparent
-    ),
-    linear-gradient(
-      0deg,
+      transparent),
+    linear-gradient(0deg,
       transparent,
       #000 16px,
       #000 calc(100% - 16px),
-      transparent
-    );
+      transparent);
   -webkit-mask-position:
     calc(var(--logout-cursor-x) - 90px) calc(var(--logout-cursor-y) - 90px),
     calc(var(--logout-cursor-x) - 90px) calc(var(--logout-cursor-y) - 90px);
@@ -123,20 +110,16 @@
   -webkit-mask-size: 180px 180px, 180px 180px;
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       transparent,
       #000 16px,
       #000 calc(100% - 16px),
-      transparent
-    ),
-    linear-gradient(
-      0deg,
+      transparent),
+    linear-gradient(0deg,
       transparent,
       #000 16px,
       #000 calc(100% - 16px),
-      transparent
-    );
+      transparent);
   mask-position:
     calc(var(--logout-cursor-x) - 90px) calc(var(--logout-cursor-y) - 90px),
     calc(var(--logout-cursor-x) - 90px) calc(var(--logout-cursor-y) - 90px);
@@ -172,10 +155,15 @@
   align-items: center;
   gap: 10px;
   color: var(--logout-white);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
   text-decoration: none;
+}
+
+.akshara-logo-name{
+  font-weight: bold;
+  font-size: 22px;
 }
 
 .logout-brand-mark {
@@ -186,10 +174,13 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 11px;
   color: #fff;
-  background: linear-gradient(145deg, #f97316, #ea580c);
+  background: linear-gradient(145deg, #ec690c, #d04a03);
   box-shadow: 0 6px 16px rgba(234, 88, 12, 0.16);
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .logout-navigation {
@@ -271,8 +262,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--logout-cyan);
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
+  background: var(--logout-orange);
+  box-shadow: 0 0 10px rgba(238, 146, 34, 0.45);
 }
 
 .logout-main h1 {
@@ -405,6 +396,140 @@
   font-weight: 650;
 }
 
+.logout-about-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 5, 7, 0.78);
+  backdrop-filter: blur(7px);
+  animation: logout-about-fade-in 160ms ease-out;
+}
+
+.logout-about-dialog {
+  position: relative;
+  width: min(100%, 520px);
+  padding: 38px;
+  border: 1px solid #34343a;
+  border-radius: 16px;
+  color: var(--logout-white);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(34, 211, 238, 0.09), transparent 42%),
+    #18181b;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+  animation: logout-about-rise-in 180ms ease-out;
+}
+
+.logout-about-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #3f3f46;
+  border-radius: 9px;
+  color: #a1a1aa;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.logout-about-close:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  color: var(--logout-white);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.logout-about-eyebrow {
+  margin: 0 0 13px;
+  color: var(--logout-orange);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.logout-about-dialog h2 {
+  max-width: 390px;
+  margin: 0;
+  font-size: clamp(26px, 5vw, 34px);
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  line-height: 1.15;
+}
+
+.logout-about-intro,
+.logout-about-purpose p {
+  color: var(--logout-muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.logout-about-intro {
+  margin: 15px 0 25px;
+}
+
+.logout-about-purpose {
+  padding: 18px 19px;
+  border: 1px solid rgba(34, 211, 238, 0.16);
+  border-radius: 11px;
+  background: rgba(34, 211, 238, 0.045);
+}
+
+.logout-about-purpose h3 {
+  margin: 0 0 7px;
+  color: #e4e4e7;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.logout-about-purpose p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.logout-about-signoff {
+  margin: 20px 0 0;
+  color: #d4d4d8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5;
+}
+
+.logout-about-close:focus-visible {
+  outline: 2px solid var(--logout-cyan);
+  outline-offset: 3px;
+}
+
+@keyframes logout-about-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logout-about-rise-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
 .logout-page button:focus-visible,
 .logout-page a:focus-visible {
   outline: 2px solid var(--logout-cyan);
@@ -473,6 +598,14 @@
     padding: 54px 0 58px;
   }
 
+  .logout-about-overlay {
+    padding: 18px;
+  }
+
+  .logout-about-dialog {
+    padding: 32px 23px 24px;
+  }
+
   .logout-eyebrow {
     margin-bottom: 17px;
     font-size: 9px;
@@ -511,11 +644,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .logout-page *,
   .logout-page *::before,
   .logout-page *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .logout-about-overlay,
+  .logout-about-dialog {
+    animation: none;
   }
 }
 

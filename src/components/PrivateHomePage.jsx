@@ -10,11 +10,13 @@ import SettingsPage from "../combinedComponents/Settings";
 import AllContacts from "./AllContacts";
 import WideChatView from "./WideChatView";
 import PrivateChatStatistics from "./PrivateChatStatistics";
+import AppAndMe from "../combinedComponents/AppAndMe";
 
 import "../CSS/commonCSS/homePage.css";
 
 const privatePaths = {
   Home: "/",
+  "App N Me": "/private/app-and-me",
   "All Contacts": "/private/all-contacts",
   "Chats Statistics": "/private/chats-statistics",
   "Media & Files": "/private/media-and-files",
@@ -35,6 +37,9 @@ const PrivateHomePage = ({
   onLogout,
   onDeleteAccount,
   loginUser,
+  sessionSeconds,
+  showSessionPopup,
+  onToggleSessionPopup,
   authError,
   setShowLogoutPage,
 }) => {
@@ -95,6 +100,17 @@ const PrivateHomePage = ({
 
     case privatePaths["Chats Statistics"]:
       mainContent = <PrivateChatStatistics />;
+      break;
+
+    case privatePaths["App N Me"]:
+      mainContent = (
+        <AppAndMe
+          loginUser={loginUser}
+          sessionSeconds={sessionSeconds}
+          showSessionPopup={showSessionPopup}
+          onToggleSessionPopup={onToggleSessionPopup}
+        />
+      );
       break;
 
     default:

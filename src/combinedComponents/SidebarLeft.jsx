@@ -11,6 +11,7 @@ import {
   Newspaper,
   ChevronLeft,
   ChevronRight,
+  UserRoundCog
 } from "lucide-react";
 
 import { useNavigate, useLocation } from "react-router-dom";
@@ -21,6 +22,7 @@ import "../CSS/commonCSS/sidebarLeft.css";
 
 const navItems = [
   { icon: Home, label: "Home", path: "/" },
+  { icon: UserRoundCog, label: "App N Me", path: "/private/app-and-me" },
   { icon: Users, label: "All Contacts", path: "/private/all-contacts" },
   {
     icon: MessageCircle,

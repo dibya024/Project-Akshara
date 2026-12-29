@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   ArrowDownRight,
   ArrowRight,
   LockKeyhole,
+  X,
   UsersRound,
 } from "lucide-react";
 
@@ -23,7 +24,19 @@ const LogoutPage = ({
 }) => {
   const [openLogInPage, setOpenLogInPage] = useState(false);
   const [openSignUpPage, setOpenSignUpPage] = useState(false);
+  const [openAbout, setOpenAbout] = useState(false);
   const [loginMessage, setLoginMessage] = useState("");
+
+  useEffect(() => {
+    if (!openAbout) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setOpenAbout(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [openAbout]);
 
   const handlePointerMove = (event) => {
     const page = event.currentTarget;
@@ -70,19 +83,21 @@ const LogoutPage = ({
     >
       <span
         className="logout-background-wordmark"
-        data-wordmark="akshara"
+        data-wordmark="Akshara"
         aria-hidden="true"
       >
-        akshara
+        Akshara
       </span>
       <header className="logout-nav">
         <a className="logout-brand" href="/" aria-label="Akshara home">
-          <span className="logout-brand-mark">a</span>
-          <span>akshara</span>
+          <span className="logout-brand-mark">A</span>
+          <span className="akshara-logo-name">Akshara</span>
         </a>
 
         <nav className="logout-navigation" aria-label="Main navigation">
-          <a href="#about">About</a>
+          <button type="button" onClick={() => setOpenAbout(true)}>
+            About
+          </button>
           <button type="button" onClick={onHelp}>
             Help
           </button>
@@ -113,7 +128,7 @@ const LogoutPage = ({
         aria-labelledby="logout-title"
       >
         <p className="logout-eyebrow">
-          <span />A space to grow
+          <span />A space to improve
         </p>
         <h1 id="logout-title">
           Make your time online
@@ -163,6 +178,49 @@ const LogoutPage = ({
         <span>Akshara</span>
         <span>Find your people. Grow together.</span>
       </footer>
+
+      {openAbout && (
+        <div
+          className="logout-about-overlay"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setOpenAbout(false);
+          }}
+        >
+          <section
+            className="logout-about-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="logout-about-title"
+          >
+            <button
+              className="logout-about-close"
+              type="button"
+              aria-label="Close About Akshara"
+              onClick={() => setOpenAbout(false)}
+            >
+              <X size={19} aria-hidden="true" />
+            </button>
+            <p className="logout-about-eyebrow">ABOUT AKSHARA</p>
+            <h2 id="logout-about-title">A thoughtful space to grow.</h2>
+            <p className="logout-about-intro">
+              Akshara brings people together around the things that help people
+              grow: meaningful content, new skills, and genuine connection.
+            </p>
+            <div className="logout-about-purpose">
+              <h3>What we’re here for</h3>
+              <p>
+                We believe time online can be made efficient and valuable.
+                Akshara is designed to help you discover ideas, build skills,
+                find like-minded communities, manage time online and have
+                private conversations in one welcoming place.
+              </p>
+            </div>
+            <p className="logout-about-signoff">
+              Make online woth it. Make online time worth it.
+            </p>
+          </section>
+        </div>
+      )}
 
       {openLogInPage && (
         <LoginPage

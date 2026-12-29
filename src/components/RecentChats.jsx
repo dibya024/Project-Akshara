@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { UserRound, UserPlus, X } from "lucide-react";
 
 import { fetchContacts, addContactByEmail } from "../api/contacts";
+import { fetchUnreadCounts } from "../api/conversations";
 
 import "../CSS/privateCSS/recentChats.css";
 
@@ -18,6 +19,8 @@ const RecentChats = ({
   const [email, setEmail] = useState("");
   const [isAdding, setIsAdding] = useState(false);
   const [error, setError] = useState("");
+
+  const [unreadCounts, setUnreadCounts] = useState({});
 
   const handleDetailChat = (contact) => {
     if (!mediaMode) {
@@ -65,14 +68,54 @@ const RecentChats = ({
     };
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    let reqInProgress = false;
+
+    const loadUnreadCounts = async () => {
+      if (reqInProgress) return;
+      reqInProgress = true;
+
+      try {
+        const rows = await fetchUnreadCounts();
+        if (!active) return;
+
+        const counts = {};
+        for (const row of rows) {
+          counts[row.contactId] = row.unreadCount;
+        }
+        setUnreadCounts(counts);
+      } catch (error) {
+        if (active) {
+          setError(
+            error instanceof Error
+              ? error.message
+              : "Unable to load unread message counts.",
+          );
+        }
+      } finally {
+        reqInProgress = false;
+      }
+    };
+    loadUnreadCounts();
+    const intervalId = window.setInterval(loadUnreadCounts, 15_000);
+
+    return () => {
+      active = false;
+      window.clearInterval(intervalId);
+    };
+  }, []);
+
   return (
     <section className="recent-chats" aria-label="Recent chats">
       <div className="recent-chats-heading">
         <div>
-          {/* <span>YOUR NETWORK</span> */}
           <h2>Contacts</h2>
         </div>
-        <span className="recent-chats-count" aria-label={`${contacts.length} contacts`}>
+        <span
+          className="recent-chats-count"
+          aria-label={`${contacts.length} contacts`}
+        >
           {contacts.length}
         </span>
       </div>
@@ -108,6 +151,16 @@ const RecentChats = ({
             >
               <span className="recent-chat-name">{contact.name}</span>
             </button>
+            {unreadCounts[contact.id] > 0 && (
+              <span
+                className="recent-chat-unread-badge"
+                title={`${unreadCounts[contact.id]} unread messages`}
+              >
+                {unreadCounts[contact.id] > 99
+                  ? "99+"
+                  : unreadCounts[contact.id]}
+              </span>
+            )}
             <button
               className="recent-chat-avatar"
               type="button"
