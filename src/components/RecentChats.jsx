@@ -98,7 +98,7 @@ const RecentChats = ({
       }
     };
     loadUnreadCounts();
-    const intervalId = window.setInterval(loadUnreadCounts, 15_000);
+    const intervalId = window.setInterval(loadUnreadCounts, 2_000);
 
     return () => {
       active = false;
@@ -151,16 +151,17 @@ const RecentChats = ({
             >
               <span className="recent-chat-name">{contact.name}</span>
             </button>
-            {unreadCounts[contact.id] > 0 && (
-              <span
-                className="recent-chat-unread-badge"
-                title={`${unreadCounts[contact.id]} unread messages`}
-              >
-                {unreadCounts[contact.id] > 99
-                  ? "99+"
-                  : unreadCounts[contact.id]}
-              </span>
-            )}
+            {unreadCounts[contact.id] > 0 &&
+              detailedChat?.id !== contact.id && (
+                <span
+                  className="recent-chat-unread-badge"
+                  title={`${unreadCounts[contact.id]} unread messages`}
+                >
+                  {unreadCounts[contact.id] > 99
+                    ? "99+"
+                    : unreadCounts[contact.id]}
+                </span>
+              )}
             <button
               className="recent-chat-avatar"
               type="button"

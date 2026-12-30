@@ -11,7 +11,6 @@ import {
 import { useNavigate } from "react-router-dom";
 
 import "../CSS/socialCSS/socialProfilePage.css";
-import { fetchSocialPosts } from "../api/SocialPosts";
 
 const informationTabs = [
   { id: "personal", label: "Personal info", Icon: UserRound },
@@ -25,24 +24,7 @@ const informationTabs = [
   { id: "education", label: "Education", Icon: GraduationCap },
 ];
 
-const SocialProfilePage = ({
-  loginUser,
-  myPosts,
-  setMyPosts,
-  postMessage,
-  setPostMessage,
-  publishError,
-  setPublishError,
-  isPublishing,
-  setIsPublishing,
-  activePostTab,
-  setActivePostTab,
-  error,
-  setError,
-  isLoadingPosts,
-  setIsLoadingPosts,
-  setLeftBarItems,
-}) => {
+const SocialProfilePage = ({ loginUser, setLeftBarItems }) => {
   const [activeInfoTab, setActiveInfoTab] = useState("personal");
 
   const displayName = loginUser?.name?.trim() || "Community member";
@@ -63,42 +45,6 @@ const SocialProfilePage = ({
       navigate("/manage-your-social-account");
     }
   }, [activeInfoTab, navigate, setLeftBarItems]);
-
-  useEffect(() => {
-    let active = true;
-    setError("");
-    setIsLoadingPosts(true);
-
-    fetchSocialPosts()
-      .then((loadedPosts) => {
-        if (active) {
-          setMyPosts(
-            loginUser?.id
-              ? loadedPosts.filter(
-                  (post) =>
-                    String(post.postOwnerId?._id) === String(loginUser.id),
-                )
-              : [],
-          );
-        }
-      })
-      .catch((loadError) => {
-        if (active) {
-          setError(
-            loadError instanceof Error
-              ? loadError.message
-              : "Unable to load posts.",
-          );
-        }
-      })
-      .finally(() => {
-        if (active) setIsLoadingPosts(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [loginUser?.id]);
 
   const initials = displayName
     .split(/\s+/)

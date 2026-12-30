@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate, useMatch } from "react-router-dom";
+
+import { fetchSocialPosts } from "../api/SocialPosts";
 
 import SidebarLeft from "../combinedComponents/SidebarLeft";
 import RightSidebar from "../combinedComponents/RightSidebar";
@@ -44,6 +46,50 @@ const SocialHomePage = ({
   const [activePostTab, setActivePostTab] = useState("posts");
   const [error, setError] = useState("");
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+
+    setError("");
+    setIsLoadingPosts(true);
+
+    if (!loginUser?.id) {
+      setMyPosts([]);
+      setIsLoadingPosts(false);
+      return () => {
+        active = false;
+      };
+    }
+
+    fetchSocialPosts()
+      .then((loadedPosts) => {
+        if (!active) return;
+
+        setMyPosts(
+          loadedPosts.filter(
+            (post) =>
+              String(post.postOwnerId?._id ?? post.postOwnerId) ===
+              String(loginUser.id),
+          ),
+        );
+      })
+      .catch((loadError) => {
+        if (active) {
+          setError(
+            loadError instanceof Error
+              ? loadError.message
+              : "Unable to load posts.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoadingPosts(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [loginUser?.id]);
 
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -105,20 +151,6 @@ const SocialHomePage = ({
         mainContent = (
           <SocialProfilePage
             loginUser={loginUser}
-            myPosts={myPosts}
-            setMyPosts={setMyPosts}
-            postMessage={postMessage}
-            setPostMessage={setPostMessage}
-            publishError={publishError}
-            setPublishError={setPublishError}
-            isPublishing={isPublishing}
-            setIsPublishing={setIsPublishing}
-            activePostTab={activePostTab}
-            setActivePostTab={setActivePostTab}
-            error={error}
-            setError={setError}
-            isLoadingPosts={isLoadingPosts}
-            setIsLoadingPosts={setIsLoadingPosts}
             setLeftBarItems={setLeftBarItems}
           />
         );

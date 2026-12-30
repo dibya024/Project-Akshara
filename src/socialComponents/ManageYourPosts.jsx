@@ -228,6 +228,11 @@ const ManageYourPosts = ({
                   {myPosts.map((post) => {
                     const postMetrics = [
                       {
+                        label: "Views",
+                        value: post.views?.length ?? 0,
+                        Icon: Eye,
+                      },
+                      {
                         label: "Likes",
                         value: post.likes?.length ?? 0,
                         Icon: Heart,
@@ -246,11 +251,6 @@ const ManageYourPosts = ({
                         label: "Reshares",
                         value: post.reshares?.length ?? "—",
                         Icon: Repeat2,
-                      },
-                      {
-                        label: "Shares",
-                        value: post.shares?.length ?? "—",
-                        Icon: Share2,
                       },
                     ];
 

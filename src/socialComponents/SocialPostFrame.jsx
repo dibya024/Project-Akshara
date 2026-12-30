@@ -1,13 +1,24 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import {
   unlikeSocialPost,
   likeSocialPost,
   subscribeAcc,
   unsubscribeAcc,
+  viewsCountPost,
 } from "../api/SocialPosts";
 
-import { Bell, Heart, MessageCircle, Repeat2, Share2 } from "lucide-react";
+import {
+  Bell,
+  BriefcaseBusiness,
+  Check,
+  Heart,
+  MessageCircle,
+  Repeat2,
+  Share2,
+  TriangleAlert,
+  UserRound,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import "../CSS/socialCSS/socialPostFrame.css";
@@ -188,24 +199,74 @@ const SocialPostFrame = ({
     navigate("/manage-your-social-account");
   };
 
+  const viewedPostIds = useRef(new Set());
+
+  useEffect(() => {
+    if (loading) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.5) return;
+
+          const postId = entry.target.dataset.postId;
+          if (!postId || viewedPostIds.current.has(postId)) return;
+
+          viewedPostIds.current.add(postId);
+          observer.unobserve(entry.target);
+
+          viewsCountPost(postId).catch((error) => {
+            viewedPostIds.current.delete(postId);
+            setActionErrors((current) => ({
+              ...current,
+              [postId]:
+                error instanceof Error
+                  ? error.message
+                  : "Unable to recoed post view.",
+            }));
+          });
+        });
+      },
+      { threshold: 0.5 },
+    );
+
+    document
+      .querySelectorAll(".each-content[data-post-id]")
+      .forEach((post) => observer.observe(post));
+
+    return () => observer.disconnect();
+  }, [loading, posts]);
+
   return (
     <>
       {!loading &&
         posts.map((post) => {
           const author = post.postOwnerId?.name || "Community member";
+          const authorInitials = author
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((part) => part.charAt(0))
+            .join("")
+            .toUpperCase();
           const ownerId = post.postOwnerId?._id ?? post.postOwnerId;
 
           return (
-            <article className="each-content" key={post._id}>
+            <article
+              className="each-content"
+              key={post._id}
+              data-post-id={post._id}
+            >
               <div className="post-owner">
                 <button
                   className="professional-status cursor-pointer transition-transform-duration-900 ease-in-out hover:scale-101"
+                  type="button"
+                  aria-label={`View ${author}'s professional profile`}
                   onClick={() => {
                     if (ownerId) handleProfessionalStatusPage(String(ownerId));
                   }}
-                  aria-hidden="true"
                 >
-                  D
+                  <BriefcaseBusiness size={17} aria-hidden="true" />
                 </button>
                 <button
                   className="post-author-details"
@@ -213,16 +274,44 @@ const SocialPostFrame = ({
                     if (ownerId) handlePostOwnerPage(String(ownerId), author);
                   }}
                 >
-                  <span className="post-author-name">{author}</span>
+                  <div className="post-author-identity">
+                    <span className="post-author-name">{author}</span>
+                    <span
+                      className={`post-verification-status ${
+                        post.postOwnerId?.verified
+                          ? "is-verified"
+                          : "is-unverified"
+                      }`}
+                    >
+                      <span
+                        className="post-verification-indicator"
+                        aria-hidden="true"
+                      >
+                        {post.postOwnerId?.verified ? (
+                          <Check size={12} strokeWidth={3} aria-hidden="true" />
+                        ) : (
+                          <TriangleAlert
+                            size={12}
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                          />
+                        )}
+                      </span>
+                      <span>
+                        {post.postOwnerId?.verified ? "Verified" : "Pending"}
+                      </span>
+                    </span>
+                  </div>
                 </button>
                 <button
                   className="profile-image"
-                  aria-hidden="true"
+                  type="button"
+                  aria-label={`View ${author}'s personal profile`}
                   onClick={() => {
                     if (ownerId) handlePersonalStatusPage(String(ownerId));
                   }}
                 >
-                  O
+                  {authorInitials || <UserRound size={18} aria-hidden="true" />}
                 </button>
               </div>
 

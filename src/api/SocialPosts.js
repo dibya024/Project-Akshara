@@ -53,6 +53,20 @@ export async function createSocialPosts(postMessage) {
     return result.post;
 }
 
+
+export async function viewsCountPost(postId) {
+    const response = await fetch(`${API_BASE_URL}/api/SocialPosts/views/${postId}`,
+        { credentials: "include", method: "POST" });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error || "Unable to update views count");
+    }
+
+    return result;
+}
+
 async function sendPostRelationRequest(postId, relation, method) {
     const paths = {
         like: "like", subscribe: "subscribe",
