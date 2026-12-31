@@ -1,6 +1,6 @@
 const API_BASE_URL = "http://localhost:5000";
 
-export async function saveDailyUsageSecs({seconds, timezone}) {
+export async function saveDailyUsageSecs({ seconds, timezone }) {
     const response = await fetch(
         `${API_BASE_URL}/api/AppUsage/saveSeconds`,
         {
@@ -15,5 +15,26 @@ export async function saveDailyUsageSecs({seconds, timezone}) {
     if (!response.ok) {
         throw new Error(result.error || `Unable to save usage stats : (${response.status}).`);
     }
+
     return result;
-}
+};
+
+
+export async function fetchTodayScreenTimeStats() {
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const query = new URLSearchParams({ timezone });
+
+    const response = await fetch(
+        `${API_BASE_URL}/api/AppUsage/appscreentime-today?${query}`,
+        {
+            credentials: "include",
+        }
+    );
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error || `Unable to fetch app screentime stats for today : (${response.status}).`);
+    }
+
+    return result;
+};

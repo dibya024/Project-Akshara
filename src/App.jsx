@@ -16,7 +16,7 @@ function App() {
   const [myProfile, setMyProfile] = useState(false);
   const [mediaMode, setMediaMode] = useState(true); //private == true
   const [authUser, setAuthUser] = useState(null);
-  const [showSessionPopup, setShowSessionPopup] = useState(false);
+  const [showSessionPopup, setShowSessionPopup] = useState(true);
 
   const [showLogoutPage, setShowLogoutPage] = useState(true);
 

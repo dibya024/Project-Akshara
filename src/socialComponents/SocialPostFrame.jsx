@@ -297,9 +297,9 @@ const SocialPostFrame = ({
                           />
                         )}
                       </span>
-                      <span>
+                      {/* <span>
                         {post.postOwnerId?.verified ? "Verified" : "Pending"}
-                      </span>
+                      </span> */}
                     </span>
                   </div>
                 </button>

@@ -1,4 +1,8 @@
+import { useState, useEffect } from "react";
+
 import { useNavigate } from "react-router-dom";
+
+import { fetchTodayScreenTimeStats } from "../api/AppUsage";
 
 import {
   ArrowRight,
@@ -34,19 +38,38 @@ const AppAndMe = ({
 }) => {
   const navigate = useNavigate();
 
+  const [todaySeconds, setTodaySeconds] = useState(null);
+  const [todayUsageError, setTodayUsageError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    fetchTodayScreenTimeStats()
+      .then(({ seconds }) => {
+        if (active) setTodaySeconds(seconds);
+      })
+      .catch((error) => {
+        if (active) setTodayUsageError(error.message);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <main className="app-me-page">
       <header className="app-me-header">
-        <div>
+        {/* <div>
           <p className="app-me-intro">
             Welcome back, <strong>{loginUser?.name || "there"}</strong>. See how
             you use Akshara, manage your preferences, and take a mindful pause.
           </p>
-        </div>
-        <div className="app-me-header-mark" aria-hidden="true">
+        </div> */}
+        {/* <div className="app-me-header-mark" aria-hidden="true">
           <UserRoundCog size={25} strokeWidth={1.7} />
           <span>Your space</span>
-        </div>
+        </div> */}
       </header>
 
       <section className="app-me-hero" aria-labelledby="app-me-hero-title">
@@ -87,7 +110,15 @@ const AppAndMe = ({
         <div className="app-me-usage-stats">
           <div className="app-me-usage-stat">
             <span>Today</span>
-            <strong>Not available yet</strong>
+
+            <strong>
+              {todaySeconds === null
+                ? todayUsageError
+                  ? "Unable to load stats"
+                  : "Loading..."
+                : formatSessionTime(todaySeconds)}
+            </strong>
+
             <small>Daily history view is coming next.</small>
           </div>
           <div className="app-me-usage-stat">

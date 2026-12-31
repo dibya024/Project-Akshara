@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+
 import { useNavigate, useLocation } from "react-router-dom";
 
 import SidebarLeft from "../combinedComponents/SidebarLeft";
@@ -11,6 +12,8 @@ import AllContacts from "./AllContacts";
 import WideChatView from "./WideChatView";
 import PrivateChatStatistics from "./PrivateChatStatistics";
 import AppAndMe from "../combinedComponents/AppAndMe";
+
+import { fetchUnreadCounts } from "../api/conversations";
 
 import "../CSS/commonCSS/homePage.css";
 
@@ -43,6 +46,9 @@ const PrivateHomePage = ({
   authError,
   setShowLogoutPage,
 }) => {
+  const [unreadCounts, setUnreadCounts] = useState({});
+  const [error, setError] = useState("");
+
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
@@ -67,6 +73,44 @@ const PrivateHomePage = ({
     setDetailedChat(null);
     setMyProfile(false);
   };
+
+  useEffect(() => {
+    let active = true;
+    let reqInProgress = false;
+
+    const loadUnreadCounts = async () => {
+      if (reqInProgress) return;
+      reqInProgress = true;
+
+      try {
+        const rows = await fetchUnreadCounts();
+        if (!active) return;
+
+        const counts = {};
+        for (const row of rows) {
+          counts[row.contactId] = row.unreadCount;
+        }
+        setUnreadCounts(counts);
+      } catch (error) {
+        if (active) {
+          setError(
+            error instanceof Error
+              ? error.message
+              : "Unable to load unread message counts.",
+          );
+        }
+      } finally {
+        reqInProgress = false;
+      }
+    };
+    loadUnreadCounts();
+    const intervalId = window.setInterval(loadUnreadCounts, 2_000);
+
+    return () => {
+      active = false;
+      window.clearInterval(intervalId);
+    };
+  }, []);
 
   let mainContent;
 
@@ -120,6 +164,7 @@ const PrivateHomePage = ({
           loginUser={loginUser}
           currentUserId={loginUser?.id}
           onSelectChat={handleDetailedChatChange}
+          unreadCounts={unreadCounts}
         />
       );
   }
@@ -140,7 +185,7 @@ const PrivateHomePage = ({
         setShowLogoutPage={setShowLogoutPage}
       />
       <main className="flex-1 min-w-0 p-15 overflow-y-auto hide-scrollbar">
-        {authError && <p role="alert">{authError}</p>}
+        {error && <p role="alert">{error}</p>}
         {!detailedChat && myProfile && pathname === "/myPrivateProfile" && (
           <PrivateProfilePage
             onDeleteAccount={onDeleteAccount}
@@ -168,6 +213,7 @@ const PrivateHomePage = ({
           mediaMode={mediaMode}
           setMediaMode={setMediaMode}
           isLoggedin={isLoggedin}
+          unreadCounts={unreadCounts}
         />
       )}
     </div>

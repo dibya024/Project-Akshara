@@ -17,6 +17,7 @@ const RightSidebar = ({
   mediaMode,
   setMediaMode,
   isLoggedin,
+  unreadCounts,
 }) => {
   const [isOpen, setIsOpen] = useState(true);
   const [width, setWidth] = useState(350);
@@ -113,6 +114,7 @@ const RightSidebar = ({
                 setDetailedChat={setDetailedChat}
                 mediaMode={mediaMode}
                 setMediaMode={setMediaMode}
+                unreadCounts={unreadCounts}
               />
             </div>
 

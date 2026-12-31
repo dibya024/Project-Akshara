@@ -4,6 +4,8 @@ import { UserRound, LoaderCircle } from "lucide-react";
 import { fetchConversations } from "../api/conversations";
 import { fetchContacts } from "../api/contacts";
 
+import { io } from "socket.io-client";
+
 import "../CSS/privateCSS/wideChatView.css";
 
 const WideChatView = ({
@@ -11,6 +13,7 @@ const WideChatView = ({
   loginUser,
   currentUserId,
   onSelectChat,
+  unreadCounts,
 }) => {
   const [conversations, setConversations] = useState([]);
   const [contacts, setContacts] = useState([]);
@@ -38,6 +41,32 @@ const WideChatView = ({
       cancelled = true;
     };
   }, [loginUser?.name]);
+
+  useEffect(() => {
+    if (!currentUserId) return;
+
+    const socket = io("http://localhost:5000", {
+      withCredentials: true,
+    });
+
+    const handleInboxMessage = ({ contactId, lastMessage }) => {
+      if (typeof contactId !== "string" || !lastMessage) return;
+
+      setConversations((current) => [
+        { contactId, lastMessage },
+        ...current.filter(
+          (conversation) => conversation.contactId !== contactId,
+        ),
+      ]);
+    };
+
+    socket.on("inboxMessage", handleInboxMessage);
+
+    return () => {
+      socket.off("inboxMessage", handleInboxMessage);
+      socket.disconnect();
+    };
+  }, [currentUserId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -126,6 +155,16 @@ const WideChatView = ({
                 <span className="wide-chat-card__preview">
                   {lastMsg?.text ?? "No messages yet!"}
                 </span>
+                {unreadCounts[contact.id] > 0 && (
+                    <span
+                      className="recent-chat-unread-badge"
+                      title={`${unreadCounts[contact.id]} unread messages`}
+                    >
+                      {unreadCounts[contact.id] > 99
+                        ? "99+"
+                        : unreadCounts[contact.id]}
+                    </span>
+                  )}
               </span>
             </button>
           );

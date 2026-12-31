@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import { UserRound, UserPlus, X } from "lucide-react";
 
 import { fetchContacts, addContactByEmail } from "../api/contacts";
-import { fetchUnreadCounts } from "../api/conversations";
 
 import "../CSS/privateCSS/recentChats.css";
 
@@ -13,14 +12,13 @@ const RecentChats = ({
   setDetailedChat,
   mediaMode,
   setMediaMode,
+  unreadCounts,
 }) => {
   const [profileInfo, setProfileInfo] = useState(null);
   const [contacts, setContacts] = useState([]);
   const [email, setEmail] = useState("");
   const [isAdding, setIsAdding] = useState(false);
   const [error, setError] = useState("");
-
-  const [unreadCounts, setUnreadCounts] = useState({});
 
   const handleDetailChat = (contact) => {
     if (!mediaMode) {
@@ -65,44 +63,6 @@ const RecentChats = ({
 
     return () => {
       active = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    let reqInProgress = false;
-
-    const loadUnreadCounts = async () => {
-      if (reqInProgress) return;
-      reqInProgress = true;
-
-      try {
-        const rows = await fetchUnreadCounts();
-        if (!active) return;
-
-        const counts = {};
-        for (const row of rows) {
-          counts[row.contactId] = row.unreadCount;
-        }
-        setUnreadCounts(counts);
-      } catch (error) {
-        if (active) {
-          setError(
-            error instanceof Error
-              ? error.message
-              : "Unable to load unread message counts.",
-          );
-        }
-      } finally {
-        reqInProgress = false;
-      }
-    };
-    loadUnreadCounts();
-    const intervalId = window.setInterval(loadUnreadCounts, 2_000);
-
-    return () => {
-      active = false;
-      window.clearInterval(intervalId);
     };
   }, []);
 
