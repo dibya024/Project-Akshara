@@ -121,6 +121,14 @@
   line-height: 1.45;
 }
 
+.wide-chat-card__message-extra {
+  display: flex;
+  flex:1;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .wide-chat-card__direction {
   flex: 0 0 auto;
   color: #67e8f9;

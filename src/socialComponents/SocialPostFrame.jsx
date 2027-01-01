@@ -275,7 +275,17 @@ const SocialPostFrame = ({
                   }}
                 >
                   <div className="post-author-identity">
-                    <span className="post-author-name">{author}</span>
+                    <span className="post-author-name">
+                      {isLoggedin ? (
+                        ownerId && ownerId === loginUser?.id ? (
+                          <span className="text-yellow-500">Me</span>
+                        ) : (
+                          author
+                        )
+                      ) : (
+                        author
+                      )}
+                    </span>
                     <span
                       className={`post-verification-status ${
                         post.postOwnerId?.verified

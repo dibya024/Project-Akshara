@@ -12,7 +12,7 @@ const RecentChats = ({
   setDetailedChat,
   mediaMode,
   setMediaMode,
-  unreadCounts,
+  unreadCounts= {},
 }) => {
   const [profileInfo, setProfileInfo] = useState(null);
   const [contacts, setContacts] = useState([]);

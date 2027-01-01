@@ -11,7 +11,8 @@ import {
   Newspaper,
   ChevronLeft,
   ChevronRight,
-  UserRoundCog
+  UserRoundCog,
+  SlidersHorizontal
 } from "lucide-react";
 
 import { useNavigate, useLocation } from "react-router-dom";
@@ -35,6 +36,7 @@ const navItems = [
 
 const socialNavItems = [
   { icon: Home, label: "Home", path: "/" },
+  { icon: SlidersHorizontal, label: "Akshara Controls", path: "/akshara-app-controls" },
   { icon: Settings, label: "Settings", path: "/social/settings" },
   { icon: File, label: "Media & Files", path: "/social/media-and-files" },
   { icon: Newspaper, label: "Manage Your Posts", path: "/manage-your-posts" },

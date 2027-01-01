@@ -152,10 +152,12 @@ const WideChatView = ({
                     {direction === "sent" ? "You" : contact.name}
                   </span>
                 )}
-                <span className="wide-chat-card__preview">
-                  {lastMsg?.text ?? "No messages yet!"}
-                </span>
-                {unreadCounts[contact.id] > 0 && (
+                <div className="wide-chat-card__message-extra">
+                  <span className="wide-chat-card__preview">
+                    {": "}
+                    {lastMsg?.text ?? "-No messages yet-:"}
+                  </span>
+                  {unreadCounts[contact.id] > 0 && (
                     <span
                       className="recent-chat-unread-badge"
                       title={`${unreadCounts[contact.id]} unread messages`}
@@ -165,6 +167,7 @@ const WideChatView = ({
                         : unreadCounts[contact.id]}
                     </span>
                   )}
+                </div>
               </span>
             </button>
           );

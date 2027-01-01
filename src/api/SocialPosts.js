@@ -67,6 +67,19 @@ export async function viewsCountPost(postId) {
     return result;
 }
 
+export async function fetchTotalPostViews() {
+    const response = await fetch(`${API_BASE_URL}/api/SocialPosts/allPostViews`,
+        { credentials: "include", });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error || "Unable to load total views count");
+    }
+
+    return result;
+}
+
 async function sendPostRelationRequest(postId, relation, method) {
     const paths = {
         like: "like", subscribe: "subscribe",

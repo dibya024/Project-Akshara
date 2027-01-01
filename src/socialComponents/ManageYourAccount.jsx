@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   BarChart3,
   Eye,
@@ -10,15 +10,9 @@ import {
   Users,
 } from "lucide-react";
 
-import "../CSS/socialCSS/manageYourAccount.css";
+import { fetchTotalPostViews } from "../api/SocialPosts";
 
-const totalMetrics = [
-  { label: "Views", Icon: Eye },
-  { label: "Likes", Icon: Heart },
-  { label: "Shares", Icon: Share2 },
-  { label: "Reshares", Icon: Repeat2 },
-  { label: "Subscribers", Icon: Users },
-];
+import "../CSS/socialCSS/manageYourAccount.css";
 
 const analysisCharts = [
   { id: "views", label: "Views over time", Icon: Eye },
@@ -26,20 +20,47 @@ const analysisCharts = [
 ];
 
 const ManageYourAccount = ({ loginUser }) => {
+  const [totalViews, setTotalViews] = useState(null);
+  const [viewsError, setviewsError] = useState("");
+
   const displayName = loginUser?.name?.trim() || "Community member";
 
+  useEffect(() => {
+    let active = true;
+
+    fetchTotalPostViews()
+      .then((result) => {
+        if (active) setTotalViews(result.totalViews);
+      })
+      .catch((error) => {
+        if (active) {
+          setviewsError(
+            error instanceof Error
+              ? error.message
+              : "Unable to load total views count",
+          );
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const totalMetrics = [
+    { label: "Views", Icon: Eye, stats: totalViews },
+    { label: "Likes", Icon: Heart, stats: "-" },
+    { label: "Shares", Icon: Share2, stats: "-" },
+    { label: "Reshares", Icon: Repeat2, stats: "-" },
+    { label: "Subscribers", Icon: Users, stats: "-" },
+  ];
+
   return (
-    <section
-      className="manage-account"
-      aria-labelledby="manage-account-title"
-    >
+    <section className="manage-account" aria-labelledby="manage-account-title">
       <header className="manage-account__hero">
         <div className="manage-account__hero-copy">
           <p className="manage-account__eyebrow">Social workspace</p>
           <h1 id="manage-account-title">Manage your account</h1>
-          <p>
-            Review how your posts are reaching and engaging your community.
-          </p>
+          <p>Review how your posts are reaching and engaging your community.</p>
         </div>
         <div className="manage-account__summary" aria-label="Account overview">
           <span className="manage-account__summary-icon">
@@ -68,14 +89,14 @@ const ManageYourAccount = ({ loginUser }) => {
         </div>
 
         <div className="manage-account__stat-grid">
-          {totalMetrics.map(({ label, Icon }) => (
+          {totalMetrics.map(({ label, Icon, stats }) => (
             <article className="manage-account__stat" key={label}>
               <span className="manage-account__stat-icon">
                 <Icon size={18} aria-hidden="true" />
               </span>
               <span className="manage-account__stat-copy">
                 <span>{label}</span>
-                <strong aria-label={`${label}: not available`}>—</strong>
+                <strong aria-label={`${label}: not available`}>{stats}</strong>
               </span>
             </article>
           ))}
@@ -101,7 +122,9 @@ const ManageYourAccount = ({ loginUser }) => {
           {analysisCharts.map(({ id, label, Icon }) => (
             <article className="manage-account__chart-card" key={id}>
               <div className="manage-account__chart-heading">
-                <span className={`manage-account__chart-icon manage-account__chart-icon--${id}`}>
+                <span
+                  className={`manage-account__chart-icon manage-account__chart-icon--${id}`}
+                >
                   <Icon size={17} aria-hidden="true" />
                 </span>
                 <h3>{label}</h3>

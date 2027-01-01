@@ -14,6 +14,7 @@ import OwnerProfessionPage from "./OwnerProfessionPage";
 import OwnerPersonalPage from "./OwnerPersonalPage";
 import ManageYourPosts from "./ManageYourPosts";
 import ManageYourAccount from "./ManageYourAccount";
+import AksharaControls from "./AksharaControls";
 
 import "../CSS/commonCSS/homePage.css";
 
@@ -23,6 +24,7 @@ const socialPaths = {
   Settings: "/social/settings",
   "Manage Your Posts": "/manage-your-posts",
   "Manage Your Account": "/manage-your-social-account",
+  "Akshara Controls": "/akshara-app-controls",
 };
 
 const SocialHomePage = ({
@@ -183,6 +185,9 @@ const SocialHomePage = ({
         mainContent = <ManageYourAccount loginUser={loginUser} />;
         break;
 
+      case socialPaths["Akshara Controls"]:
+        mainContent = <AksharaControls />;
+        break;
       case socialPaths.Settings:
         mainContent = <SettingsPage />;
         break;
