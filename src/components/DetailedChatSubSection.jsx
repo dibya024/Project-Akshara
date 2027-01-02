@@ -7,6 +7,7 @@ import {
 } from "../utils/chatCache";
 
 import "../CSS/privateCSS/detailedSubSection.css";
+import { API_BASE_URL } from "../api/api_config";
 
 import { io } from "socket.io-client";
 import { MessageCircle, ChevronDown } from "lucide-react";
@@ -35,7 +36,8 @@ const DetailedChatSubSection = ({
   const openMenuMessage = messages.find((item) => item._id === openMessageMenu);
 
   useEffect(() => {
-    const socket = io("http://localhost:5000", { withCredentials: true });
+    const socket = io(API_BASE_URL, { withCredentials: true });
+    // const socket = io("http://localhost:5000", { withCredentials: true });
 
     socketRef.current = socket;
 

@@ -3,6 +3,7 @@ import { UserRound, LoaderCircle } from "lucide-react";
 
 import { fetchConversations } from "../api/conversations";
 import { fetchContacts } from "../api/contacts";
+import { API_BASE_URL } from "../api/api_config";
 
 import { io } from "socket.io-client";
 
@@ -45,9 +46,12 @@ const WideChatView = ({
   useEffect(() => {
     if (!currentUserId) return;
 
-    const socket = io("http://localhost:5000", {
+    const socket = io(API_BASE_URL, {
       withCredentials: true,
     });
+    // const socket = io("http://localhost:5000", {
+    //   withCredentials: true,
+    // });
 
     const handleInboxMessage = ({ contactId, lastMessage }) => {
       if (typeof contactId !== "string" || !lastMessage) return;

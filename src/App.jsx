@@ -6,6 +6,7 @@ import { Clock } from "lucide-react";
 import ParentHomePage from "./combinedComponents/ParentHomePage";
 import { fetchCurrentUser, logOutAccount, deleteMyAccount } from "./api/auth";
 import { sessionClock } from "./utils/sessionClock";
+import { API_BASE_URL } from "./api/api_config";
 
 import "./App.css";
 import LogoutPage from "./combinedComponents/LogoutPage";
@@ -73,7 +74,8 @@ function App() {
   useEffect(() => {
     if (!authUser?.id) return;
 
-    const socket = io("http://localhost:5000", { withCredentials: true });
+    const socket = io(API_BASE_URL, { withCredentials: true });
+    // const socket = io("http://localhost:5000", { withCredentials: true });
 
     return () => {
       socket.disconnect();
@@ -179,9 +181,7 @@ function App() {
           loginUser={authUser}
           sessionSeconds={sessionSeconds}
           showSessionPopup={showSessionPopup}
-          onToggleSessionPopup={() =>
-            setShowSessionPopup((shown) => !shown)
-          }
+          onToggleSessionPopup={() => setShowSessionPopup((shown) => !shown)}
           authError={authError}
           setShowLogoutPage={setShowLogoutPage}
         />
