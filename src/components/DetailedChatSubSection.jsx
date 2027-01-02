@@ -37,7 +37,6 @@ const DetailedChatSubSection = ({
 
   useEffect(() => {
     const socket = io(API_BASE_URL, { withCredentials: true });
-    // const socket = io("http://localhost:5000", { withCredentials: true });
 
     socketRef.current = socket;
 

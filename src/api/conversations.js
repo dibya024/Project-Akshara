@@ -1,6 +1,5 @@
 import { API_BASE_URL } from "./api_config";
 
-// const API_BASE_URL = "http://localhost:5000";
 
 export async function fetchConversations(currentUser) {
     const response = await fetch(

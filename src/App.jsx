@@ -75,7 +75,6 @@ function App() {
     if (!authUser?.id) return;
 
     const socket = io(API_BASE_URL, { withCredentials: true });
-    // const socket = io("http://localhost:5000", { withCredentials: true });
 
     return () => {
       socket.disconnect();

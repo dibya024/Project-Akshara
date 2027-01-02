@@ -49,9 +49,6 @@ const WideChatView = ({
     const socket = io(API_BASE_URL, {
       withCredentials: true,
     });
-    // const socket = io("http://localhost:5000", {
-    //   withCredentials: true,
-    // });
 
     const handleInboxMessage = ({ contactId, lastMessage }) => {
       if (typeof contactId !== "string" || !lastMessage) return;

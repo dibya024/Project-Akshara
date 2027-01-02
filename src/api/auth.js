@@ -1,6 +1,5 @@
 import { API_BASE_URL } from "./api_config";
 
-// const API_BASE_URL = "http://localhost:5000";
 
 export async function signUpAccount({ name, email, password }) {
     const response = await fetch(`${API_BASE_URL}/api/auth/signup`, {
