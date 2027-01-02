@@ -2,7 +2,7 @@
 
 Akshara is a responsive React 19 frontend for a social networking and private-messaging application. It includes authentication screens, private conversations, contact management, a paginated social feed, profiles, account management, media/file views, and live session tracking.
 
-This repository contains only the frontend. It requires a separately running backend for authentication, data, and real-time chat.
+This repository contains only the frontend. There exists a separately running backend for authentication, data, social posts and real-time chat.
 
 ## Features
 

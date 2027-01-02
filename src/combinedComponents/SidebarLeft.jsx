@@ -12,7 +12,7 @@ import {
   ChevronLeft,
   ChevronRight,
   UserRoundCog,
-  SlidersHorizontal
+  SlidersHorizontal,
 } from "lucide-react";
 
 import { useNavigate, useLocation } from "react-router-dom";
@@ -25,20 +25,24 @@ const navItems = [
   { icon: Home, label: "Home", path: "/" },
   { icon: UserRoundCog, label: "App N Me", path: "/private/app-and-me" },
   { icon: Users, label: "All Contacts", path: "/private/all-contacts" },
+  { icon: Settings, label: "App Settings", path: "/private/settings" },
+  { icon: File, label: "Media & Files", path: "/private/media-and-files" },
   {
     icon: MessageCircle,
     label: "Chats Statistics",
     path: "/private/chats-statistics",
   },
-  { icon: File, label: "Media & Files", path: "/private/media-and-files" },
-  { icon: Settings, label: "Settings", path: "/private/settings" },
 ];
 
 const socialNavItems = [
   { icon: Home, label: "Home", path: "/" },
-  { icon: SlidersHorizontal, label: "Akshara Controls", path: "/akshara-app-controls" },
   { icon: Settings, label: "Settings", path: "/social/settings" },
   { icon: File, label: "Media & Files", path: "/social/media-and-files" },
+  {
+    icon: SlidersHorizontal,
+    label: "Akshara Controls",
+    path: "/akshara-app-controls",
+  },
   { icon: Newspaper, label: "Manage Your Posts", path: "/manage-your-posts" },
   {
     icon: UserRound,

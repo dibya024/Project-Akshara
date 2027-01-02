@@ -1,23 +1,18 @@
-import { useState, useEffect } from "react";
-
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
-import { fetchTodayScreenTimeStats } from "../api/AppUsage";
-
 import {
-  ArrowRight,
+  ArrowUpRight,
   Bell,
   CalendarDays,
-  Clock,
+  Clock3,
   Eye,
   Heart,
-  LockKeyhole,
   ShieldCheck,
-  SlidersHorizontal,
   Sparkles,
-  UserRoundCog,
+  UserRound,
 } from "lucide-react";
 
+import { fetchTodayScreenTimeStats } from "../api/AppUsage";
 import "../CSS/commonCSS/appAndMe.css";
 
 function formatSessionTime(totalSeconds = 0) {
@@ -37,7 +32,6 @@ const AppAndMe = ({
   onToggleSessionPopup,
 }) => {
   const navigate = useNavigate();
-
   const [todaySeconds, setTodaySeconds] = useState(null);
   const [todayUsageError, setTodayUsageError] = useState("");
 
@@ -49,7 +43,13 @@ const AppAndMe = ({
         if (active) setTodaySeconds(seconds);
       })
       .catch((error) => {
-        if (active) setTodayUsageError(error.message);
+        if (active) {
+          setTodayUsageError(
+            error instanceof Error
+              ? error.message
+              : "Unable to load today's usage.",
+          );
+        }
       });
 
     return () => {
@@ -57,81 +57,79 @@ const AppAndMe = ({
     };
   }, []);
 
+  const displayName = loginUser?.name?.trim() || "there";
+
   return (
     <main className="app-me-page">
-      <header className="app-me-header">
-        {/* <div>
-          <p className="app-me-intro">
-            Welcome back, <strong>{loginUser?.name || "there"}</strong>. See how
-            you use Akshara, manage your preferences, and take a mindful pause.
+      <header className="app-me-page-header">
+        <div>
+          <p className="app-me-page-kicker">
+            <Sparkles size={14} aria-hidden="true" />
+            YOUR SPACE
           </p>
-        </div> */}
-        {/* <div className="app-me-header-mark" aria-hidden="true">
-          <UserRoundCog size={25} strokeWidth={1.7} />
-          <span>Your space</span>
-        </div> */}
+          <h1>App &amp; Me</h1>
+          <p>Welcome back, {displayName}. Your Akshara at a glance.</p>
+        </div>
+        <span className="app-me-date-label">
+          <CalendarDays size={16} aria-hidden="true" />
+          Today
+        </span>
       </header>
 
-      <section className="app-me-hero" aria-labelledby="app-me-hero-title">
-        <div className="app-me-hero-copy">
-          <p className="app-me-hero-kicker">
-            <Sparkles size={15} aria-hidden="true" />
-            DIGITAL WELLBEING
-          </p>
-          <h2 id="app-me-hero-title">Make your time here work for you.</h2>
-          <p>
-            A calm place to understand your app habits, choose what feels right,
-            and stay in control of your experience.
-          </p>
-        </div>
-        <div className="app-me-session-card">
-          <div className="app-me-session-label">
-            <Clock size={17} aria-hidden="true" />
-            <span>Current session</span>
+      <section className="app-me-overview" aria-labelledby="app-me-overview-title">
+        <div className="app-me-overview-heading">
+          <div>
+            <span className="app-me-section-label">OVERVIEW</span>
+            <h2 id="app-me-overview-title">Your time</h2>
           </div>
-          <strong>{formatSessionTime(sessionSeconds)}</strong>
-          <span className="app-me-session-note">
-            Counts while this app tab is visible
+          <span className="app-me-overview-caption">
+            A mindful look at your activity
           </span>
         </div>
-      </section>
 
-      <section className="app-me-card app-me-usage-card">
-        <div className="app-me-card-heading">
-          <div className="app-me-icon app-me-icon-cyan">
-            <CalendarDays size={20} aria-hidden="true" />
-          </div>
-          <div>
-            <h2>Usage overview</h2>
-            <p>Your time in Akshara, at a glance.</p>
-          </div>
-        </div>
-
-        <div className="app-me-usage-stats">
-          <div className="app-me-usage-stat">
-            <span>Today</span>
-
+        <div className="app-me-usage-grid">
+          <article className="app-me-usage-item app-me-usage-item-today">
+            <span className="app-me-usage-label">
+              <CalendarDays size={16} aria-hidden="true" />
+              Today
+            </span>
             <strong>
               {todaySeconds === null
                 ? todayUsageError
-                  ? "Unable to load stats"
+                  ? "Unavailable"
                   : "Loading..."
                 : formatSessionTime(todaySeconds)}
             </strong>
-
-            <small>Daily history view is coming next.</small>
-          </div>
-          <div className="app-me-usage-stat">
-            <span>Last 7 days</span>
-            <strong>Not available yet</strong>
-            <small>Weekly history view is coming next.</small>
-          </div>
+            <small>
+              {todayUsageError || "Total time in Akshara today"}
+            </small>
+          </article>
+          <article className="app-me-usage-item">
+            <span className="app-me-usage-label">
+              <Clock3 size={16} aria-hidden="true" />
+              Current session
+            </span>
+            <strong>{formatSessionTime(sessionSeconds)}</strong>
+            <small>Counts while this app tab is visible</small>
+          </article>
+          <article className="app-me-usage-item app-me-usage-item-muted">
+            <span className="app-me-usage-label">
+              <CalendarDays size={16} aria-hidden="true" />
+              Last 7 days
+            </span>
+            <strong>Not available</strong>
+            <small>Weekly history is not available yet</small>
+          </article>
         </div>
-        <div className="app-me-popup-control">
-          <div>
-            <strong id="app-me-popup-label">Floating session counter</strong>
-            <span id="app-me-popup-description">
-              Show a compact live timer while browsing other pages.
+
+        <div className="app-me-session-control">
+          <div className="app-me-session-control-copy">
+            <span className="app-me-session-control-icon">
+              <Clock3 size={17} aria-hidden="true" />
+            </span>
+            <span>
+              <strong>Floating session counter</strong>
+              <small>Keep the live timer visible while you browse.</small>
             </span>
           </div>
           <button
@@ -139,116 +137,74 @@ const AppAndMe = ({
             type="button"
             role="switch"
             aria-checked={showSessionPopup}
-            aria-labelledby="app-me-popup-label"
-            aria-describedby="app-me-popup-description"
+            aria-label="Show floating session counter"
             onClick={onToggleSessionPopup}
           >
             <span />
           </button>
         </div>
         <p className="app-me-usage-note">
-          This switch only controls the floating counter; session tracking
-          continues when it is off.
+          Turning off the counter does not stop session tracking.
         </p>
       </section>
 
-      <div className="app-me-card-grid">
-        <section className="app-me-card">
-          <div className="app-me-card-heading">
-            <div className="app-me-icon app-me-icon-violet">
-              <SlidersHorizontal size={20} aria-hidden="true" />
-            </div>
-            <div>
-              <h2>Social preferences</h2>
-              <p>Shape how Akshara fits into your day.</p>
-            </div>
+      <section className="app-me-shortcuts" aria-labelledby="app-me-shortcuts-title">
+        <div className="app-me-section-heading">
+          <div>
+            <span className="app-me-section-label">QUICK ACCESS</span>
+            <h2 id="app-me-shortcuts-title">Manage your space</h2>
           </div>
-
-          <ul className="app-me-feature-list">
-            <li>
-              <Eye size={17} aria-hidden="true" />
-              <span>Privacy and visibility</span>
-            </li>
-            <li>
-              <Bell size={17} aria-hidden="true" />
-              <span>Notifications and read receipts</span>
-            </li>
-          </ul>
-
+        </div>
+        <div className="app-me-shortcut-grid">
           <button
-            className="app-me-link-button"
+            className="app-me-shortcut"
             type="button"
             onClick={() => navigate("/private/settings")}
           >
-            Review preferences
-            <ArrowRight size={16} aria-hidden="true" />
+            <span className="app-me-shortcut-icon app-me-shortcut-icon-cyan">
+              <Bell size={19} aria-hidden="true" />
+            </span>
+            <span className="app-me-shortcut-copy">
+              <strong>Settings &amp; privacy</strong>
+              <small>
+                <Eye size={13} aria-hidden="true" />
+                Notifications and visibility
+              </small>
+            </span>
+            <ArrowUpRight size={17} aria-hidden="true" />
           </button>
-        </section>
-
-        <section className="app-me-card">
-          <div className="app-me-card-heading">
-            <div className="app-me-icon app-me-icon-green">
-              <ShieldCheck size={20} aria-hidden="true" />
-            </div>
-            <div>
-              <h2>Security snapshot</h2>
-              <p>A quick look at your account session.</p>
-            </div>
-          </div>
-
-          <div className="app-me-security-status">
-            <span className="app-me-status-dot" aria-hidden="true" />
-            <div>
-              <strong>Signed in</strong>
-              <span>{loginUser?.email || "Your account is active"}</span>
-            </div>
-          </div>
-          <p className="app-me-card-copy">
-            Review your account details and available privacy controls.
-          </p>
 
           <button
-            className="app-me-link-button"
+            className="app-me-shortcut"
             type="button"
             onClick={() => navigate("/myPrivateProfile")}
           >
-            Review account
-            <ArrowRight size={16} aria-hidden="true" />
+            <span className="app-me-shortcut-icon app-me-shortcut-icon-violet">
+              <UserRound size={19} aria-hidden="true" />
+            </span>
+            <span className="app-me-shortcut-copy">
+              <strong>My account</strong>
+              <small>
+                <ShieldCheck size={13} aria-hidden="true" />
+                Profile and account details
+              </small>
+            </span>
+            <ArrowUpRight size={17} aria-hidden="true" />
           </button>
-          <div className="app-me-security-footnote">
-            <LockKeyhole size={14} aria-hidden="true" />
-            <span>Detailed security activity is not available yet.</span>
-          </div>
-        </section>
-      </div>
-
-      <section className="app-me-card app-me-wellbeing-card">
-        <div className="app-me-card-heading">
-          <div className="app-me-icon app-me-icon-orange">
-            <Heart size={20} aria-hidden="true" />
-          </div>
-          <div>
-            <h2>A small wellbeing check-in</h2>
-            <p>Gentle reminders for a more intentional app experience.</p>
-          </div>
         </div>
+      </section>
 
-        <div className="app-me-wellbeing-grid">
-          <article>
-            <span>01</span>
-            <h3>Pause with purpose</h3>
-            <p>Before you continue, ask what you came here to do.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Take a breather</h3>
-            <p>A short break is always okay when you need one.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Curate your space</h3>
-            <p>Choose notifications and content that feel useful to you.</p>
-          </article>
+      <section className="app-me-wellbeing" aria-labelledby="app-me-wellbeing-title">
+        <span className="app-me-wellbeing-icon" aria-hidden="true">
+          <Heart size={19} />
+        </span>
+        <div>
+          <span className="app-me-section-label">A GENTLE REMINDER</span>
+          <h2 id="app-me-wellbeing-title">Use your time with intention.</h2>
+          <p>
+            Take a pause when you need one, and keep the parts of Akshara that
+            feel useful to you.
+          </p>
         </div>
       </section>
     </main>
